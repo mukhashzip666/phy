@@ -16,6 +16,7 @@ import {
   ArrowRight,
   Sparkles,
   FileQuestion,
+  ClipboardList,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -75,12 +76,21 @@ export default function HomePage() {
                   <FlaskConical className="h-4 w-4 shrink-0 text-sky-600" />
                   <span className="truncate">9 Зертхана</span>
                 </Link>
+                <Link
+                  href="/tests"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-300 bg-indigo-50 px-3 py-2.5 text-xs font-bold text-indigo-800 transition hover:bg-indigo-100 active:scale-[0.99] sm:px-4 sm:text-sm"
+                >
+                  <ClipboardList className="h-4 w-4 shrink-0 text-indigo-600" />
+                  <span className="truncate">
+                    {lang === "ru" ? "Конструктор тестов" : "Тест құру (Мұғалім)"}
+                  </span>
+                </Link>
                 <button
                   type="button"
                   onClick={() =>
                     askAiAbout("«Оптика» курсының құрылымы мен негізгі бөлімдері туралы қысқаша айтып берші.")
                   }
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2.5 text-xs font-bold text-sky-700 transition hover:bg-sky-500/20 active:scale-[0.99] sm:px-4 sm:text-sm"
+                  className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2.5 text-xs font-bold text-sky-700 transition hover:bg-sky-500/20 active:scale-[0.99] sm:col-span-1 sm:px-4 sm:text-sm"
                 >
                   <Sparkles className="h-4 w-4 shrink-0" />
                   <span className="truncate">{t.askAi}</span>

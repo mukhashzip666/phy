@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useApp } from "@/context/AppContext";
-import { BookOpen, FlaskConical, Sigma, RotateCcw, Sparkles } from "lucide-react";
+import { BookOpen, FlaskConical, Sigma, ClipboardList, RotateCcw, Sparkles } from "lucide-react";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -19,9 +19,10 @@ export function Navbar() {
   } = useApp();
 
   const navItems = [
-    { href: "/", label: t.navModules, shortLabel: lang === "ru" ? "Модули" : "Модульдер", icon: BookOpen, match: (p: string) => p === "/" || p.startsWith("/modules") },
+    { href: "/", label: t.navModules, shortLabel: lang === "ru" ? "Модули" : "Модуль", icon: BookOpen, match: (p: string) => p === "/" || p.startsWith("/modules") },
     { href: "/labs", label: t.navLabs, shortLabel: lang === "ru" ? "Лабы" : "Зертхана", icon: FlaskConical, match: (p: string) => p.startsWith("/labs") },
-    { href: "/formulas", label: t.navFormulas, shortLabel: lang === "ru" ? "Формулы" : "Формулалар", icon: Sigma, match: (p: string) => p.startsWith("/formulas") },
+    { href: "/formulas", label: t.navFormulas, shortLabel: lang === "ru" ? "Формулы" : "Формула", icon: Sigma, match: (p: string) => p.startsWith("/formulas") },
+    { href: "/tests", label: t.navTests, shortLabel: lang === "ru" ? "Тесты" : "Тесттер", icon: ClipboardList, match: (p: string) => p.startsWith("/tests") },
   ];
 
   return (
@@ -157,7 +158,7 @@ export function Navbar() {
       </header>
 
       {/* Fixed Mobile Bottom Navigation Bar */}
-      <nav className="no-print fixed right-0 bottom-0 left-0 z-40 flex items-center justify-around border-t border-slate-200 bg-white/95 px-1.5 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-md shadow-[0_-4px_16px_rgba(15,23,42,0.06)] md:hidden">
+      <nav className="no-print fixed right-0 bottom-0 left-0 z-40 flex items-center justify-around border-t border-slate-200 bg-white/95 px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-md shadow-[0_-4px_16px_rgba(15,23,42,0.06)] md:hidden">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = !chatOpen && item.match(pathname);
@@ -166,28 +167,28 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               onClick={() => setChatOpen(false)}
-              className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold transition active:scale-95 ${
+              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition active:scale-95 ${
                 active
                   ? "bg-sky-50 text-sky-600"
                   : "text-slate-500 hover:text-slate-900"
               }`}
             >
               <Icon className={`h-5 w-5 ${active ? "text-sky-600" : "text-slate-400"}`} />
-              <span className="truncate max-w-full px-1">{item.shortLabel}</span>
+              <span className="truncate max-w-full px-0.5">{item.shortLabel}</span>
             </Link>
           );
         })}
         <button
           type="button"
           onClick={() => setChatOpen(!chatOpen)}
-          className={`flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold transition active:scale-95 ${
+          className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition active:scale-95 ${
             chatOpen
               ? "bg-sky-50 text-sky-600"
               : "text-slate-500 hover:text-slate-900"
           }`}
         >
           <Sparkles className={`h-5 w-5 ${chatOpen ? "text-sky-600" : "text-sky-500"}`} />
-          <span className="truncate max-w-full px-1">Зерде AI</span>
+          <span className="truncate max-w-full px-0.5">Зерде AI</span>
         </button>
       </nav>
     </>
