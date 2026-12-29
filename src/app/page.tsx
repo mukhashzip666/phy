@@ -11,7 +11,6 @@ import {
   BookOpen,
   FlaskConical,
   Sigma,
-  ClipboardList,
   ArrowRight,
   Award,
   HardDrive,
@@ -412,8 +411,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3 QUICK ACCESS FEATURE CARDS (Stitch _1 Bottom Row) */}
-      <section className="grid gap-4 sm:grid-cols-3">
+      {/* 2 QUICK ACCESS FEATURE CARDS */}
+      <section className="grid gap-4 sm:grid-cols-2">
         <Link
           href="/labs"
           className="group flex flex-col justify-between rounded-2xl border border-outline-variant bg-surface p-5 transition-colors duration-150 hover:border-secondary"
@@ -467,34 +466,6 @@ export default function HomePage() {
           </div>
           <div className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary group-hover:underline">
             <span>{isRu ? "Открыть справочник" : "Анықтамалықты ашу"}</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </div>
-        </Link>
-
-        <Link
-          href="/tests"
-          className="group flex flex-col justify-between rounded-2xl border border-outline-variant bg-surface p-5 transition-colors duration-150 hover:border-primary"
-        >
-          <div>
-            <div className="flex items-center justify-between">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary-container text-primary">
-                <ClipboardList className="h-4 w-4" />
-              </span>
-              <span className="text-[12px] font-semibold text-primary">
-                {isRu ? "Учителю" : "Оқытушыға"}
-              </span>
-            </div>
-            <h3 className="mt-4 text-[16px] font-bold text-on-surface">
-              {isRu ? "Конструктор тестов" : "Тест конструкторы"}
-            </h3>
-            <p className="mt-1 text-[13px] leading-relaxed text-on-surface-variant">
-              {isRu
-                ? "Создание авторских тестов из 4 типов заданий с формулами KaTeX, ссылкой ученикам и CSV-журналом."
-                : "4 түрлі тапсырмадан авторлық тест құру, сілтеме бөлісу және CSV экспорт."}
-            </p>
-          </div>
-          <div className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary group-hover:underline">
-            <span>{isRu ? "Перейти к конструктору" : "Конструкторға өту"}</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </div>
         </Link>

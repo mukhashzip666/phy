@@ -8,7 +8,6 @@ import {
   BookOpen,
   FlaskConical,
   Sigma,
-  ClipboardList,
   RotateCcw,
   Sparkles,
 } from "lucide-react";
@@ -46,13 +45,6 @@ export function Navbar() {
       shortLabel: lang === "ru" ? "Формулы" : "Формула",
       icon: Sigma,
       match: (p: string) => p.startsWith("/formulas"),
-    },
-    {
-      href: "/tests",
-      label: lang === "ru" ? "Тесты" : "Тесттер",
-      shortLabel: lang === "ru" ? "Тесты" : "Тест",
-      icon: ClipboardList,
-      match: (p: string) => p.startsWith("/tests"),
     },
   ];
 
