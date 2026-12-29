@@ -164,7 +164,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image1.png",
+              "src": "/images/book/image1.jpg",
               "caption": ""
             },
             {
@@ -183,7 +183,7 @@
           "formulas": [],
           "images": [
             {
-              "src": "/images/book/image1.png",
+              "src": "/images/book/image1.jpg",
               "caption": ""
             }
           ]
@@ -223,7 +223,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image2.png",
+              "src": "/images/book/image2.jpg",
               "caption": "2-сурет. Көлеңкенің пайда болуы"
             },
             {
@@ -232,7 +232,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image3.png",
+              "src": "/images/book/image3.jpg",
               "caption": "3-сурет. Жарықтың түзу сызықпен таралу заңы. 1-нүктелік жарық көзі; 2- кеңейтілген жарық көзі; 3-көлеңке; 4-жартылай көлеңке"
             },
             {
@@ -241,7 +241,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image4.png",
+              "src": "/images/book/image4.jpg",
               "caption": "4-сурет. Жарық шоқтарының тәуелсіздік заңы"
             },
             {
@@ -254,7 +254,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image5.png",
+              "src": "/images/book/image5.jpg",
               "caption": "5-сурет Жарықтың шағылуы және сынуы; \\alpha және\\beta бұрыштары түсу және шағылу бұрыштары, ал \\gamma- сыну бұрышы"
             },
             {
@@ -307,7 +307,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image6.png",
+              "src": "/images/book/image6.jpg",
               "caption": "6-сурет. Жарықтың шағылуы"
             },
             {
@@ -316,7 +316,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image7.jpeg",
+              "src": "/images/book/image7.jpg",
               "caption": "7-сурет. Диффузиялық және айналық беттерде жарықтың шағылуы"
             },
             {
@@ -333,7 +333,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image8.png",
+              "src": "/images/book/image8.jpg",
               "caption": "8-сурет. Гюйгенс принципіне сәйкес жарықтың шағылуын түсіндіру. АВ түскен жазық толқынның шебі; А3В3- шағылған толқынның шебі"
             },
             {
@@ -366,7 +366,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image9.png",
+              "src": "/images/book/image9.jpg",
               "caption": "9-сурет. Жазық айнадан шағылған сәулелердің жолы."
             },
             {
@@ -381,7 +381,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image10.png",
+              "src": "/images/book/image10.jpg",
               "caption": "10-сурет. Жазық айнадан шағылған сәулелер жолы"
             },
             {
@@ -454,7 +454,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image11.png",
+              "src": "/images/book/image11.jpg",
               "caption": "11-сурет. Призма арқылы өткен сәуленің жүру жолы"
             },
             {
@@ -481,7 +481,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image12.png",
+              "src": "/images/book/image12.jpg",
               "caption": "12-сурет. Жарықтың толық іштен шағылу заңы"
             },
             {
@@ -518,7 +518,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image13.png",
+              "src": "/images/book/image13.jpg",
               "caption": ""
             },
             {
@@ -536,7 +536,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image14.png",
+              "src": "/images/book/image14.jpg",
               "caption": "13-сурет. Призманың бұрылуына байланысты түскен сәуле мен призмадан шыққан сәулелердің жүру жолдары. Бұрылу(а), айналдыру(б), шағылдыру (в)."
             }
           ],
@@ -614,55 +614,55 @@
           ],
           "images": [
             {
-              "src": "/images/book/image2.png",
+              "src": "/images/book/image2.jpg",
               "caption": "2-сурет. Көлеңкенің пайда болуы"
             },
             {
-              "src": "/images/book/image3.png",
+              "src": "/images/book/image3.jpg",
               "caption": "3-сурет. Жарықтың түзу сызықпен таралу заңы. 1-нүктелік жарық көзі; 2- кеңейтілген жарық көзі; 3-көлеңке; 4-жартылай көлеңке"
             },
             {
-              "src": "/images/book/image4.png",
+              "src": "/images/book/image4.jpg",
               "caption": "4-сурет. Жарық шоқтарының тәуелсіздік заңы"
             },
             {
-              "src": "/images/book/image5.png",
+              "src": "/images/book/image5.jpg",
               "caption": "5-сурет Жарықтың шағылуы және сынуы; \\alpha және\\beta бұрыштары түсу және шағылу бұрыштары, ал \\gamma- сыну бұрышы"
             },
             {
-              "src": "/images/book/image6.png",
+              "src": "/images/book/image6.jpg",
               "caption": "6-сурет. Жарықтың шағылуы"
             },
             {
-              "src": "/images/book/image7.jpeg",
+              "src": "/images/book/image7.jpg",
               "caption": "7-сурет. Диффузиялық және айналық беттерде жарықтың шағылуы"
             },
             {
-              "src": "/images/book/image8.png",
+              "src": "/images/book/image8.jpg",
               "caption": "8-сурет. Гюйгенс принципіне сәйкес жарықтың шағылуын түсіндіру. АВ түскен жазық толқынның шебі; А3В3- шағылған толқынның шебі"
             },
             {
-              "src": "/images/book/image9.png",
+              "src": "/images/book/image9.jpg",
               "caption": "9-сурет. Жазық айнадан шағылған сәулелердің жолы."
             },
             {
-              "src": "/images/book/image10.png",
+              "src": "/images/book/image10.jpg",
               "caption": "10-сурет. Жазық айнадан шағылған сәулелер жолы"
             },
             {
-              "src": "/images/book/image11.png",
+              "src": "/images/book/image11.jpg",
               "caption": "11-сурет. Призма арқылы өткен сәуленің жүру жолы"
             },
             {
-              "src": "/images/book/image12.png",
+              "src": "/images/book/image12.jpg",
               "caption": "12-сурет. Жарықтың толық іштен шағылу заңы"
             },
             {
-              "src": "/images/book/image13.png",
+              "src": "/images/book/image13.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image14.png",
+              "src": "/images/book/image14.jpg",
               "caption": "13-сурет. Призманың бұрылуына байланысты түскен сәуле мен призмадан шыққан сәулелердің жүру жолдары. Бұрылу(а), айналдыру(б), шағылдыру (в)."
             }
           ]
@@ -682,7 +682,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image15.png",
+              "src": "/images/book/image15.jpg",
               "caption": "14-сурет. Ойыс айнадан шағылған параллель жарық шоқтар"
             },
             {
@@ -691,7 +691,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image16.png",
+              "src": "/images/book/image16.jpg",
               "caption": "15-сурет. Дөңес айнадан шағылған параллель жарық шоқтар"
             },
             {
@@ -724,7 +724,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image17.png",
+              "src": "/images/book/image17.jpg",
               "caption": "16-сурет. Ойыс айна арқылы алынған кескін"
             },
             {
@@ -781,26 +781,26 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image18.png",
+              "src": "/images/book/image18.jpg",
               "caption": "17-сурет. Ойыс (а,б,в) және дөңес (г,д,е) айналар арқылы алынған кескіндер; у – зат; у'-кескін"
             }
           ],
           "formulas": [],
           "images": [
             {
-              "src": "/images/book/image15.png",
+              "src": "/images/book/image15.jpg",
               "caption": "14-сурет. Ойыс айнадан шағылған параллель жарық шоқтар"
             },
             {
-              "src": "/images/book/image16.png",
+              "src": "/images/book/image16.jpg",
               "caption": "15-сурет. Дөңес айнадан шағылған параллель жарық шоқтар"
             },
             {
-              "src": "/images/book/image17.png",
+              "src": "/images/book/image17.jpg",
               "caption": "16-сурет. Ойыс айна арқылы алынған кескін"
             },
             {
-              "src": "/images/book/image18.png",
+              "src": "/images/book/image18.jpg",
               "caption": "17-сурет. Ойыс (а,б,в) және дөңес (г,д,е) айналар арқылы алынған кескіндер; у – зат; у'-кескін"
             }
           ]
@@ -820,12 +820,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image19.emf",
+              "src": "/images/book/image19.jpg",
               "caption": ""
             },
             {
               "type": "image",
-              "src": "/images/book/image20.png",
+              "src": "/images/book/image20.jpg",
               "caption": ""
             },
             {
@@ -838,12 +838,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image19.emf",
+              "src": "/images/book/image19.jpg",
               "caption": ""
             },
             {
               "type": "image",
-              "src": "/images/book/image20.png",
+              "src": "/images/book/image20.jpg",
               "caption": ""
             },
             {
@@ -860,7 +860,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image21.png",
+              "src": "/images/book/image21.jpg",
               "caption": "20-сурет. Параллель сәуле шоқтарының жинағыш (a) және шашыратқыш (b) линза арқылы сынуы"
             },
             {
@@ -877,12 +877,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image22.png",
+              "src": "/images/book/image22.jpg",
               "caption": "21-сурет. Жинағыш линза арқылы алынған кескін"
             },
             {
               "type": "image",
-              "src": "/images/book/image23.png",
+              "src": "/images/book/image23.jpg",
               "caption": "22-сурет. Шашыратқыш линза арқылы алынған кескін"
             },
             {
@@ -901,7 +901,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image24.wmf",
+              "src": "/images/book/image24.jpg",
               "caption": ""
             },
             {
@@ -924,7 +924,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image25.wmf",
+              "src": "/images/book/image25.jpg",
               "caption": ""
             },
             {
@@ -933,7 +933,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image26.emf",
+              "src": "/images/book/image26.jpg",
               "caption": "23-сурет. Линзаның қисықтық радиусы"
             },
             {
@@ -972,43 +972,43 @@
           ],
           "images": [
             {
-              "src": "/images/book/image19.emf",
+              "src": "/images/book/image19.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image20.png",
+              "src": "/images/book/image20.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image19.emf",
+              "src": "/images/book/image19.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image20.png",
+              "src": "/images/book/image20.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image21.png",
+              "src": "/images/book/image21.jpg",
               "caption": "20-сурет. Параллель сәуле шоқтарының жинағыш (a) және шашыратқыш (b) линза арқылы сынуы"
             },
             {
-              "src": "/images/book/image22.png",
+              "src": "/images/book/image22.jpg",
               "caption": "21-сурет. Жинағыш линза арқылы алынған кескін"
             },
             {
-              "src": "/images/book/image23.png",
+              "src": "/images/book/image23.jpg",
               "caption": "22-сурет. Шашыратқыш линза арқылы алынған кескін"
             },
             {
-              "src": "/images/book/image24.wmf",
+              "src": "/images/book/image24.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image25.wmf",
+              "src": "/images/book/image25.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image26.emf",
+              "src": "/images/book/image26.jpg",
               "caption": "23-сурет. Линзаның қисықтық радиусы"
             }
           ]
@@ -1032,7 +1032,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image27.png",
+              "src": "/images/book/image27.jpg",
               "caption": "24-сурет. Жинағыш линзаның сфералық аберрациясы"
             },
             {
@@ -1041,7 +1041,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image28.png",
+              "src": "/images/book/image28.jpg",
               "caption": "25-сурет. Жинағыш линзаның хроматикалық аберрациясы"
             },
             {
@@ -1050,7 +1050,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image29.png",
+              "src": "/images/book/image29.jpg",
               "caption": "26-сурет. Аберрациясының кома түрі"
             },
             {
@@ -1059,7 +1059,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image30.png",
+              "src": "/images/book/image30.jpg",
               "caption": "27-сурет. Астигматизм бейнесі"
             },
             {
@@ -1068,7 +1068,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image31.png",
+              "src": "/images/book/image31.jpg",
               "caption": "28-сурет. Сетка тәріздес (a) дененің линза арқылы алынған ахауы: бөшке тәріздес дистория (b), жастық тәріздес дистория (c)."
             },
             {
@@ -1077,7 +1077,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image32.jpeg",
+              "src": "/images/book/image32.jpg",
               "caption": "29-сурет. Көзден алынған кескін"
             },
             {
@@ -1110,38 +1110,38 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image33.png",
+              "src": "/images/book/image33.jpg",
               "caption": "30-сурет. Көздің көру ахауын түзетуге арналған бейнелер"
             }
           ],
           "formulas": [],
           "images": [
             {
-              "src": "/images/book/image27.png",
+              "src": "/images/book/image27.jpg",
               "caption": "24-сурет. Жинағыш линзаның сфералық аберрациясы"
             },
             {
-              "src": "/images/book/image28.png",
+              "src": "/images/book/image28.jpg",
               "caption": "25-сурет. Жинағыш линзаның хроматикалық аберрациясы"
             },
             {
-              "src": "/images/book/image29.png",
+              "src": "/images/book/image29.jpg",
               "caption": "26-сурет. Аберрациясының кома түрі"
             },
             {
-              "src": "/images/book/image30.png",
+              "src": "/images/book/image30.jpg",
               "caption": "27-сурет. Астигматизм бейнесі"
             },
             {
-              "src": "/images/book/image31.png",
+              "src": "/images/book/image31.jpg",
               "caption": "28-сурет. Сетка тәріздес (a) дененің линза арқылы алынған ахауы: бөшке тәріздес дистория (b), жастық тәріздес дистория (c)."
             },
             {
-              "src": "/images/book/image32.jpeg",
+              "src": "/images/book/image32.jpg",
               "caption": "29-сурет. Көзден алынған кескін"
             },
             {
-              "src": "/images/book/image33.png",
+              "src": "/images/book/image33.jpg",
               "caption": "30-сурет. Көздің көру ахауын түзетуге арналған бейнелер"
             }
           ]
@@ -1181,7 +1181,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image34.jpeg",
+              "src": "/images/book/image34.jpg",
               "caption": "31-сурет. Аудан арқылы өткен жарық ағыны"
             },
             {
@@ -1190,7 +1190,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image35.jpeg",
+              "src": "/images/book/image35.jpg",
               "caption": "32-сурет. Белгілі көлем арқылы өткен жарық ағыны"
             },
             {
@@ -1231,7 +1231,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image36.emf",
+              "src": "/images/book/image36.jpg",
               "caption": "33-сурет. Жарық көзінен денелік бұрыш арқылы таралатын жарық ағыны"
             },
             {
@@ -1254,12 +1254,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image38.jpeg",
+              "src": "/images/book/image38.jpg",
               "caption": "34-сурет. Жарық көзінен жарықталған белгілі бұрышта орналасқан сектор"
             },
             {
               "type": "image",
-              "src": "/images/book/image37.png",
+              "src": "/images/book/image37.jpg",
               "caption": "34-сурет. Жарық көзінен жарықталған белгілі бұрышта орналасқан сектор"
             },
             {
@@ -1284,7 +1284,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image39.jpeg",
+              "src": "/images/book/image39.jpg",
               "caption": "34-сурет. Жарықталған сектордың проекциясы"
             },
             {
@@ -1325,7 +1325,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image40.png",
+              "src": "/images/book/image40.jpg",
               "caption": "35-сурет. Жарық көзінен қашықтыққа байланысты орналасқан жарықталған аудандар"
             },
             {
@@ -1340,7 +1340,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image41.jpeg",
+              "src": "/images/book/image41.jpg",
               "caption": "36-сурет. Бұрыш жасай жарықталған аудан проекциясы"
             },
             {
@@ -1472,35 +1472,35 @@
           ],
           "images": [
             {
-              "src": "/images/book/image34.jpeg",
+              "src": "/images/book/image34.jpg",
               "caption": "31-сурет. Аудан арқылы өткен жарық ағыны"
             },
             {
-              "src": "/images/book/image35.jpeg",
+              "src": "/images/book/image35.jpg",
               "caption": "32-сурет. Белгілі көлем арқылы өткен жарық ағыны"
             },
             {
-              "src": "/images/book/image36.emf",
+              "src": "/images/book/image36.jpg",
               "caption": "33-сурет. Жарық көзінен денелік бұрыш арқылы таралатын жарық ағыны"
             },
             {
-              "src": "/images/book/image38.jpeg",
+              "src": "/images/book/image38.jpg",
               "caption": "34-сурет. Жарық көзінен жарықталған белгілі бұрышта орналасқан сектор"
             },
             {
-              "src": "/images/book/image37.png",
+              "src": "/images/book/image37.jpg",
               "caption": "34-сурет. Жарық көзінен жарықталған белгілі бұрышта орналасқан сектор"
             },
             {
-              "src": "/images/book/image39.jpeg",
+              "src": "/images/book/image39.jpg",
               "caption": "34-сурет. Жарықталған сектордың проекциясы"
             },
             {
-              "src": "/images/book/image40.png",
+              "src": "/images/book/image40.jpg",
               "caption": "35-сурет. Жарық көзінен қашықтыққа байланысты орналасқан жарықталған аудандар"
             },
             {
-              "src": "/images/book/image41.jpeg",
+              "src": "/images/book/image41.jpg",
               "caption": "36-сурет. Бұрыш жасай жарықталған аудан проекциясы"
             }
           ]
@@ -1574,17 +1574,17 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image42.jpeg",
+              "src": "/images/book/image42.jpg",
               "caption": ""
             },
             {
               "type": "image",
-              "src": "/images/book/image43.png",
+              "src": "/images/book/image43.jpg",
               "caption": ""
             },
             {
               "type": "image",
-              "src": "/images/book/image44.png",
+              "src": "/images/book/image44.jpg",
               "caption": ""
             },
             {
@@ -1631,12 +1631,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image45.png",
+              "src": "/images/book/image45.jpg",
               "caption": ""
             },
             {
               "type": "image",
-              "src": "/images/book/image46.png",
+              "src": "/images/book/image46.jpg",
               "caption": ""
             },
             {
@@ -1667,7 +1667,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image47.wmf",
+              "src": "/images/book/image47.jpg",
               "caption": ""
             },
             {
@@ -1720,7 +1720,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image48.jpeg",
+              "src": "/images/book/image48.jpg",
               "caption": "37-сурет. Френель бипризмасы арқылы алынған бейне"
             },
             {
@@ -1733,7 +1733,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image49.png",
+              "src": "/images/book/image49.jpg",
               "caption": "38-сурет.Юнг әдісі арқылы алынған бейне."
             },
             {
@@ -1742,7 +1742,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image49.png",
+              "src": "/images/book/image49.jpg",
               "caption": "39-сурет. Френель айналары арқылы алынған бейне"
             },
             {
@@ -1751,7 +1751,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image49.png",
+              "src": "/images/book/image49.jpg",
               "caption": "40-сурет. Ллойд айнасы арқылы алынған бейне"
             }
           ],
@@ -1780,43 +1780,43 @@
           ],
           "images": [
             {
-              "src": "/images/book/image42.jpeg",
+              "src": "/images/book/image42.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image43.png",
+              "src": "/images/book/image43.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image44.png",
+              "src": "/images/book/image44.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image45.png",
+              "src": "/images/book/image45.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image46.png",
+              "src": "/images/book/image46.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image47.wmf",
+              "src": "/images/book/image47.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image48.jpeg",
+              "src": "/images/book/image48.jpg",
               "caption": "37-сурет. Френель бипризмасы арқылы алынған бейне"
             },
             {
-              "src": "/images/book/image49.png",
+              "src": "/images/book/image49.jpg",
               "caption": "38-сурет.Юнг әдісі арқылы алынған бейне."
             },
             {
-              "src": "/images/book/image49.png",
+              "src": "/images/book/image49.jpg",
               "caption": "39-сурет. Френель айналары арқылы алынған бейне"
             },
             {
-              "src": "/images/book/image49.png",
+              "src": "/images/book/image49.jpg",
               "caption": "40-сурет. Ллойд айнасы арқылы алынған бейне"
             }
           ]
@@ -1848,12 +1848,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image50.png",
+              "src": "/images/book/image50.jpg",
               "caption": ""
             },
             {
               "type": "image",
-              "src": "/images/book/image51.png",
+              "src": "/images/book/image51.jpg",
               "caption": ""
             },
             {
@@ -2047,11 +2047,11 @@
           ],
           "images": [
             {
-              "src": "/images/book/image50.png",
+              "src": "/images/book/image50.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image51.png",
+              "src": "/images/book/image51.jpg",
               "caption": ""
             }
           ]
@@ -2071,12 +2071,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image52.png",
+              "src": "/images/book/image52.jpg",
               "caption": ""
             },
             {
               "type": "image",
-              "src": "/images/book/image53.png",
+              "src": "/images/book/image53.jpg",
               "caption": ""
             },
             {
@@ -2215,11 +2215,11 @@
           ],
           "images": [
             {
-              "src": "/images/book/image52.png",
+              "src": "/images/book/image52.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image53.png",
+              "src": "/images/book/image53.jpg",
               "caption": ""
             }
           ]
@@ -2239,7 +2239,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image54.png",
+              "src": "/images/book/image54.jpg",
               "caption": ""
             },
             {
@@ -2284,7 +2284,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image55.png",
+              "src": "/images/book/image55.jpg",
               "caption": "42-сурет. Френель зоналарын салу"
             },
             {
@@ -2339,7 +2339,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image56.png",
+              "src": "/images/book/image56.jpg",
               "caption": ""
             },
             {
@@ -2505,7 +2505,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image57.png",
+              "src": "/images/book/image57.jpg",
               "caption": "44-сурет. Фроунгоффер тәжірибесі"
             },
             {
@@ -2644,19 +2644,19 @@
           ],
           "images": [
             {
-              "src": "/images/book/image54.png",
+              "src": "/images/book/image54.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image55.png",
+              "src": "/images/book/image55.jpg",
               "caption": "42-сурет. Френель зоналарын салу"
             },
             {
-              "src": "/images/book/image56.png",
+              "src": "/images/book/image56.jpg",
               "caption": ""
             },
             {
-              "src": "/images/book/image57.png",
+              "src": "/images/book/image57.jpg",
               "caption": "44-сурет. Фроунгоффер тәжірибесі"
             }
           ]
@@ -2680,7 +2680,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image58.png",
+              "src": "/images/book/image58.jpg",
               "caption": "45-сурет. Бір саңылау арқылы алынған дифракциялық бейне"
             },
             {
@@ -2734,7 +2734,7 @@
           ],
           "images": [
             {
-              "src": "/images/book/image58.png",
+              "src": "/images/book/image58.jpg",
               "caption": "45-сурет. Бір саңылау арқылы алынған дифракциялық бейне"
             }
           ]
@@ -2758,7 +2758,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image59.png",
+              "src": "/images/book/image59.jpg",
               "caption": "46-сурет. Дифракциялық тодан өткен сәулеллер бейнесі"
             },
             {
@@ -2804,7 +2804,7 @@
           ],
           "images": [
             {
-              "src": "/images/book/image59.png",
+              "src": "/images/book/image59.jpg",
               "caption": "46-сурет. Дифракциялық тодан өткен сәулеллер бейнесі"
             }
           ]
@@ -2824,7 +2824,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image60.png",
+              "src": "/images/book/image60.jpg",
               "caption": "47-сурет. И.Ньютонның тәжірибе жасау сәті"
             },
             {
@@ -2833,7 +2833,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image61.png",
+              "src": "/images/book/image61.jpg",
               "caption": "48-сурет. Призма арқылы ақ жарықтың жеті түске жіктелуі"
             },
             {
@@ -2842,7 +2842,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image62.png",
+              "src": "/images/book/image62.jpg",
               "caption": "49-сурет. Призмадағы сәуленің жүру жолы"
             },
             {
@@ -2943,12 +2943,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image63.png",
+              "src": "/images/book/image63.jpg",
               "caption": "50-сурет. Сыну көрсеткішінің жарық жиілігіне және толқын ұзындығына тәуелділігі және нормаль, аномальды дисперсияның пайда болуы"
             },
             {
               "type": "image",
-              "src": "/images/book/image64.png",
+              "src": "/images/book/image64.jpg",
               "caption": "50-сурет. Сыну көрсеткішінің жарық жиілігіне және толқын ұзындығына тәуелділігі және нормаль, аномальды дисперсияның пайда болуы"
             },
             {
@@ -2957,12 +2957,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image65.png",
+              "src": "/images/book/image65.jpg",
               "caption": "51-сурет. Жарықтың шағылуына байланысты түстердің пайда болуы"
             },
             {
               "type": "image",
-              "src": "/images/book/image66.png",
+              "src": "/images/book/image66.jpg",
               "caption": "51-сурет. Жарықтың шағылуына байланысты түстердің пайда болуы"
             },
             {
@@ -2993,7 +2993,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image67.png",
+              "src": "/images/book/image67.jpg",
               "caption": "52-сурет. Жарықтың заттан жұтылуы"
             },
             {
@@ -3058,35 +3058,35 @@
           ],
           "images": [
             {
-              "src": "/images/book/image60.png",
+              "src": "/images/book/image60.jpg",
               "caption": "47-сурет. И.Ньютонның тәжірибе жасау сәті"
             },
             {
-              "src": "/images/book/image61.png",
+              "src": "/images/book/image61.jpg",
               "caption": "48-сурет. Призма арқылы ақ жарықтың жеті түске жіктелуі"
             },
             {
-              "src": "/images/book/image62.png",
+              "src": "/images/book/image62.jpg",
               "caption": "49-сурет. Призмадағы сәуленің жүру жолы"
             },
             {
-              "src": "/images/book/image63.png",
+              "src": "/images/book/image63.jpg",
               "caption": "50-сурет. Сыну көрсеткішінің жарық жиілігіне және толқын ұзындығына тәуелділігі және нормаль, аномальды дисперсияның пайда болуы"
             },
             {
-              "src": "/images/book/image64.png",
+              "src": "/images/book/image64.jpg",
               "caption": "50-сурет. Сыну көрсеткішінің жарық жиілігіне және толқын ұзындығына тәуелділігі және нормаль, аномальды дисперсияның пайда болуы"
             },
             {
-              "src": "/images/book/image65.png",
+              "src": "/images/book/image65.jpg",
               "caption": "51-сурет. Жарықтың шағылуына байланысты түстердің пайда болуы"
             },
             {
-              "src": "/images/book/image66.png",
+              "src": "/images/book/image66.jpg",
               "caption": "51-сурет. Жарықтың шағылуына байланысты түстердің пайда болуы"
             },
             {
-              "src": "/images/book/image67.png",
+              "src": "/images/book/image67.jpg",
               "caption": "52-сурет. Жарықтың заттан жұтылуы"
             }
           ]
@@ -3106,7 +3106,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image68.png",
+              "src": "/images/book/image68.jpg",
               "caption": "53-сурет. Жарықтың электромагниттік толқын түрі"
             },
             {
@@ -3119,7 +3119,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image69.png",
+              "src": "/images/book/image69.jpg",
               "caption": "54-сурет. Жарық поляризациясы"
             },
             {
@@ -3128,7 +3128,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image70.png",
+              "src": "/images/book/image70.jpg",
               "caption": "55-сурет. Жарық түрлері: табиғи жарық(а), ішінәра поляризацияланған жарық(б), жазық поляризацияланған жарық(с)"
             },
             {
@@ -3137,7 +3137,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image71.png",
+              "src": "/images/book/image71.jpg",
               "caption": "56-сурет. Поляризация түрлері (а)сызықты, (б)дөңгелек, (с)элипстік"
             },
             {
@@ -3146,7 +3146,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image72.png",
+              "src": "/images/book/image72.jpg",
               "caption": "57-сурет. Шағылған(а) және сынған (б)сәулелер шоғының жартылай поляризациясы"
             },
             {
@@ -3183,23 +3183,23 @@
           ],
           "images": [
             {
-              "src": "/images/book/image68.png",
+              "src": "/images/book/image68.jpg",
               "caption": "53-сурет. Жарықтың электромагниттік толқын түрі"
             },
             {
-              "src": "/images/book/image69.png",
+              "src": "/images/book/image69.jpg",
               "caption": "54-сурет. Жарық поляризациясы"
             },
             {
-              "src": "/images/book/image70.png",
+              "src": "/images/book/image70.jpg",
               "caption": "55-сурет. Жарық түрлері: табиғи жарық(а), ішінәра поляризацияланған жарық(б), жазық поляризацияланған жарық(с)"
             },
             {
-              "src": "/images/book/image71.png",
+              "src": "/images/book/image71.jpg",
               "caption": "56-сурет. Поляризация түрлері (а)сызықты, (б)дөңгелек, (с)элипстік"
             },
             {
-              "src": "/images/book/image72.png",
+              "src": "/images/book/image72.jpg",
               "caption": "57-сурет. Шағылған(а) және сынған (б)сәулелер шоғының жартылай поляризациясы"
             }
           ]
@@ -3259,12 +3259,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image73.png",
+              "src": "/images/book/image73.jpg",
               "caption": "58-сурет. Абсолют қара дене моделі"
             },
             {
               "type": "image",
-              "src": "/images/book/image74.png",
+              "src": "/images/book/image74.jpg",
               "caption": "58-сурет. Абсолют қара дене моделі"
             },
             {
@@ -3335,7 +3335,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image75.png",
+              "src": "/images/book/image75.jpg",
               "caption": "59-сурет. Әртүрлі температурадағы абсолют қара дененің спектрлік таралу графигі r(\\omega ,T)"
             },
             {
@@ -3382,7 +3382,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image76.png",
+              "src": "/images/book/image76.jpg",
               "caption": "60-сурет. T=1600R температурадағы абсолют қара дененің спектрлік таралу графигі r\\left(\\lambda\\right)\\text{мен} \\text{Рэлей}-\\text{Джинс} \\text{теңдеуін} \\text{салыстыру}"
             },
             {
@@ -3480,19 +3480,19 @@
           ],
           "images": [
             {
-              "src": "/images/book/image73.png",
+              "src": "/images/book/image73.jpg",
               "caption": "58-сурет. Абсолют қара дене моделі"
             },
             {
-              "src": "/images/book/image74.png",
+              "src": "/images/book/image74.jpg",
               "caption": "58-сурет. Абсолют қара дене моделі"
             },
             {
-              "src": "/images/book/image75.png",
+              "src": "/images/book/image75.jpg",
               "caption": "59-сурет. Әртүрлі температурадағы абсолют қара дененің спектрлік таралу графигі r(\\omega ,T)"
             },
             {
-              "src": "/images/book/image76.png",
+              "src": "/images/book/image76.jpg",
               "caption": "60-сурет. T=1600R температурадағы абсолют қара дененің спектрлік таралу графигі r\\left(\\lambda\\right)\\text{мен} \\text{Рэлей}-\\text{Джинс} \\text{теңдеуін} \\text{салыстыру}"
             }
           ]
@@ -3512,7 +3512,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image77.png",
+              "src": "/images/book/image77.jpg",
               "caption": "61-сурет. Фотоэффект зерттеу тәжірибесінің сызбасы"
             },
             {
@@ -3529,7 +3529,7 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image78.png",
+              "src": "/images/book/image78.jpg",
               "caption": "62-сурет. Фотоэффект құбылысын зерттейтін схема"
             },
             {
@@ -3538,12 +3538,12 @@
             },
             {
               "type": "image",
-              "src": "/images/book/image79.png",
+              "src": "/images/book/image79.jpg",
               "caption": "63-сурет. Фотоэффектінің қанығу тоғы"
             },
             {
               "type": "image",
-              "src": "/images/book/image80.png",
+              "src": "/images/book/image80.jpg",
               "caption": "64-сурет. Фотоэффекттегі қызыл шекара"
             },
             {
@@ -3629,19 +3629,19 @@
           ],
           "images": [
             {
-              "src": "/images/book/image77.png",
+              "src": "/images/book/image77.jpg",
               "caption": "61-сурет. Фотоэффект зерттеу тәжірибесінің сызбасы"
             },
             {
-              "src": "/images/book/image78.png",
+              "src": "/images/book/image78.jpg",
               "caption": "62-сурет. Фотоэффект құбылысын зерттейтін схема"
             },
             {
-              "src": "/images/book/image79.png",
+              "src": "/images/book/image79.jpg",
               "caption": "63-сурет. Фотоэффектінің қанығу тоғы"
             },
             {
-              "src": "/images/book/image80.png",
+              "src": "/images/book/image80.jpg",
               "caption": "64-сурет. Фотоэффекттегі қызыл шекара"
             }
           ]
