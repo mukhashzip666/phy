@@ -246,14 +246,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [state.readSections, state.miniTestScores, state.finalTestScores]
   );
 
-  // Total 20 sections + 3 final tests + 9 labs = 32 milestones
+  // Total 20 sections + 3 final tests (x3) + 12 labs = 41 milestones
   const overallProgress = React.useMemo(() => {
     const readScore = Math.min(20, state.readSections.length);
     const finalPassed = ["mod-1", "mod-2", "mod-3"].filter(
       (m) => (state.finalTestScores[m] ?? 0) >= 70
     ).length;
-    const labsDone = Math.min(9, state.completedLabs.length);
-    return Math.round(((readScore + finalPassed * 3 + labsDone) / 38) * 100);
+    const labsDone = Math.min(12, state.completedLabs.length);
+    return Math.round(((readScore + finalPassed * 3 + labsDone) / 41) * 100);
   }, [state.readSections, state.finalTestScores, state.completedLabs]);
 
   const sendAiMessage = useCallback(

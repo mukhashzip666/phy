@@ -130,6 +130,37 @@ function LabPhetThumbnail({ id }: { id: number }) {
             <path d="M222 92 L238 92 Q256 42 290 42" fill="none" stroke="#0284c7" strokeWidth="2.5" />
           </>
         )}
+        {id === 10 && (
+          <>
+            <rect x="0" y="0" width="320" height="130" fill="#0b1120" />
+            <polygon points="48,65 215,20 215,110" fill="#fde047" fillOpacity="0.24" />
+            <circle cx="48" cy="65" r="14" fill="#fde047" />
+            <rect x="212" y="34" width="10" height="62" rx="3" fill="#38bdf8" />
+            <line x1="35" y1="112" x2="230" y2="112" stroke="#64748b" strokeWidth="3" />
+            <rect x="242" y="20" width="66" height="90" rx="8" fill="#0f172a" stroke="#334155" />
+            <path d="M250 34 Q264 88 300 98" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+          </>
+        )}
+        {id === 11 && (
+          <>
+            <rect x="0" y="0" width="320" height="130" fill="#0b1120" />
+            <path d="M120 14 Q146 65 120 116 Q94 65 120 14 Z" fill="#38bdf8" fillOpacity="0.35" stroke="#7dd3fc" strokeWidth="2" />
+            <polyline points="20,26 120,26 220,65 290,92" fill="none" stroke="#8b5cf6" strokeWidth="2" />
+            <polyline points="20,44 120,44 256,65 290,78" fill="none" stroke="#22c55e" strokeWidth="2" />
+            <polyline points="20,104 120,104 282,65 305,58" fill="none" stroke="#ef4444" strokeWidth="2" />
+          </>
+        )}
+        {id === 12 && (
+          <>
+            <rect x="0" y="0" width="320" height="130" fill="#0b1120" />
+            <line x1="20" y1="65" x2="295" y2="65" stroke="#475569" strokeDasharray="4 4" />
+            <path d="M24 65 Q36 48 48 65 T72 65 T96 65 T120 65 T144 65" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+            <line x1="156" y1="65" x2="245" y2="24" stroke="#f59e0b" strokeWidth="3" />
+            <line x1="156" y1="65" x2="240" y2="108" stroke="#2dd4bf" strokeDasharray="4 3" strokeWidth="2" />
+            <circle cx="156" cy="65" r="8" fill="#38bdf8" stroke="#ffffff" strokeWidth="1.5" />
+            <circle cx="225" cy="100" r="6" fill="#2dd4bf" />
+          </>
+        )}
       </svg>
 
       <div className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-amber-400/95 px-2.5 py-1 text-[10px] font-extrabold text-slate-950 shadow">
@@ -145,8 +176,8 @@ export default function LabsIndexPage() {
 
   useEffect(() => {
     setPageContext({
-      pageTitle: "Виртуалды зертхана — 9 интерактивті PhET-симуляция",
-      summary: "HTML5 Canvas негізіндегі 9 интерактивті PhET-стильдегі зертханалық жұмыс тізімі",
+      pageTitle: "Виртуалды зертхана — 12 интерактивті PhET-симуляция",
+      summary: "HTML5 Canvas негізіндегі 12 интерактивті PhET-стильдегі зертханалық жұмыс тізімі",
     });
   }, [setPageContext]);
 
@@ -160,15 +191,15 @@ export default function LabsIndexPage() {
             </div>
             <div>
               <h1 className="text-lg font-extrabold text-slate-900 sm:text-2xl">
-                Виртуалды зертхана (9 интерактивті PhET-симуляция)
+                Виртуалды зертхана (12 интерактивті PhET-симуляция)
               </h1>
               <p className="text-xs text-slate-500">
-                Тікелей экранда сүйреп басқару (лазер, транспортир, қарындаш, фокус), 60 FPS анимация, өлшеу кестесі және PhET Original режимі
+                Тікелей экранда сүйреп басқару (лазер, транспортир, қарындаш, фокус, люксметр, Комптон бұрышы), 60 FPS анимация, өлшеу кестесі және PhET Original режимі
               </p>
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-teal-700 sm:px-4 sm:py-2">
-            Орындалды: {completedLabs.length} / 9
+            Орындалды: {completedLabs.length} / 12
           </div>
         </div>
       </div>

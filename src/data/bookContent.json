@@ -1019,7 +1019,8 @@
           "title": "§ 1.6. Линзалар аберрациясы. Көз — оптикалық жүйе",
           "page": 26,
           "labIds": [
-            3
+            3,
+            11
           ],
           "blocks": [
             {
@@ -1151,7 +1152,9 @@
           "moduleId": "mod-1",
           "title": "§ 1.7. Фотометрия негіздері",
           "page": 32,
-          "labIds": [],
+          "labIds": [
+            10
+          ],
           "blocks": [
             {
               "type": "paragraph",
@@ -3795,7 +3798,9 @@
           "moduleId": "mod-3",
           "title": "§ 3.4. Фотонның массасы мен импульсы",
           "page": 89,
-          "labIds": [],
+          "labIds": [
+            12
+          ],
           "blocks": [
             {
               "type": "paragraph",

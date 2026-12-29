@@ -60,6 +60,22 @@ export interface PhetLabState {
   metalWorkEv: number;
   photoIntensity: number;
   voltage: number;
+  // Lab 10: Photometry & Inverse Square Law
+  lampCandela: number;
+  photoDist: number; // meters 0.5..4.0
+  setPhotoDist: (v: number) => void;
+  tiltAngle: number; // degrees 0..80
+  // Lab 11: Lens Aberrations
+  aberrationMode: "spherical" | "chromatic" | "achromat";
+  apertureRatio: number; // 0.3..1.0
+  lensPower: number; // 0.5..1.5
+  // Lab 12: Compton Effect & Radiation Pressure
+  quantumMode: "compton" | "pressure";
+  comptonAngle: number; // degrees 0..180
+  setComptonAngle: (v: number) => void;
+  xrayLambdaPm: number; // pm 20..120
+  laserIntensityKw: number; // kW/m^2 10..200
+  surfaceReflect: number; // 0..1
 }
 
 const LOGICAL_W = 840;
@@ -353,7 +369,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
   const protractorPos = useRef({ x: LOGICAL_W / 2, y: LOGICAL_H / 2 });
   const meterPos = useRef({ x: 650, y: 120 });
   const dragMode = useRef<
-    null | "laser" | "protractor" | "meter" | "object" | "focus" | "polar" | "prismLaser"
+    null | "laser" | "protractor" | "meter" | "object" | "focus" | "polar" | "prismLaser" | "lamp" | "compton"
   >(null);
   const [cursorStyle, setCursorStyle] = useState("default");
   const hoverTarget = useRef<string | null>(null);
@@ -421,6 +437,21 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
     if (s.labId === 7 && s.polarMode === "malus") {
       const p2x = cx + 65;
       if (Math.hypot(x - p2x, y - cy) < 76) return "polar";
+    }
+
+    if (s.labId === 10) {
+      const sensorX = 110 + ((s.photoDist - 0.5) / 3.5) * 420;
+      if (Math.hypot(x - sensorX, y - cy) < 46) return "lamp";
+    }
+
+    if (s.labId === 12 && s.quantumMode === "compton") {
+      const scx = 320;
+      const scy = cy;
+      const r = 140;
+      const rad = (s.comptonAngle * Math.PI) / 180;
+      const hx = scx + Math.cos(rad) * r;
+      const hy = scy - Math.sin(rad) * r;
+      if (Math.hypot(x - hx, y - hy) < 48) return "compton";
     }
 
     return null;
@@ -501,6 +532,15 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       let deg = Math.round((ang * 180) / Math.PI);
       if (deg < 0) deg += 360;
       s.setPolarAngle(deg % 360);
+    } else if (dragMode.current === "lamp") {
+      const nextR = Math.round((0.5 + ((pt.x - 110) / 420) * 3.5) * 20) / 20;
+      s.setPhotoDist(Math.max(0.5, Math.min(4.0, nextR)));
+    } else if (dragMode.current === "compton") {
+      const scx = 320;
+      const ang = Math.atan2(cy - pt.y, pt.x - scx);
+      let deg = Math.round((ang * 180) / Math.PI);
+      if (deg < 0) deg = Math.abs(deg);
+      s.setComptonAngle(Math.max(0, Math.min(180, deg)));
     }
   };
 
@@ -2001,6 +2041,581 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
           tubeX + 18,
           tubeY - 12
         );
+      }
+
+      // ================================================================
+      // LAB 10: PhET-style Photometry & Inverse Square Law (E = I cosθ / r²)
+      // ================================================================
+      else if (s.labId === 10) {
+        ctx.fillStyle = "#0b1120";
+        ctx.fillRect(0, 0, W, H);
+
+        const lampX = 82;
+        const railY = cy + 125;
+        const sensorX = 110 + ((s.photoDist - 0.5) / 3.5) * 420;
+        const tiltRad = s.tiltAngle * rad;
+        const lux = (s.lampCandela * Math.cos(tiltRad)) / (s.photoDist * s.photoDist);
+
+        // Graduated optical bench rail (0.5 m .. 4.0 m)
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(70, railY);
+        ctx.lineTo(548, railY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4].forEach((rMark) => {
+          const rx = 110 + ((rMark - 0.5) / 3.5) * 420;
+          ctx.strokeStyle = "#64748b";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(rx, railY - 6);
+          ctx.lineTo(rx, railY + 6);
+          ctx.stroke();
+          ctx.fillText(`${rMark} м`, rx, railY + 22);
+        });
+        ctx.textAlign = "left";
+
+        // Light cone expanding from lamp to sensor
+        const halfSpread = 22 + (sensorX - lampX) * 0.24;
+        const beamIntensity = Math.min(0.75, Math.max(0.1, s.lampCandela / 260));
+        const coneGrad = ctx.createLinearGradient(lampX, cy, sensorX, cy);
+        coneGrad.addColorStop(0, `rgba(253, 224, 71, ${beamIntensity})`);
+        coneGrad.addColorStop(1, `rgba(56, 189, 248, ${beamIntensity * 0.18})`);
+        ctx.fillStyle = coneGrad;
+        ctx.beginPath();
+        ctx.moveTo(lampX, cy);
+        ctx.lineTo(sensorX, cy - halfSpread);
+        ctx.lineTo(sensorX, cy + halfSpread);
+        ctx.closePath();
+        ctx.fill();
+
+        // Reference inverse-square grid frames at r=1, r=2, r=3
+        [1, 2, 3].forEach((rk) => {
+          const rx = 110 + ((rk - 0.5) / 3.5) * 420;
+          const h = 18 + (rx - lampX) * 0.17;
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(rx - 3, cy - h, 6, h * 2);
+        });
+
+        // Glowing Lamp on stand
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(lampX, cy + 16);
+        ctx.lineTo(lampX, railY);
+        ctx.stroke();
+
+        const lampGlow = ctx.createRadialGradient(lampX, cy, 4, lampX, cy, 38);
+        lampGlow.addColorStop(0, "#ffffff");
+        lampGlow.addColorStop(0.4, "#fde047");
+        lampGlow.addColorStop(1, "rgba(250, 204, 21, 0)");
+        ctx.fillStyle = lampGlow;
+        ctx.beginPath();
+        ctx.arc(lampX, cy, 38, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(lampX, cy, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draggable Tilting Luxmeter Sensor Plate
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(sensorX, cy);
+        ctx.lineTo(sensorX, railY);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(sensorX, cy);
+        ctx.rotate(tiltRad);
+        const plateH = 54;
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = hoverTarget.current === "lamp" ? "#facc15" : "#38bdf8";
+        ctx.lineWidth = 3;
+        drawRoundedRect(ctx, -7, -plateH, 14, plateH * 2, 4);
+        ctx.fill();
+        ctx.stroke();
+        // Lit sensor face on left
+        ctx.fillStyle = `rgba(253, 224, 71, ${Math.min(1, lux / 150)})`;
+        ctx.fillRect(-7, -plateH + 6, 4, (plateH - 6) * 2);
+        // Normal vector arrow
+        ctx.strokeStyle = "#38bdf8";
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-7, 0);
+        ctx.lineTo(-54, 0);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Right Side: Digital Luxmeter + Live E(r) Inverse-Square Graph
+        const gx = 576;
+        const gy = 30;
+        const gw = W - gx - 24;
+        const gh = H - 60;
+        ctx.fillStyle = "#0f172a";
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 2;
+        drawRoundedRect(ctx, gx, gy, gw, gh, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        // Digital Lux readout box
+        ctx.fillStyle = "#1e293b";
+        drawRoundedRect(ctx, gx + 16, gy + 16, gw - 32, 74, 12);
+        ctx.fill();
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 10px Inter, sans-serif";
+        ctx.fillText("ЛЮКСМЕТР  E = I·cosθ / r²", gx + 28, gy + 36);
+        ctx.fillStyle = "#fde047";
+        ctx.font = "bold 26px monospace";
+        ctx.fillText(`${lux.toFixed(1)} лк`, gx + 28, gy + 72);
+
+        // E(r) 1/r^2 Curve
+        const px0 = gx + 26;
+        const py0 = gy + gh - 38;
+        const pw = gw - 46;
+        const ph = gh - 158;
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px0, py0 - ph);
+        ctx.lineTo(px0, py0);
+        ctx.lineTo(px0 + pw, py0);
+        ctx.stroke();
+
+        const maxE = Math.max(100, s.lampCandela / 0.25);
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const rv = 0.5 + (i / 100) * 3.5;
+          const ev = (s.lampCandela * Math.cos(tiltRad)) / (rv * rv);
+          const x = px0 + (i / 100) * pw;
+          const y = py0 - Math.min(1, ev / maxE) * (ph - 10);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Live operating dot on E(r) curve
+        const dotX = px0 + ((s.photoDist - 0.5) / 3.5) * pw;
+        const dotY = py0 - Math.min(1, lux / maxE) * (ph - 10);
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "11px Inter, sans-serif";
+        ctx.fillText("r (м)", px0 + pw - 24, py0 + 18);
+        ctx.fillText("E (лк)", px0 + 6, py0 - ph + 12);
+
+        ctx.fillStyle = "rgba(30, 41, 59, 0.85)";
+        drawRoundedRect(ctx, 20, H - 36, 250, 24, 12);
+        ctx.fill();
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 10.5px Inter, sans-serif";
+        ctx.fillText("↔ Люксметр экранын рельспен сүйреңіз", 32, H - 20);
+      }
+
+      // ================================================================
+      // LAB 11: PhET-style Lens Aberrations (Spherical / Chromatic / Achromat)
+      // ================================================================
+      else if (s.labId === 11) {
+        ctx.fillStyle = "#0b1120";
+        ctx.fillRect(0, 0, W, H);
+
+        const lensX = 270;
+        const lensH = 148;
+        const apertureH = lensH * s.apertureRatio;
+        const baseF = 340 / s.lensPower;
+
+        // Principal optical axis
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+        ctx.setLineDash([7, 5]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(20, cy);
+        ctx.lineTo(W - 20, cy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Adjustable Aperture Diaphragm Slit in front of lens
+        const diaX = lensX - 52;
+        ctx.fillStyle = "#334155";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(diaX - 5, 22, 10, cy - apertureH - 22);
+        ctx.strokeRect(diaX - 5, 22, 10, cy - apertureH - 22);
+        ctx.fillRect(diaX - 5, cy + apertureH, 10, H - 22 - (cy + apertureH));
+        ctx.strokeRect(diaX - 5, cy + apertureH, 10, H - 22 - (cy + apertureH));
+
+        // Thick Glass Lens (or Achromatic Doublet)
+        const thick = 34 * s.lensPower;
+        const gGrad = ctx.createLinearGradient(lensX - thick, cy, lensX + thick, cy);
+        gGrad.addColorStop(0, "rgba(125, 211, 252, 0.25)");
+        gGrad.addColorStop(0.5, "rgba(224, 242, 254, 0.55)");
+        gGrad.addColorStop(1, "rgba(56, 189, 248, 0.28)");
+        ctx.fillStyle = gGrad;
+        ctx.strokeStyle = "#7dd3fc";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(lensX, cy - lensH);
+        ctx.quadraticCurveTo(lensX + thick, cy, lensX, cy + lensH);
+        ctx.quadraticCurveTo(lensX - thick, cy, lensX, cy - lensH);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        if (s.aberrationMode === "achromat") {
+          // Cemented flint diverging lens element attached on right!
+          ctx.fillStyle = "rgba(167, 139, 250, 0.28)";
+          ctx.strokeStyle = "#c4b5fd";
+          ctx.beginPath();
+          ctx.moveTo(lensX, cy - lensH);
+          ctx.lineTo(lensX + 26, cy - lensH);
+          ctx.lineTo(lensX + 26, cy + lensH);
+          ctx.lineTo(lensX, cy + lensH);
+          ctx.quadraticCurveTo(lensX + thick, cy, lensX, cy - lensH);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Ray tracing for each aberration mode
+        const rayFracs = [-0.92, -0.68, -0.44, -0.2, 0.2, 0.44, 0.68, 0.92];
+        const passedFracs = rayFracs.filter((fr) => Math.abs(fr) <= s.apertureRatio + 0.02);
+
+        if (s.aberrationMode === "spherical") {
+          passedFracs.forEach((fr) => {
+            const ry = cy + fr * lensH;
+            // Marginal rays focus much closer to lens!
+            const fShift = fr * fr * 115 * s.lensPower;
+            const fx = lensX + baseF - fShift;
+            const isMarginal = Math.abs(fr) > 0.55;
+            const col = isMarginal ? "#f59e0b" : "#38bdf8";
+            drawGlowingBeam(ctx, 32, ry, lensX, ry, col, 2.2, 0.85);
+            const endX = W - 40;
+            const endY = cy + ((ry - cy) * (fx - endX)) / (fx - lensX);
+            drawGlowingBeam(ctx, lensX, ry, endX, endY, col, 2.2, 0.85);
+          });
+
+          const fParax = lensX + baseF;
+          const fMarg = lensX + baseF - s.apertureRatio * s.apertureRatio * 115 * s.lensPower;
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.arc(fParax, cy, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#f59e0b";
+          ctx.beginPath();
+          ctx.arc(fMarg, cy, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = "bold 12px Inter, sans-serif";
+          ctx.fillStyle = "#f59e0b";
+          ctx.fillText("F_шеткі", fMarg - 24, cy + 28);
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillText("F_орталық", fParax - 24, cy - 18);
+        } else {
+          // Chromatic or Achromat
+          const chromColors = [
+            { name: "Қызыл", col: "#ef4444", shift: s.aberrationMode === "achromat" ? 4 : 44 },
+            { name: "Жасыл", col: "#22c55e", shift: 0 },
+            { name: "Күлгін", col: "#8b5cf6", shift: s.aberrationMode === "achromat" ? -5 : -52 },
+          ];
+          [-0.75, -0.35, 0.35, 0.75]
+            .filter((fr) => Math.abs(fr) <= s.apertureRatio + 0.02)
+            .forEach((fr) => {
+              const ry = cy + fr * lensH;
+              drawGlowingBeam(ctx, 32, ry, lensX, ry, "#f8fafc", 3, 0.85);
+              chromColors.forEach((cc) => {
+                const fx = lensX + baseF + cc.shift;
+                const endX = W - 40;
+                const endY = cy + ((ry - cy) * (fx - endX)) / (fx - lensX);
+                drawGlowingBeam(ctx, lensX, ry, endX, endY, cc.col, 2.1, 0.88);
+              });
+            });
+
+          chromColors.forEach((cc, i) => {
+            const fx = lensX + baseF + cc.shift;
+            ctx.fillStyle = cc.col;
+            ctx.beginPath();
+            ctx.arc(fx, cy, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = "bold 11px Inter, sans-serif";
+            ctx.fillText(cc.name, fx - 18, i === 2 ? cy - 18 : i === 0 ? cy + 28 : cy + 44);
+          });
+        }
+
+        // Top-right Spot Sharpness Gauge Card
+        const blurMag =
+          s.aberrationMode === "achromat"
+            ? 0.6
+            : s.aberrationMode === "spherical"
+            ? s.apertureRatio * s.apertureRatio * 22
+            : 18;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+        ctx.strokeStyle = "#334155";
+        drawRoundedRect(ctx, W - 196, 18, 178, 86, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 10px Inter, sans-serif";
+        ctx.fillText("ФОКУС ДАҒЫНЫҢ АЙҚЫНДЫҒЫ", W - 184, 36);
+        const spotGrad = ctx.createRadialGradient(W - 107, 68, 2, W - 107, 68, 6 + blurMag);
+        spotGrad.addColorStop(0, "#ffffff");
+        spotGrad.addColorStop(0.5, s.aberrationMode === "chromatic" ? "#a855f7" : "#38bdf8");
+        spotGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = spotGrad;
+        ctx.beginPath();
+        ctx.arc(W - 107, 68, 6 + blurMag, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "bold 12px Inter, sans-serif";
+        ctx.fillText(`Диафрагма: ${Math.round(s.apertureRatio * 100)}%`, 24, 32);
+      }
+
+      // ================================================================
+      // LAB 12: PhET-style Compton Scattering & Lebedev Radiation Pressure
+      // ================================================================
+      else if (s.labId === 12) {
+        ctx.fillStyle = "#0b1120";
+        ctx.fillRect(0, 0, W, H);
+
+        if (s.quantumMode === "compton") {
+          const scx = 320;
+          const scy = cy;
+          const th = s.comptonAngle * rad;
+          const lambdaC = 2.426; // pm
+          const dLambda = lambdaC * (1 - Math.cos(th));
+          const lambdaPrime = s.xrayLambdaPm + dLambda;
+
+          // Reference horizontal axis
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+          ctx.setLineDash([6, 5]);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(40, scy);
+          ctx.lineTo(W - 60, scy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Helper to draw animated wave-packet photon
+          const drawPhotonWave = (
+            x1: number,
+            y1: number,
+            x2: number,
+            y2: number,
+            wlPx: number,
+            color: string,
+            phase: number
+          ) => {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const len = Math.hypot(dx, dy);
+            const ang = Math.atan2(dy, dx);
+            ctx.save();
+            ctx.translate(x1, y1);
+            ctx.rotate(ang);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            for (let t = 0; t <= len; t += 2) {
+              const env = Math.sin((t / len) * Math.PI);
+              const y = Math.sin((t / wlPx) * Math.PI * 2 - phase) * 14 * Math.pow(env, 0.6);
+              if (t === 0) ctx.moveTo(t, y);
+              else ctx.lineTo(t, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          };
+
+          const prog = (tick * 0.45) % 1;
+          const inWlPx = Math.max(10, (s.xrayLambdaPm / 40) * 14);
+          const outWlPx = inWlPx * (lambdaPrime / s.xrayLambdaPm);
+
+          // Incident photon (left -> center electron)
+          drawPhotonWave(60, scy, scx - 16, scy, inWlPx, "#38bdf8", tick * 6);
+
+          // Scattered photon direction (draggable!)
+          const scatterLen = 210;
+          const sx = scx + Math.cos(th) * scatterLen;
+          const sy = scy - Math.sin(th) * scatterLen;
+          const outCol = dLambda > 2.8 ? "#f97316" : dLambda > 1.2 ? "#eab308" : "#22d3ee";
+          drawPhotonWave(scx + Math.cos(th) * 16, scy - Math.sin(th) * 16, sx, sy, outWlPx, outCol, tick * 6);
+
+          // Draggable yellow target handle on scattered photon
+          const hx = scx + Math.cos(th) * 140;
+          const hy = scy - Math.sin(th) * 140;
+          ctx.fillStyle = hoverTarget.current === "compton" ? "#fde047" : "#f59e0b";
+          ctx.beginPath();
+          ctx.arc(hx, hy, 8, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Recoil Electron flying downward-right
+          if (s.comptonAngle > 2) {
+            const recoilPhi = Math.atan2(Math.sin(th), 1 - Math.cos(th) + 0.15);
+            const ex = scx + Math.cos(recoilPhi) * (40 + prog * 175);
+            const ey = scy + Math.sin(recoilPhi) * (40 + prog * 175);
+            ctx.strokeStyle = "rgba(45, 212, 191, 0.45)";
+            ctx.setLineDash([4, 4]);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(scx, scy);
+            ctx.lineTo(scx + Math.cos(recoilPhi) * 210, scy + Math.sin(recoilPhi) * 210);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = "#2dd4bf";
+            ctx.beginPath();
+            ctx.arc(ex, ey, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#020617";
+            ctx.font = "bold 10px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("e⁻", ex, ey + 3.5);
+            ctx.textAlign = "left";
+          }
+
+          // Stationary target electron at collision center
+          ctx.fillStyle = "#38bdf8";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(scx, scy, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Scattering angle arc θ
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(scx, scy, 48, -th, 0);
+          ctx.stroke();
+
+          // Info panel on right
+          ctx.fillStyle = "#0f172a";
+          ctx.strokeStyle = "#334155";
+          drawRoundedRect(ctx, W - 260, 32, 236, 152, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#38bdf8";
+          ctx.font = "bold 11px Inter, sans-serif";
+          ctx.fillText("КОМПТОН ШАШЫРАУЫ", W - 244, 56);
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = "12px monospace";
+          ctx.fillText(`λ  = ${s.xrayLambdaPm.toFixed(1)} пм`, W - 244, 84);
+          ctx.fillText(`Δλ = +${dLambda.toFixed(3)} пм`, W - 244, 108);
+          ctx.fillStyle = outCol;
+          ctx.font = "bold 13px monospace";
+          ctx.fillText(`λ' = ${lambdaPrime.toFixed(2)} пм`, W - 244, 134);
+          ctx.fillStyle = "#facc15";
+          ctx.fillText(`θ  = ${s.comptonAngle}°`, W - 244, 160);
+
+          ctx.fillStyle = "rgba(30, 41, 59, 0.85)";
+          drawRoundedRect(ctx, 20, H - 36, 265, 24, 12);
+          ctx.fill();
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "600 10.5px Inter, sans-serif";
+          ctx.fillText("↻ Сары нүктені сүйреп θ бұрышын өзгертіңіз", 32, H - 20);
+        } else {
+          // Lebedev Radiation Pressure Torsion Balance!
+          const pMicroPa = ((s.laserIntensityKw * 1000) / 3e8) * (1 + s.surfaceReflect) * 1e6;
+          const deflectDeg = Math.min(34, pMicroPa * 0.025);
+
+          // Vacuum glass bell jar
+          ctx.fillStyle = "rgba(186, 230, 253, 0.08)";
+          ctx.strokeStyle = "#475569";
+          ctx.lineWidth = 2.5;
+          drawRoundedRect(ctx, 290, 42, 340, 360, 140);
+          ctx.fill();
+          ctx.stroke();
+
+          // Intense laser emitter on left hitting the torsion vane
+          const vaneCx = 460;
+          const vaneCy = cy + 20;
+          const beamAlpha = Math.min(1, 0.35 + s.laserIntensityKw / 220);
+          drawGlowingBeam(ctx, 56, vaneCy, vaneCx - 58, vaneCy, "#ef4444", 7, beamAlpha);
+          if (s.surfaceReflect > 0.05) {
+            // Reflected photon recoil beam!
+            drawGlowingBeam(
+              ctx,
+              vaneCx - 58,
+              vaneCy,
+              56,
+              vaneCy - deflectDeg * 2.2,
+              "#fbbf24",
+              4.5,
+              beamAlpha * s.surfaceReflect
+            );
+          }
+
+          // Quartz torsion suspension wire
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(vaneCx, 54);
+          ctx.lineTo(vaneCx, vaneCy);
+          ctx.stroke();
+
+          // Rotating horizontal torsion balance bar + wing (silver mirror vs black wing!)
+          ctx.save();
+          ctx.translate(vaneCx, vaneCy);
+          ctx.rotate((-deflectDeg * rad) * 0.65);
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-78, 0);
+          ctx.lineTo(78, 0);
+          ctx.stroke();
+
+          // Left wing (surface under test: black when rho=0, shiny silver when rho=1)
+          const gVal = Math.round(30 + s.surfaceReflect * 205);
+          ctx.fillStyle = `rgb(${gVal}, ${gVal + 6}, ${Math.min(255, gVal + 15)})`;
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2;
+          drawRoundedRect(ctx, -84, -36, 16, 72, 4);
+          ctx.fill();
+          ctx.stroke();
+
+          // Counterweight right wing
+          ctx.fillStyle = "#334155";
+          ctx.strokeStyle = "#64748b";
+          drawRoundedRect(ctx, 68, -36, 16, 72, 4);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // Readout banner
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "bold 14px Inter, sans-serif";
+          ctx.fillText(
+            `Лебедев тәжірибесі:  p = (I/c)(1 + ρ) = ${pMicroPa.toFixed(2)} мкПа`,
+            36,
+            38
+          );
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "12px Inter, sans-serif";
+          ctx.fillText(
+            s.surfaceReflect > 0.7
+              ? "Айналық бет (ρ ≈ 1): қысым 2 есе үлкен!"
+              : s.surfaceReflect < 0.2
+              ? "Қара жұтқыш бет (ρ ≈ 0): фотон импульсі толық жұтылады"
+              : `Жартылай шағылдыратын бет (ρ = ${s.surfaceReflect.toFixed(2)})`,
+            36,
+            62
+          );
+        }
       }
 
       ctx.restore();

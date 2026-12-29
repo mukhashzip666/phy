@@ -36,7 +36,7 @@ export default function HomePage() {
   useEffect(() => {
     setPageContext({
       pageTitle: "Басты бет — Модульдер мен зертханалар дашборды",
-      summary: "3 модуль, 20 параграф, 9 виртуалды зертхана",
+      summary: "3 модуль, 20 параграф, 12 виртуалды зертхана",
     });
   }, [setPageContext]);
 
@@ -58,7 +58,7 @@ export default function HomePage() {
               <strong className="text-slate-900">
                 {bookContent.metadata.authors.join(", ")}
               </strong>
-              ). 3 модуль, 20 теориялық параграф, KaTeX формулалар, деңгейлік тестілеу және 9 интерактивті виртуалды зертхана.
+              ). 3 модуль, 20 теориялық параграф, KaTeX формулалар, деңгейлік тестілеу және 12 интерактивті PhET-зертхана.
             </p>
             <div className="grid grid-cols-1 gap-2 pt-1.5 sm:flex sm:flex-wrap sm:gap-3 sm:pt-2">
               <Link
@@ -74,7 +74,7 @@ export default function HomePage() {
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3 py-2.5 text-xs font-bold text-slate-900 transition hover:border-sky-500/50 hover:bg-slate-100 active:scale-[0.99] sm:px-4 sm:text-sm"
                 >
                   <FlaskConical className="h-4 w-4 shrink-0 text-sky-600" />
-                  <span className="truncate">9 Зертхана</span>
+                  <span className="truncate">12 Зертхана</span>
                 </Link>
                 <Link
                   href="/tests"
@@ -108,7 +108,7 @@ export default function HomePage() {
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-2.5 text-center sm:rounded-2xl sm:p-4">
               <div className="text-lg font-extrabold text-teal-600 sm:text-2xl">
-                {completedLabs.length}/9
+                {completedLabs.length}/12
               </div>
               <div className="mt-0.5 text-[10px] text-slate-500 sm:mt-1 sm:text-[11px]">Зертханалар</div>
             </div>
@@ -273,12 +273,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9 Virtual Laboratories Grid */}
+      {/* 12 Virtual Laboratories Grid */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
-              Виртуалды зертхана (9 интерактивті симуляция)
+              Виртуалды зертхана (12 PhET-стильдегі симуляция)
             </h2>
             <p className="text-xs text-slate-500">
               HTML5 Canvas · 60 FPS сәулелер мен толқындар трассировкасы, графиктер және өлшеу кестесі

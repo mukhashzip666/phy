@@ -90,6 +90,33 @@ export const LABS_META: LabMeta[] = [
     subtitleKk: "§ 3.2, § 3.3 · Эйнштейн теңдеуі және фотоэффект ВАС-ы",
     formulaLatex: "h\\nu = A_{\\text{шығу}} + \\frac{mv_{\\max}^2}{2}, \\quad eU_0 = \\frac{hc}{\\lambda} - A_{\\text{шығу}}",
   },
+  {
+    id: 10,
+    moduleId: "mod-1",
+    sectionIds: ["1.7"],
+    titleKk: "Лаб. №10: Фотометрия және жарықталыну заңдары",
+    titleRu: "Лаб. №10: Фотометрия и законы освещённости",
+    subtitleKk: "§ 1.7 · Кері квадраттар заңы, люксметр және түсу бұрышы",
+    formulaLatex: "E = \\frac{I\\cos\\theta}{r^2}, \\quad \\Phi = 4\\pi I",
+  },
+  {
+    id: 11,
+    moduleId: "mod-1",
+    sectionIds: ["1.6"],
+    titleKk: "Лаб. №11: Линзалардың сфералық және хроматикалық аберрациясы",
+    titleRu: "Лаб. №11: Сферическая и хроматическая аберрация линз",
+    subtitleKk: "§ 1.6 · Диафрагма, шеткі сәулелер фокусы және ахроматтық түзету",
+    formulaLatex: "\\Delta f = f_{\\text{қызыл}} - f_{\\text{күлгін}}, \\quad D = (n(\\lambda)-1)\\left(\\frac{1}{R_1}+\\frac{1}{R_2}\\right)",
+  },
+  {
+    id: 12,
+    moduleId: "mod-3",
+    sectionIds: ["3.4"],
+    titleKk: "Лаб. №12: Комптон эффектісі және жарық қысымы (Лебедев тәжірибесі)",
+    titleRu: "Лаб. №12: Эффект Комптона и давление света (опыт Лебедева)",
+    subtitleKk: "§ 3.4 · Фотон импульсі, толқын ығысуы Δλ және жарық қысымы p",
+    formulaLatex: "\\Delta\\lambda = \\lambda_C(1 - \\cos\\theta), \\quad p = \\frac{I}{c}(1 + \\rho)",
+  },
 ];
 
 export interface MiniQuestion {

@@ -214,6 +214,23 @@ export default function LabDetailPage({
   const [photoIntensity, setPhotoIntensity] = useState(70);
   const [voltage, setVoltage] = useState(1.2);
 
+  // Lab 10: Photometry
+  const [lampCandela, setLampCandela] = useState(120);
+  const [photoDist, setPhotoDist] = useState(1.5);
+  const [tiltAngle, setTiltAngle] = useState(0);
+
+  // Lab 11: Lens Aberrations
+  const [aberrationMode, setAberrationMode] = useState<"spherical" | "chromatic" | "achromat">("spherical");
+  const [apertureRatio, setApertureRatio] = useState(0.9);
+  const [lensPower, setLensPower] = useState(1.0);
+
+  // Lab 12: Compton & Radiation Pressure
+  const [quantumMode, setQuantumMode] = useState<"compton" | "pressure">("compton");
+  const [comptonAngle, setComptonAngle] = useState(90);
+  const [xrayLambdaPm, setXrayLambdaPm] = useState(50);
+  const [laserIntensityKw, setLaserIntensityKw] = useState(90);
+  const [surfaceReflect, setSurfaceReflect] = useState(1.0);
+
   // Measurement log & Auto-check
   const [measurements, setMeasurements] = useState<
     { id: number; params: string; result: string }[]
@@ -263,6 +280,17 @@ export default function LabDetailPage({
     setMetalIdx(0);
     setPhotoIntensity(70);
     setVoltage(1.2);
+    setLampCandela(120);
+    setPhotoDist(1.5);
+    setTiltAngle(0);
+    setAberrationMode("spherical");
+    setApertureRatio(0.9);
+    setLensPower(1.0);
+    setQuantumMode("compton");
+    setComptonAngle(90);
+    setXrayLambdaPm(50);
+    setLaserIntensityKw(90);
+    setSurfaceReflect(1.0);
   };
 
   // Compute primary physics readout
@@ -419,25 +447,86 @@ export default function LabDetailPage({
       };
     }
 
-    const work = METALS[metalIdx].workEv;
-    const photonEv = 1239.84 / wavelength;
-    const kMaxEv = Math.max(0, photonEv - work);
-    const uStop = kMaxEv;
-    const redBorderNm = 1239.84 / work;
-    const currentUa =
-      photonEv < work || voltage < -uStop
-        ? 0
-        : Math.min(
-            photoIntensity * 2.5,
-            photoIntensity * 2.5 * Math.min(1, (voltage + uStop) / (uStop + 1.5))
-          );
+    if (labId === 9) {
+      const work = METALS[metalIdx].workEv;
+      const photonEv = 1239.84 / wavelength;
+      const kMaxEv = Math.max(0, photonEv - work);
+      const uStop = kMaxEv;
+      const redBorderNm = 1239.84 / work;
+      const currentUa =
+        photonEv < work || voltage < -uStop
+          ? 0
+          : Math.min(
+              photoIntensity * 2.5,
+              photoIntensity * 2.5 * Math.min(1, (voltage + uStop) / (uStop + 1.5))
+            );
+      return {
+        label: "Тежеуші кернеу U₀ (K_max / e)",
+        value: Number(uStop.toFixed(2)),
+        unit: "В",
+        extra: `Фототок I = ${currentUa.toFixed(1)} мкА · Қызыл шекара λ₀ = ${redBorderNm.toFixed(0)} нм`,
+        targetNumeric: uStop,
+        checkQuestion: `λ = ${wavelength} нм (E_ф = ${photonEv.toFixed(2)} эВ) және A = ${work} эВ үшін тежеуші кернеу U₀ (В) нешеге тең?`,
+      };
+    }
+
+    if (labId === 10) {
+      const lux = (lampCandela * Math.cos(tiltAngle * rad)) / (photoDist * photoDist);
+      const flux = 4 * Math.PI * lampCandela;
+      return {
+        label: "Беттің жарықталынуы E = I·cosθ / r²",
+        value: Number(lux.toFixed(2)),
+        unit: "лк",
+        extra: `Толық ағын Φ = ${flux.toFixed(0)} лм · r = ${photoDist} м · θ = ${tiltAngle}°`,
+        targetNumeric: lux,
+        checkQuestion: `Жарық күші I = ${lampCandela} кд, қашықтық r = ${photoDist} м және түсу бұрышы θ = ${tiltAngle}° болғанда жарықталыну E (лк) нешеге тең?`,
+      };
+    }
+
+    if (labId === 11) {
+      const deltaMm =
+        aberrationMode === "achromat"
+          ? 0.9
+          : aberrationMode === "spherical"
+          ? Number((apertureRatio * apertureRatio * 11.5 * lensPower).toFixed(2))
+          : Number((9.6 / lensPower).toFixed(2));
+      return {
+        label:
+          aberrationMode === "spherical"
+            ? "Бойлық сфералық аберрация Δf_сф"
+            : aberrationMode === "chromatic"
+            ? "Хроматикалық аберрация Δf_хром"
+            : "Ахроматтық қалдық аберрация Δf",
+        value: deltaMm,
+        unit: "мм",
+        extra: `Диафрагма ${Math.round(apertureRatio * 100)}% · Линза күші ×${lensPower.toFixed(1)}`,
+        targetNumeric: deltaMm,
+        checkQuestion: `Ағымдағы режимде прибор көрсеткен фокус ығысуы Δf неше мм?`,
+      };
+    }
+
+    // Lab 12: Compton Effect & Lebedev Radiation Pressure
+    if (quantumMode === "compton") {
+      const lambdaC = 2.426; // pm
+      const dLambda = lambdaC * (1 - Math.cos(comptonAngle * rad));
+      const lamOut = xrayLambdaPm + dLambda;
+      return {
+        label: "Комптон толқын ығысуы Δλ = λ_C(1 - cosθ)",
+        value: Number(dLambda.toFixed(3)),
+        unit: "пм",
+        extra: `λ = ${xrayLambdaPm} пм → λ' = ${lamOut.toFixed(2)} пм (θ = ${comptonAngle}°)`,
+        targetNumeric: dLambda,
+        checkQuestion: `λ_C = 2.426 пм және шашырау бұрышы θ = ${comptonAngle}° болғанда Δλ = λ_C(1 - cosθ) неше пм болады?`,
+      };
+    }
+    const pMicroPa = ((laserIntensityKw * 1000) / 3e8) * (1 + surfaceReflect) * 1e6;
     return {
-      label: "Тежеуші кернеу U₀ (K_max / e)",
-      value: Number(uStop.toFixed(2)),
-      unit: "В",
-      extra: `Фототок I = ${currentUa.toFixed(1)} мкА · Қызыл шекара λ₀ = ${redBorderNm.toFixed(0)} нм`,
-      targetNumeric: uStop,
-      checkQuestion: `λ = ${wavelength} нм (E_ф = ${photonEv.toFixed(2)} эВ) және A = ${work} эВ үшін тежеуші кернеу U₀ (В) нешеге тең?`,
+      label: "Жарық қысымы p = (I / c)(1 + ρ)",
+      value: Number(pMicroPa.toFixed(2)),
+      unit: "мкПа",
+      extra: `I = ${laserIntensityKw} кВт/м² · Шағылу коэффициенті ρ = ${surfaceReflect.toFixed(2)}`,
+      targetNumeric: pMicroPa,
+      checkQuestion: `I = ${laserIntensityKw} кВт/м² және ρ = ${surfaceReflect.toFixed(2)} үшін жарық қысымы p = (I/c)(1+ρ) неше мкПа (10⁻⁶ Па)?`,
     };
   }, [
     labId,
@@ -462,6 +551,17 @@ export default function LabDetailPage({
     metalIdx,
     photoIntensity,
     voltage,
+    lampCandela,
+    photoDist,
+    tiltAngle,
+    aberrationMode,
+    apertureRatio,
+    lensPower,
+    quantumMode,
+    comptonAngle,
+    xrayLambdaPm,
+    laserIntensityKw,
+    surfaceReflect,
   ]);
 
   useEffect(() => {
@@ -528,7 +628,7 @@ export default function LabDetailPage({
             className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Барлық зертханалар (9)
+            Барлық зертханалар (12)
           </Link>
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-800">
@@ -681,6 +781,19 @@ export default function LabDetailPage({
                       metalWorkEv: METALS[metalIdx].workEv,
                       photoIntensity,
                       voltage,
+                      lampCandela,
+                      photoDist,
+                      setPhotoDist,
+                      tiltAngle,
+                      aberrationMode,
+                      apertureRatio,
+                      lensPower,
+                      quantumMode,
+                      comptonAngle,
+                      setComptonAngle,
+                      xrayLambdaPm,
+                      laserIntensityKw,
+                      surfaceReflect,
                     }}
                   />
 
@@ -744,7 +857,7 @@ export default function LabDetailPage({
                         </>
                       )}
 
-                      {(labId === 4 || labId === 7 || labId === 9) && (
+                      {(labId === 4 || labId === 7 || labId === 9 || labId === 12) && (
                         <>
                           <button
                             type="button"
@@ -1443,6 +1556,195 @@ export default function LabDetailPage({
                   step={0.1}
                   onChange={setVoltage}
                 />
+              </div>
+            )}
+
+            {/* LAB 10 CONTROLS */}
+            {labId === 10 && (
+              <div className="space-y-3 text-xs">
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { label: "r = 1 м", r: 1.0, th: 0 },
+                    { label: "r = 2 м (4× кем)", r: 2.0, th: 0 },
+                    { label: "θ = 60° (2× кем)", r: 1.0, th: 60 },
+                  ].map((pr) => (
+                    <button
+                      key={pr.label}
+                      type="button"
+                      onClick={() => {
+                        setPhotoDist(pr.r);
+                        setTiltAngle(pr.th);
+                      }}
+                      className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-800 hover:bg-sky-100"
+                    >
+                      {pr.label}
+                    </button>
+                  ))}
+                </div>
+
+                <PhetSlider
+                  label="Жарық күші I"
+                  value={lampCandela}
+                  display={`${lampCandela} кд`}
+                  min={20}
+                  max={400}
+                  step={10}
+                  onChange={setLampCandela}
+                  accentClass="accent-amber-500"
+                />
+                <PhetSlider
+                  label="Қашықтық r"
+                  value={photoDist}
+                  display={`${photoDist} м`}
+                  min={0.5}
+                  max={4.0}
+                  step={0.1}
+                  onChange={setPhotoDist}
+                />
+                <PhetSlider
+                  label="Көлбеу бұрышы θ"
+                  value={tiltAngle}
+                  display={`${tiltAngle}°`}
+                  min={0}
+                  max={80}
+                  step={5}
+                  onChange={setTiltAngle}
+                />
+              </div>
+            )}
+
+            {/* LAB 11 CONTROLS */}
+            {labId === 11 && (
+              <div className="space-y-3 text-xs">
+                <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                  {(
+                    [
+                      { id: "spherical", label: "Сфералық" },
+                      { id: "chromatic", label: "Хроматтық" },
+                      { id: "achromat", label: "Ахромат ✓" },
+                    ] as const
+                  ).map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setAberrationMode(m.id)}
+                      className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
+                        aberrationMode === m.id
+                          ? "bg-white text-sky-700 shadow-sm"
+                          : "text-slate-600"
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                <PhetSlider
+                  label="Диафрагма ашылуы"
+                  value={Math.round(apertureRatio * 100)}
+                  display={`${Math.round(apertureRatio * 100)}%`}
+                  min={30}
+                  max={100}
+                  step={5}
+                  onChange={(v) => setApertureRatio(v / 100)}
+                />
+                <PhetSlider
+                  label="Линза қисықтығы"
+                  value={lensPower}
+                  display={`×${lensPower.toFixed(1)}`}
+                  min={0.6}
+                  max={1.4}
+                  step={0.1}
+                  onChange={setLensPower}
+                />
+              </div>
+            )}
+
+            {/* LAB 12 CONTROLS */}
+            {labId === 12 && (
+              <div className="space-y-3 text-xs">
+                <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+                  <button
+                    type="button"
+                    onClick={() => setQuantumMode("compton")}
+                    className={`rounded-lg py-1.5 font-bold ${
+                      quantumMode === "compton" ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
+                    }`}
+                  >
+                    Комптон эффектісі
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setQuantumMode("pressure")}
+                    className={`rounded-lg py-1.5 font-bold ${
+                      quantumMode === "pressure" ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
+                    }`}
+                  >
+                    Жарық қысымы
+                  </button>
+                </div>
+
+                {quantumMode === "compton" ? (
+                  <>
+                    <PhetSlider
+                      label="Шашырау бұрышы θ"
+                      value={comptonAngle}
+                      display={`${comptonAngle}°`}
+                      min={0}
+                      max={180}
+                      step={5}
+                      onChange={setComptonAngle}
+                      accentClass="accent-amber-500"
+                    />
+                    <PhetSlider
+                      label="Бастапқы толқын λ"
+                      value={xrayLambdaPm}
+                      display={`${xrayLambdaPm} пм`}
+                      min={20}
+                      max={120}
+                      step={5}
+                      onChange={setXrayLambdaPm}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setSurfaceReflect(0)}
+                        className="rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-800 hover:bg-slate-200"
+                      >
+                        Қара бет (ρ = 0)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSurfaceReflect(1)}
+                        className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-800 hover:bg-sky-100"
+                      >
+                        Айналы бет (ρ = 1)
+                      </button>
+                    </div>
+                    <PhetSlider
+                      label="Лазер интенсивтілігі I"
+                      value={laserIntensityKw}
+                      display={`${laserIntensityKw} кВт/м²`}
+                      min={10}
+                      max={200}
+                      step={10}
+                      onChange={setLaserIntensityKw}
+                      accentClass="accent-rose-600"
+                    />
+                    <PhetSlider
+                      label="Шағылу коэффициенті ρ"
+                      value={surfaceReflect}
+                      display={surfaceReflect.toFixed(2)}
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      onChange={setSurfaceReflect}
+                    />
+                  </>
+                )}
               </div>
             )}
 
