@@ -5,267 +5,406 @@ import Link from "next/link";
 import bookContent from "@/data/bookContent.json";
 import { LABS_META } from "@/data/testsData";
 import { useApp } from "@/context/AppContext";
-import { MathFormula } from "@/components/MathText";
 import {
-  Lock,
   CheckCircle2,
-  Unlock,
+  Circle,
   BookOpen,
   FlaskConical,
-  Award,
-  ArrowRight,
-  Sparkles,
-  FileQuestion,
+  Sigma,
   ClipboardList,
+  ArrowRight,
+  Award,
+  HardDrive,
 } from "lucide-react";
 
 export default function HomePage() {
   const {
     lang,
-    t,
     readSections,
     miniTestScores,
     finalTestScores,
     completedLabs,
-    isModuleUnlocked,
+    overallProgress,
     getModuleProgress,
     setPageContext,
-    askAiAbout,
   } = useApp();
+
+  const isRu = lang === "ru";
 
   useEffect(() => {
     setPageContext({
-      pageTitle: "Басты бет — Модульдер мен зертханалар дашборды",
+      pageTitle: isRu
+        ? "Главная — Интерактивный учебник «Оптика»"
+        : "Басты бет — «Оптика» интерактивті оқулығы",
       summary: "3 модуль, 20 параграф, 12 виртуалды зертхана",
     });
-  }, [setPageContext]);
+  }, [isRu, setPageContext]);
+
+  // Find next unread section for "Continue studying" CTA
+  const allSections = bookContent.modules.flatMap((m) =>
+    m.sections.map((s) => ({ ...s, moduleId: m.id }))
+  );
+  const nextSection =
+    allSections.find((s) => !readSections.includes(s.id)) || allSections[0];
+
+  const readPct = Math.round((readSections.length / 20) * 100);
+  const labsPct = Math.round((completedLabs.length / LABS_META.length) * 100);
+
+  const moduleStyles = [
+    {
+      topBar: "border-t-secondary",
+      badge: "bg-secondary-container text-on-secondary-container",
+      progressBar: "bg-secondary",
+      testBtn:
+        "bg-secondary-container text-on-secondary-container hover:bg-teal-200/70",
+    },
+    {
+      topBar: "border-t-primary",
+      badge: "bg-primary-container text-on-primary-container",
+      progressBar: "bg-primary",
+      testBtn:
+        "bg-primary-container text-on-primary-container hover:bg-sky-200/70",
+    },
+    {
+      topBar: "border-t-tertiary",
+      badge: "bg-tertiary-container text-on-tertiary-container",
+      progressBar: "bg-tertiary",
+      testBtn:
+        "bg-tertiary-container text-on-tertiary-container hover:bg-amber-200/70",
+    },
+  ];
 
   return (
-    <div className="space-y-6 sm:space-y-10">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-4 sm:rounded-3xl sm:p-8">
-        <div className="relative z-10 flex flex-col justify-between gap-5 sm:gap-6 lg:flex-row lg:items-center">
-          <div className="max-w-2xl space-y-2.5 sm:space-y-3">
-            <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[11px] font-bold text-sky-700 sm:px-3 sm:text-xs">
-              <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">Қорқыт Ата атындағы Қызылорда университеті · 2025</span>
-            </span>
-            <h1 className="text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-              {t.siteTitle}
+    <div className="space-y-8 sm:space-y-10">
+      {/* HERO SECTION (Stitch _1 Academic Textbook Card) */}
+      <section className="rounded-2xl border border-outline-variant bg-surface p-5 sm:p-8">
+        <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+          <div className="space-y-4">
+            <div className="text-[12px] font-semibold text-primary">
+              {isRu
+                ? "Кызылординский университет имени Коркыт Ата · 2025"
+                : "Қорқыт Ата атындағы Қызылорда университеті · 2025"}
+            </div>
+
+            <h1 className="text-[28px] font-bold leading-[1.2] tracking-[-0.6px] text-on-surface sm:text-[38px] sm:leading-[46px]">
+              {isRu
+                ? "Изучай оптику. Понимай. Применяй."
+                : "Оптиканы зертте. Түсін. Қолдан."}
             </h1>
-            <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
-              Болашақ физика мұғалімдері мен студенттерге арналған интерактивті цифрлық оқулық (авторлары:{" "}
-              <strong className="text-slate-900">
-                {bookContent.metadata.authors.join(", ")}
-              </strong>
-              ). 3 модуль, 20 теориялық параграф, KaTeX формулалар, деңгейлік тестілеу және 12 интерактивті PhET-зертхана.
+
+            <p className="max-w-xl text-[15px] leading-[1.65] text-on-surface-variant sm:text-[16px]">
+              {isRu
+                ? `Цифровой учебник для студентов физических и педагогических специальностей (авторы: ${bookContent.metadata.authors.join(", ")}): 20 теоретических параграфов, 12 виртуальных лабораторий, ${bookContent.formulas.length} формул и помощник «Зерде AI».`
+                : `Физика және педагогика мамандықтарының студенттері мен болашақ мұғалімдерге арналған цифрлық оқулық: 20 теориялық параграф, 12 виртуалды зертхана, ${bookContent.formulas.length} формула және «Зерде AI» көмекшісі.`}
             </p>
-            <div className="grid grid-cols-1 gap-2 pt-1.5 sm:flex sm:flex-wrap sm:gap-3 sm:pt-2">
+
+            <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link
-                href="/modules/mod-1/1.1"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/25 transition hover:bg-sky-400 active:scale-[0.99] sm:text-sm"
+                href={`/modules/${nextSection.moduleId}/${nextSection.id}`}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-[14px] font-semibold text-on-primary transition-colors duration-150 hover:bg-sky-800"
               >
                 <BookOpen className="h-4 w-4 shrink-0" />
-                <span>Оқуды бастау (§ 1.1)</span>
+                <span className="truncate">
+                  {readSections.length > 0
+                    ? isRu
+                      ? `Продолжить: § ${nextSection.id}`
+                      : `Оқуды жалғастыру: § ${nextSection.id}`
+                    : isRu
+                    ? "Начать обучение: § 1.1"
+                    : "Оқуды бастау: § 1.1"}
+                </span>
               </Link>
-              <div className="grid grid-cols-2 gap-2 sm:contents">
-                <Link
-                  href="/labs"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3 py-2.5 text-xs font-bold text-slate-900 transition hover:border-sky-500/50 hover:bg-slate-100 active:scale-[0.99] sm:px-4 sm:text-sm"
-                >
-                  <FlaskConical className="h-4 w-4 shrink-0 text-sky-600" />
-                  <span className="truncate">12 Зертхана</span>
-                </Link>
-                <Link
-                  href="/tests"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-300 bg-indigo-50 px-3 py-2.5 text-xs font-bold text-indigo-800 transition hover:bg-indigo-100 active:scale-[0.99] sm:px-4 sm:text-sm"
-                >
-                  <ClipboardList className="h-4 w-4 shrink-0 text-indigo-600" />
-                  <span className="truncate">
-                    {lang === "ru" ? "Конструктор тестов" : "Тест құру (Мұғалім)"}
-                  </span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() =>
-                    askAiAbout("«Оптика» курсының құрылымы мен негізгі бөлімдері туралы қысқаша айтып берші.")
-                  }
-                  className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2.5 text-xs font-bold text-sky-700 transition hover:bg-sky-500/20 active:scale-[0.99] sm:col-span-1 sm:px-4 sm:text-sm"
-                >
-                  <Sparkles className="h-4 w-4 shrink-0" />
-                  <span className="truncate">{t.askAi}</span>
-                </button>
-              </div>
+
+              <Link
+                href="/labs"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-outline-variant bg-surface px-5 py-2.5 text-[14px] font-semibold text-on-surface transition-colors duration-150 hover:border-primary hover:text-primary"
+              >
+                <FlaskConical className="h-4 w-4 shrink-0 text-secondary" />
+                <span>
+                  {isRu ? "12 Виртуальных лабораторий" : "12 Виртуалды зертхана"}
+                </span>
+              </Link>
+            </div>
+
+            <div className="flex items-center gap-2 pt-1 text-[12px] text-on-surface-variant">
+              <HardDrive className="h-3.5 w-3.5 shrink-0 text-secondary" />
+              <span>
+                {isRu
+                  ? "Прогресс обучения сохраняется локально на этом устройстве без регистрации."
+                  : "Оқу прогресі осы құрылғыда тіркеусіз сақталады."}
+              </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 sm:min-w-[300px] sm:gap-3">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-2.5 text-center sm:rounded-2xl sm:p-4">
-              <div className="text-lg font-extrabold text-sky-600 sm:text-2xl">
-                {readSections.length}/20
-              </div>
-              <div className="mt-0.5 text-[10px] text-slate-500 sm:mt-1 sm:text-[11px]">Параграфтар</div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-2.5 text-center sm:rounded-2xl sm:p-4">
-              <div className="text-lg font-extrabold text-teal-600 sm:text-2xl">
-                {completedLabs.length}/12
-              </div>
-              <div className="mt-0.5 text-[10px] text-slate-500 sm:mt-1 sm:text-[11px]">Зертханалар</div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-2.5 text-center sm:rounded-2xl sm:p-4">
-              <div className="text-lg font-extrabold text-amber-600 sm:text-2xl">
-                {bookContent.formulas.length}
-              </div>
-              <div className="mt-0.5 text-[10px] text-slate-500 sm:mt-1 sm:text-[11px]">Формулалар</div>
-            </div>
+          {/* Flat 2D Scientific Optical Lens Diagram (Stitch _1 style) */}
+          <figure className="rounded-xl border border-outline-variant bg-surface p-4 sm:p-5">
+            <svg
+              viewBox="0 0 460 220"
+              className="mx-auto h-auto w-full max-w-[440px]"
+              role="img"
+              aria-label="Жинағыш линзаның бас фокусы F және фокус аралығы f"
+            >
+              {/* Optical axis */}
+              <line
+                x1="18"
+                y1="104"
+                x2="442"
+                y2="104"
+                stroke="#94A3B8"
+                strokeWidth="1.2"
+                strokeDasharray="5 5"
+              />
+              {/* Vertical lens centerline */}
+              <line
+                x1="196"
+                y1="26"
+                x2="196"
+                y2="182"
+                stroke="#CBD5E1"
+                strokeWidth="1.2"
+                strokeDasharray="4 4"
+              />
+              {/* Thin biconvex lens */}
+              <path
+                d="M196 30 Q218 104 196 178 Q174 104 196 30 Z"
+                fill="#E0F2FE"
+                stroke="#0369A1"
+                strokeWidth="2"
+              />
+              {/* Incoming parallel rays */}
+              <line x1="36" y1="54" x2="194" y2="54" stroke="#0369A1" strokeWidth="2" />
+              <polyline points="112,49 122,54 112,59" fill="none" stroke="#0369A1" strokeWidth="1.8" />
+              <line x1="36" y1="154" x2="194" y2="154" stroke="#0369A1" strokeWidth="2" />
+              <polyline points="112,149 122,154 112,159" fill="none" stroke="#0369A1" strokeWidth="1.8" />
+              {/* Refracted rays meeting at F */}
+              <line x1="198" y1="54" x2="394" y2="141" stroke="#0F766E" strokeWidth="2" />
+              <line x1="198" y1="154" x2="394" y2="67" stroke="#0F766E" strokeWidth="2" />
+              {/* Focal point F */}
+              <circle cx="312" cy="104" r="4.5" fill="#B45309" />
+              <text
+                x="312"
+                y="88"
+                textAnchor="middle"
+                fill="#B45309"
+                fontSize="14"
+                fontWeight="700"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                F
+              </text>
+              {/* Optical center O */}
+              <text
+                x="204"
+                y="119"
+                fill="#1E293B"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                O
+              </text>
+              {/* Focal length bracket f */}
+              <line x1="196" y1="192" x2="312" y2="192" stroke="#64748B" strokeWidth="1.3" />
+              <line x1="196" y1="187" x2="196" y2="197" stroke="#64748B" strokeWidth="1.3" />
+              <line x1="312" y1="187" x2="312" y2="197" stroke="#64748B" strokeWidth="1.3" />
+              <text
+                x="254"
+                y="211"
+                textAnchor="middle"
+                fill="#1E293B"
+                fontSize="13"
+                fontWeight="600"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                f
+              </text>
+            </svg>
+            <figcaption className="mt-3 border-t border-outline-variant pt-3 text-[12px] text-on-surface-variant">
+              {isRu
+                ? "Рис. 1. Главный фокус F и фокусное расстояние f собирающей линзы."
+                : "1-сызба. Жинағыш линзаның бас фокусы F және фокус аралығы f."}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* 3 METRIC CARDS (Stitch _1 Style) */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="rounded-xl border border-outline-variant bg-surface p-5">
+          <div className="flex items-center justify-between text-[13px] font-medium text-on-surface-variant">
+            <span>{isRu ? "Прочитано параграфов" : "Оқылған параграфтар"}</span>
+            <BookOpen className="h-4 w-4 text-primary" />
+          </div>
+          <div className="mt-2.5 flex items-baseline justify-between tabular-nums">
+            <span className="text-[24px] font-bold tracking-tight text-on-surface">
+              {readSections.length} / 20
+            </span>
+            <span className="text-[12px] font-semibold text-primary">{readPct}%</span>
+          </div>
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-variant">
+            <div
+              className="h-full rounded-full bg-primary transition-all duration-150"
+              style={{ width: `${readPct}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-outline-variant bg-surface p-5">
+          <div className="flex items-center justify-between text-[13px] font-medium text-on-surface-variant">
+            <span>{isRu ? "Выполнено лабораторий" : "Аяқталған зертханалар"}</span>
+            <FlaskConical className="h-4 w-4 text-secondary" />
+          </div>
+          <div className="mt-2.5 flex items-baseline justify-between tabular-nums">
+            <span className="text-[24px] font-bold tracking-tight text-on-surface">
+              {completedLabs.length} / {LABS_META.length}
+            </span>
+            <span className="text-[12px] font-semibold text-secondary">{labsPct}%</span>
+          </div>
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-variant">
+            <div
+              className="h-full rounded-full bg-secondary transition-all duration-150"
+              style={{ width: `${labsPct}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-outline-variant bg-surface p-5">
+          <div className="flex items-center justify-between text-[13px] font-medium text-on-surface-variant">
+            <span>{isRu ? "Общий прогресс курса" : "Жалпы курс прогресі"}</span>
+            <CheckCircle2 className="h-4 w-4 text-success" />
+          </div>
+          <div className="mt-2.5 flex items-baseline justify-between tabular-nums">
+            <span className="text-[24px] font-bold tracking-tight text-on-surface">
+              {overallProgress}%
+            </span>
+            <span className="text-[12px] text-on-surface-variant">
+              80 {isRu ? "схем" : "иллюстрация"} · {bookContent.formulas.length}{" "}
+              {isRu ? "формул" : "формула"}
+            </span>
+          </div>
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-variant">
+            <div
+              className="h-full rounded-full bg-success transition-all duration-150"
+              style={{ width: `${overallProgress}%` }}
+            />
           </div>
         </div>
       </section>
 
-      {/* 3 Modules Section */}
+      {/* 3 COURSE MODULES (Stitch _1 + _2 Academic Cards with Top Accent Stripe) */}
       <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
-              Оқу модульдері (3 тарау)
+            <h2 className="text-[22px] font-bold tracking-tight text-on-surface sm:text-[26px]">
+              {isRu ? "Учебные модули" : "Оқу модульдері"}
             </h2>
-            <p className="text-xs text-slate-500">
-              Келесі модульді ашу үшін алдыңғы модульдің қорытынды тестінен кемінде 70% жинау қажет
+            <p className="mt-0.5 text-[13px] text-on-surface-variant">
+              {isRu
+                ? "3 основных раздела · 20 интерактивных параграфов · 45 итоговых тестовых заданий"
+                : "3 негізгі бөлім · 20 интерактивті параграф · 45 қорытынды тест тапсырмасы"}
             </p>
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {bookContent.modules.map((mod) => {
-            const unlocked = isModuleUnlocked(mod.id);
+        <div className="grid gap-5 lg:grid-cols-3">
+          {bookContent.modules.map((mod, mIdx) => {
+            const style = moduleStyles[mIdx % moduleStyles.length];
             const sectionIds = mod.sections.map((s) => s.id);
             const progress = getModuleProgress(mod.id, sectionIds);
+            const readInMod = sectionIds.filter((id) => readSections.includes(id)).length;
             const finalScore = finalTestScores[mod.id];
-            const completed = (finalScore ?? 0) >= 70;
 
             return (
               <div
                 key={mod.id}
-                className={`flex min-w-0 flex-col justify-between rounded-2xl border p-4 transition sm:p-5 ${
-                  unlocked
-                    ? "border-slate-200 bg-white shadow-sm hover:border-slate-300"
-                    : "border-slate-200 bg-slate-100/70 opacity-80"
-                }`}
+                className={`flex min-w-0 flex-col justify-between rounded-2xl border border-outline-variant border-t-4 ${style.topBar} bg-surface p-5`}
               >
                 <div>
-                  {/* Status Badge */}
-                  <div className="mb-3 flex items-center justify-between gap-2">
-                    <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-extrabold text-sky-600">
-                      Модуль {mod.number}
+                  {/* Top Meta Row */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${style.badge}`}
+                    >
+                      {mod.sections.length} {isRu ? "парагр." : "параграф"}
                     </span>
-                    {completed ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-1 text-xs font-bold text-emerald-700">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        {t.statusCompleted} ({finalScore}%)
-                      </span>
-                    ) : unlocked ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/20 px-2.5 py-1 text-xs font-bold text-sky-700">
-                        <Unlock className="h-3.5 w-3.5" />
-                        {t.statusOpen}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-800">
-                        <Lock className="h-3.5 w-3.5" />
-                        {t.statusLocked}
-                      </span>
-                    )}
+                    <span className="font-mono text-[12px] font-semibold text-on-surface-variant tabular-nums">
+                      {progress}%
+                    </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900">
-                    {lang === "ru" ? mod.titleRu : mod.title}
+                  <h3 className="mt-3 text-[18px] font-bold leading-snug text-on-surface">
+                    Модуль {mod.number} · {isRu ? mod.titleRu : mod.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                  <p className="mt-1 text-[13px] leading-relaxed text-on-surface-variant">
                     {mod.description}
                   </p>
 
-                  {/* Module Progress */}
-                  <div className="mt-4">
-                    <div className="mb-1 flex justify-between text-[11px] text-slate-500">
-                      <span>Орындалуы</span>
-                      <span className="font-bold text-sky-600">{progress}%</span>
-                    </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                      <div
-                        className="h-full rounded-full bg-sky-400 transition-all"
-                        style={{ width: `${progress}%` }}
-                      />
-                    </div>
+                  {/* Thin Progress Bar */}
+                  <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-variant">
+                    <div
+                      className={`h-full rounded-full ${style.progressBar} transition-all duration-150`}
+                      style={{ width: `${progress}%` }}
+                    />
                   </div>
 
-                  {/* Sections List */}
-                  <div className="mt-4 space-y-1.5 border-t border-slate-200 pt-3">
+                  {/* Clean Paragraph Checklist */}
+                  <div className="mt-4 space-y-1">
                     {mod.sections.map((sec) => {
                       const isRead = readSections.includes(sec.id);
                       const miniScore = miniTestScores[sec.id];
-                      return unlocked ? (
+                      return (
                         <Link
                           key={sec.id}
                           href={`/modules/${mod.id}/${sec.id}`}
-                          className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
+                          className="group flex items-center justify-between gap-2 rounded-lg border border-transparent px-2.5 py-2 text-[13px] text-on-surface transition-colors duration-150 hover:border-outline-variant hover:bg-background"
                         >
-                          <span className="line-clamp-1 font-medium">
-                            {sec.title}
-                          </span>
-                          <span className="flex shrink-0 items-center gap-1.5">
-                            {miniScore !== undefined && (
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-teal-700">
-                                {miniScore}%
-                              </span>
-                            )}
+                          <span className="flex min-w-0 items-center gap-2">
                             {isRead ? (
-                              <span className="text-emerald-600 font-bold">✓</span>
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
                             ) : (
-                              <ArrowRight className="h-3 w-3 text-slate-500" />
+                              <Circle className="h-4 w-4 shrink-0 text-slate-300 group-hover:text-primary" />
                             )}
+                            <span className="truncate font-medium group-hover:text-primary">
+                              {sec.title}
+                            </span>
                           </span>
+                          {miniScore !== undefined ? (
+                            <span className="shrink-0 rounded-md bg-success-container px-1.5 py-0.5 font-mono text-[11px] font-semibold text-on-success-container tabular-nums">
+                              {miniScore}%
+                            </span>
+                          ) : (
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 opacity-0 transition-opacity group-hover:opacity-100" />
+                          )}
                         </Link>
-                      ) : (
-                        <div
-                          key={sec.id}
-                          className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs text-slate-500"
-                        >
-                          <span className="line-clamp-1">{sec.title}</span>
-                          <Lock className="h-3 w-3 shrink-0" />
-                        </div>
                       );
                     })}
                   </div>
                 </div>
 
-                {/* Module Actions */}
-                <div className="mt-5 border-t border-slate-200 pt-4">
-                  {unlocked ? (
-                    <div className="flex flex-col gap-2">
-                      <Link
-                        href={`/modules/${mod.id}/test`}
-                        className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-4 py-2.5 text-xs font-bold text-white transition hover:opacity-95"
-                      >
-                        <Award className="h-4 w-4" />
-                        <span>
-                          {t.finalTestBtn} (15 сұрақ)
-                          {finalScore !== undefined ? ` · ${finalScore}%` : ""}
-                        </span>
-                      </Link>
-                      <Link
-                        href={`/modules/${mod.id}/test#review`}
-                        className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:border-sky-500/50"
-                      >
-                        <FileQuestion className="h-3.5 w-3.5 text-sky-600" />
-                        <span>
-                          {t.reviewQuestionsTitle} ({mod.reviewQuestions.length})
-                        </span>
-                      </Link>
-                    </div>
-                  ) : (
-                    <div className="rounded-xl border border-amber-500/30 bg-amber-50 p-3 text-center text-xs text-amber-800">
-                      🔒 {t.lockedHint}
-                    </div>
-                  )}
+                {/* Bottom Module Actions */}
+                <div className="mt-5 space-y-2 border-t border-outline-variant pt-4">
+                  <div className="flex items-center justify-between text-[12px] text-on-surface-variant tabular-nums">
+                    <span>
+                      {readInMod} / {mod.sections.length}{" "}
+                      {isRu ? "прочитано" : "оқылды"}
+                    </span>
+                    {finalScore !== undefined && (
+                      <span className="font-semibold text-success">
+                        {isRu ? "Тест:" : "Тест:"} {finalScore}%
+                      </span>
+                    )}
+                  </div>
+                  <Link
+                    href={`/modules/${mod.id}/test`}
+                    className={`flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-[13px] font-semibold transition-colors duration-150 ${style.testBtn}`}
+                  >
+                    <Award className="h-4 w-4" />
+                    <span>
+                      {isRu
+                        ? "Итоговый тест (15 вопросов)"
+                        : "Қорытынды тест (15 сұрақ)"}
+                    </span>
+                  </Link>
                 </div>
               </div>
             );
@@ -273,62 +412,93 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 12 Virtual Laboratories Grid */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
+      {/* 3 QUICK ACCESS FEATURE CARDS (Stitch _1 Bottom Row) */}
+      <section className="grid gap-4 sm:grid-cols-3">
+        <Link
+          href="/labs"
+          className="group flex flex-col justify-between rounded-2xl border border-outline-variant bg-surface p-5 transition-colors duration-150 hover:border-secondary"
+        >
           <div>
-            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
-              Виртуалды зертхана (12 PhET-стильдегі симуляция)
-            </h2>
-            <p className="text-xs text-slate-500">
-              HTML5 Canvas · 60 FPS сәулелер мен толқындар трассировкасы, графиктер және өлшеу кестесі
+            <div className="flex items-center justify-between">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-secondary-container text-secondary">
+                <FlaskConical className="h-4 w-4" />
+              </span>
+              <span className="text-[12px] font-semibold text-secondary tabular-nums">
+                {completedLabs.length} / {LABS_META.length}{" "}
+                {isRu ? "выполнено" : "аяқталды"}
+              </span>
+            </div>
+            <h3 className="mt-4 text-[16px] font-bold text-on-surface">
+              {isRu ? "Виртуальные лаборатории" : "Виртуалды зертханалар"}
+            </h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-on-surface-variant">
+              {isRu
+                ? "12 интерактивных PhET-симуляций по преломлению, линзам, интерференции, дифракции и фотоэффекту."
+                : "Сыну, линза, интерференция, дифракция, фотометрия және фотоэффект бойынша 12 зертханалық жұмыс."}
             </p>
           </div>
-          <Link
-            href="/labs"
-            className="text-xs font-bold text-sky-600 hover:underline sm:text-sm"
-          >
-            Барлығын ашу →
-          </Link>
-        </div>
+          <div className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary group-hover:underline">
+            <span>{isRu ? "Открыть лаборатории" : "Зертхананы ашу"}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </div>
+        </Link>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {LABS_META.map((lab) => {
-            const done = completedLabs.includes(lab.id);
-            return (
-              <Link
-                key={lab.id}
-                href={`/labs/${lab.id}`}
-                className="group flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-500/60 hover:bg-white"
-              >
-                <div>
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-700">
-                      Зертхана №{lab.id}
-                    </span>
-                    {done && (
-                      <span className="text-xs font-bold text-emerald-600">
-                        Орындалды ✓
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-sky-700">
-                    {lang === "ru" ? lab.titleRu : lab.titleKk}
-                  </h3>
-                  <p className="mt-1 text-[11px] text-slate-500">
-                    {lab.subtitleKk}
-                  </p>
-                </div>
+        <Link
+          href="/formulas"
+          className="group flex flex-col justify-between rounded-2xl border border-outline-variant bg-surface p-5 transition-colors duration-150 hover:border-tertiary"
+        >
+          <div>
+            <div className="flex items-center justify-between">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-tertiary-container text-tertiary">
+                <Sigma className="h-4 w-4" />
+              </span>
+              <span className="text-[12px] font-semibold text-tertiary tabular-nums">
+                {bookContent.formulas.length} {isRu ? "формул" : "формула"}
+              </span>
+            </div>
+            <h3 className="mt-4 text-[16px] font-bold text-on-surface">
+              {isRu ? "Справочник формул" : "Формулалар анықтамалығы"}
+            </h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-on-surface-variant">
+              {isRu
+                ? "Все пронумерованные законы и уравнения учебника в формате KaTeX с пояснением от Зерде AI."
+                : "Өлшем бірліктері, символдар түсіндірмесі және AI түсіндіруі бар оқулықтың негізгі заңдары."}
+            </p>
+          </div>
+          <div className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary group-hover:underline">
+            <span>{isRu ? "Открыть справочник" : "Анықтамалықты ашу"}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </div>
+        </Link>
 
-                <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-sky-900">
-                  <MathFormula latex={lab.formulaLatex} />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        <Link
+          href="/tests"
+          className="group flex flex-col justify-between rounded-2xl border border-outline-variant bg-surface p-5 transition-colors duration-150 hover:border-primary"
+        >
+          <div>
+            <div className="flex items-center justify-between">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary-container text-primary">
+                <ClipboardList className="h-4 w-4" />
+              </span>
+              <span className="text-[12px] font-semibold text-primary">
+                {isRu ? "Учителю" : "Оқытушыға"}
+              </span>
+            </div>
+            <h3 className="mt-4 text-[16px] font-bold text-on-surface">
+              {isRu ? "Конструктор тестов" : "Тест конструкторы"}
+            </h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-on-surface-variant">
+              {isRu
+                ? "Создание авторских тестов из 4 типов заданий с формулами KaTeX, ссылкой ученикам и CSV-журналом."
+                : "4 түрлі тапсырмадан авторлық тест құру, сілтеме бөлісу және CSV экспорт."}
+            </p>
+          </div>
+          <div className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary group-hover:underline">
+            <span>{isRu ? "Перейти к конструктору" : "Конструкторға өту"}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </div>
+        </Link>
       </section>
     </div>
   );
 }
-

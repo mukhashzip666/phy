@@ -4,7 +4,14 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useApp } from "@/context/AppContext";
-import { BookOpen, FlaskConical, Sigma, ClipboardList, RotateCcw, Sparkles } from "lucide-react";
+import {
+  BookOpen,
+  FlaskConical,
+  Sigma,
+  ClipboardList,
+  RotateCcw,
+  Sparkles,
+} from "lucide-react";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -19,91 +26,142 @@ export function Navbar() {
   } = useApp();
 
   const navItems = [
-    { href: "/", label: t.navModules, shortLabel: lang === "ru" ? "Модули" : "Модуль", icon: BookOpen, match: (p: string) => p === "/" || p.startsWith("/modules") },
-    { href: "/labs", label: t.navLabs, shortLabel: lang === "ru" ? "Лабы" : "Зертхана", icon: FlaskConical, match: (p: string) => p.startsWith("/labs") },
-    { href: "/formulas", label: t.navFormulas, shortLabel: lang === "ru" ? "Формулы" : "Формула", icon: Sigma, match: (p: string) => p.startsWith("/formulas") },
-    { href: "/tests", label: t.navTests, shortLabel: lang === "ru" ? "Тесты" : "Тесттер", icon: ClipboardList, match: (p: string) => p.startsWith("/tests") },
+    {
+      href: "/",
+      label: lang === "ru" ? "Модули" : "Модульдер",
+      shortLabel: lang === "ru" ? "Модули" : "Модуль",
+      icon: BookOpen,
+      match: (p: string) => p === "/" || p.startsWith("/modules"),
+    },
+    {
+      href: "/labs",
+      label: lang === "ru" ? "Лаборатории" : "Зертханалар",
+      shortLabel: lang === "ru" ? "Лабы" : "Зертхана",
+      icon: FlaskConical,
+      match: (p: string) => p.startsWith("/labs"),
+    },
+    {
+      href: "/formulas",
+      label: lang === "ru" ? "Формулы" : "Формулалар",
+      shortLabel: lang === "ru" ? "Формулы" : "Формула",
+      icon: Sigma,
+      match: (p: string) => p.startsWith("/formulas"),
+    },
+    {
+      href: "/tests",
+      label: lang === "ru" ? "Тесты" : "Тесттер",
+      shortLabel: lang === "ru" ? "Тесты" : "Тест",
+      icon: ClipboardList,
+      match: (p: string) => p.startsWith("/tests"),
+    },
   ];
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-3">
+      {/* Solid Academic Top Header (No backdrop-blur, 1px hairline border) */}
+      <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface">
+        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
+          {/* Brand Mark: Simple lens & ray SVG from Stitch design system */}
           <Link
             href="/"
             onClick={() => setChatOpen(false)}
-            className="flex min-w-0 items-center gap-2 sm:gap-3"
+            className="flex min-w-0 shrink-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 font-bold text-white shadow-md shadow-sky-500/20 sm:h-10 sm:w-10">
-              ◈
-            </div>
-            <div className="min-w-0">
-              <span className="block truncate text-xs font-extrabold tracking-wide text-slate-900 sm:hidden">
+            <span
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-primary-container text-primary"
+              aria-hidden="true"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 3c2.8 3.5 2.8 14.5 0 18-2.8-3.5-2.8-14.5 0-18Z" />
+                <line x1="2" y1="9" x2="10" y2="9" />
+                <line x1="14" y1="9" x2="22" y2="12" />
+                <line x1="2" y1="15" x2="10" y2="15" />
+                <line x1="14" y1="15" x2="22" y2="12" />
+              </svg>
+            </span>
+            <div className="flex min-w-0 flex-col">
+              <span className="truncate text-[16px] font-bold leading-tight tracking-tight text-on-surface">
                 ОПТИКА
               </span>
-              <span className="block truncate text-[10px] font-medium text-slate-500 sm:hidden">
+              <span className="hidden truncate text-[12px] font-medium text-on-surface-variant sm:inline">
                 {lang === "ru" ? "Интерактивный учебник" : "Интерактивті оқулық"}
-              </span>
-              <span className="hidden truncate text-sm font-extrabold tracking-wide text-slate-900 sm:block sm:text-base">
-                {t.siteTitle}
-              </span>
-              <span className="hidden truncate text-[11px] text-slate-500 sm:block">
-                Калиев Б.К., Аманбаева М.К., Сарыбаева Ә.Х., Әбітаева Ұ.Ә. (2025)
               </span>
             </div>
           </Link>
 
-          {/* Desktop / Tablet Nav */}
-          <nav className="hidden items-center gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 md:flex">
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Негізгі бөлімдер"
+            className="hidden items-center gap-1 md:flex"
+          >
             {navItems.map((item) => {
-              const Icon = item.icon;
               const active = item.match(pathname);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
+                  className={`rounded-lg px-3.5 py-2 text-[14px] font-semibold transition-colors duration-150 ${
                     active
-                      ? "bg-white text-sky-600 shadow-sm ring-1 ring-slate-200"
-                      : "text-slate-600 hover:bg-white/60 hover:text-slate-900"
+                      ? "bg-primary-container text-on-primary-container"
+                      : "text-on-surface-variant hover:bg-surface-variant hover:text-on-surface"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-            {/* Course Progress Bar (Desktop) */}
-            <div className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 lg:flex">
-              <div className="text-[11px] font-medium text-slate-600">
-                {t.progressLabel}:{" "}
-                <span className="font-bold text-sky-600">{overallProgress}%</span>
-              </div>
-              <div className="h-2 w-20 overflow-hidden rounded-full bg-slate-200">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-sky-500 to-teal-500 transition-all duration-300"
-                  style={{ width: `${overallProgress}%` }}
-                />
-              </div>
-            </div>
-
-            {/* Mobile Progress Pill */}
-            <div className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-bold text-sky-600 lg:hidden">
-              {overallProgress}%
+          {/* Right Controls */}
+          <div className="flex shrink-0 items-center gap-2">
+            {/* Compact Progress Pill */}
+            <div
+              className="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-variant px-2.5 py-1.5 text-[12px] font-semibold text-on-surface tabular-nums"
+              title={t.progressLabel}
+            >
+              <span className="relative flex h-4 w-4 items-center justify-center">
+                <svg className="h-4 w-4 -rotate-90" viewBox="0 0 20 20">
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="7.5"
+                    fill="none"
+                    stroke="#CBD5E1"
+                    strokeWidth="2.5"
+                  />
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="7.5"
+                    fill="none"
+                    stroke="#0369A1"
+                    strokeWidth="2.5"
+                    strokeDasharray={`${(overallProgress / 100) * 47.1} 47.1`}
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              <span>{overallProgress}%</span>
             </div>
 
             {/* Language Switcher ҚАЗ / РУС */}
-            <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-bold sm:text-xs">
+            <div className="flex items-center rounded-lg border border-outline-variant bg-surface-variant p-0.5 text-[12px] font-semibold">
               <button
                 type="button"
                 onClick={() => setLang("kk")}
-                className={`rounded-md px-2 py-1 transition sm:px-2.5 ${
+                className={`rounded-md px-2 py-1 transition-colors duration-150 sm:px-2.5 ${
                   lang === "kk"
-                    ? "bg-sky-600 text-white shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-primary-container text-on-primary-container"
+                    : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
                 ҚАЗ
@@ -111,27 +169,31 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang("ru")}
-                className={`rounded-md px-2 py-1 transition sm:px-2.5 ${
+                className={`rounded-md px-2 py-1 transition-colors duration-150 sm:px-2.5 ${
                   lang === "ru"
-                    ? "bg-sky-600 text-white shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-primary-container text-on-primary-container"
+                    : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
                 РУС
               </button>
             </div>
 
-            {/* Zerde AI quick toggle (Desktop/Tablet) */}
+            {/* Zerde AI Header Button (Desktop/Tablet) */}
             <button
               type="button"
               onClick={() => setChatOpen(!chatOpen)}
-              className="hidden items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-sky-100 sm:flex"
+              className={`hidden items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[13px] font-semibold transition-colors duration-150 sm:inline-flex ${
+                chatOpen
+                  ? "border-primary bg-primary text-on-primary"
+                  : "border-primary/25 bg-primary-container text-on-primary-container hover:bg-sky-200/70"
+              }`}
             >
-              <Sparkles className="h-3.5 w-3.5 text-sky-600" />
+              <Sparkles className="h-3.5 w-3.5" />
               <span>Зерде AI</span>
             </button>
 
-            {/* Reset Progress */}
+            {/* Subtle Reset Progress Button */}
             <button
               type="button"
               onClick={() => {
@@ -140,25 +202,20 @@ export function Navbar() {
                 }
               }}
               title={t.resetProgress}
-              className="flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-xs font-semibold text-rose-700 transition hover:border-rose-300 hover:bg-rose-100 sm:px-2.5"
+              aria-label={t.resetProgress}
+              className="grid h-8 w-8 place-items-center rounded-lg border border-outline-variant bg-surface text-on-surface-variant transition-colors duration-150 hover:border-error/40 hover:bg-error-container hover:text-error"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden xl:inline">{t.resetProgress}</span>
             </button>
           </div>
         </div>
-
-        {/* Thin Mobile Progress Strip */}
-        <div className="h-1 w-full bg-slate-100 lg:hidden">
-          <div
-            className="h-full bg-gradient-to-r from-sky-500 to-teal-500 transition-all duration-300"
-            style={{ width: `${overallProgress}%` }}
-          />
-        </div>
       </header>
 
-      {/* Fixed Mobile Bottom Navigation Bar */}
-      <nav className="no-print fixed right-0 bottom-0 left-0 z-40 flex items-center justify-around border-t border-slate-200 bg-white/95 px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-md shadow-[0_-4px_16px_rgba(15,23,42,0.06)] md:hidden">
+      {/* Solid Mobile 5-Tab Bottom Navigation Bar (min 44px touch targets) */}
+      <nav
+        aria-label="Мобильді навигация"
+        className="no-print fixed right-0 bottom-0 left-0 z-40 flex items-center justify-around border-t border-outline-variant bg-surface px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+      >
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = !chatOpen && item.match(pathname);
@@ -167,28 +224,28 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               onClick={() => setChatOpen(false)}
-              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition active:scale-95 ${
+              className={`flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg py-1 text-[11px] font-semibold transition-colors duration-150 ${
                 active
-                  ? "bg-sky-50 text-sky-600"
-                  : "text-slate-500 hover:text-slate-900"
+                  ? "bg-primary-container text-primary"
+                  : "text-on-surface-variant hover:text-on-surface"
               }`}
             >
-              <Icon className={`h-5 w-5 ${active ? "text-sky-600" : "text-slate-400"}`} />
-              <span className="truncate max-w-full px-0.5">{item.shortLabel}</span>
+              <Icon className="h-[19px] w-[19px]" />
+              <span className="max-w-full truncate px-0.5">{item.shortLabel}</span>
             </Link>
           );
         })}
         <button
           type="button"
           onClick={() => setChatOpen(!chatOpen)}
-          className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition active:scale-95 ${
+          className={`flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg py-1 text-[11px] font-semibold transition-colors duration-150 ${
             chatOpen
-              ? "bg-sky-50 text-sky-600"
-              : "text-slate-500 hover:text-slate-900"
+              ? "bg-primary-container text-primary"
+              : "text-tertiary hover:text-on-surface"
           }`}
         >
-          <Sparkles className={`h-5 w-5 ${chatOpen ? "text-sky-600" : "text-sky-500"}`} />
-          <span className="truncate max-w-full px-0.5">Зерде AI</span>
+          <Sparkles className="h-[19px] w-[19px]" />
+          <span className="max-w-full truncate px-0.5">Зерде AI</span>
         </button>
       </nav>
     </>

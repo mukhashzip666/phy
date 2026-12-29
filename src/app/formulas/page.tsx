@@ -5,19 +5,20 @@ import Link from "next/link";
 import bookContent from "@/data/bookContent.json";
 import { useApp } from "@/context/AppContext";
 import { MathFormula } from "@/components/MathText";
-import { Sigma, Search, Sparkles, BookOpen } from "lucide-react";
+import { Search, Sparkles, ChevronRight } from "lucide-react";
 
 export default function FormulasPage() {
-  const { t, askAiAbout, setPageContext } = useApp();
+  const { lang, t, askAiAbout, setPageContext } = useApp();
+  const isRu = lang === "ru";
   const [query, setQuery] = useState("");
   const [modFilter, setModFilter] = useState<string>("all");
 
   useEffect(() => {
     setPageContext({
-      pageTitle: "Формулалар анықтамалығы",
+      pageTitle: isRu ? "Справочник формул по оптике" : "Оптика формулалары",
       summary: `Оқулықтағы барлық ${bookContent.formulas.length} негізгі формула`,
     });
-  }, [setPageContext]);
+  }, [isRu, setPageContext]);
 
   const filtered = bookContent.formulas.filter((f) => {
     if (modFilter !== "all" && f.moduleId !== modFilter) return false;
@@ -31,39 +32,67 @@ export default function FormulasPage() {
     );
   });
 
+  const badgeMeta = (modId: string) => {
+    if (modId === "mod-1") {
+      return {
+        label: isRu ? "Геометрическая" : "Геометриялық",
+        cls: "bg-secondary-container text-on-secondary-container",
+      };
+    }
+    if (modId === "mod-2") {
+      return {
+        label: isRu ? "Волновая" : "Толқындық",
+        cls: "bg-primary-container text-on-primary-container",
+      };
+    }
+    return {
+      label: isRu ? "Квантовая" : "Кванттық",
+      cls: "bg-tertiary-container text-on-tertiary-container",
+    };
+  };
+
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
-          <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-500/20 text-sky-600">
-              <Sigma className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-lg font-extrabold text-slate-900 sm:text-2xl">
-                {t.navFormulas} ({filtered.length})
-              </h1>
-              <p className="text-xs text-slate-500">
-                «Оптика» оқулығынан алынған барлық нөмірленген формулалар мен теңдеулер (KaTeX)
-              </p>
-            </div>
+    <div className="space-y-6">
+      {/* Header & Filter Pills (Stitch _4) */}
+      <div>
+        <nav className="mb-2 flex items-center gap-1.5 text-[12px] text-on-surface-variant">
+          <Link href="/" className="hover:text-primary hover:underline">
+            {isRu ? "Главная" : "Басты бет"}
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5" />
+          <span className="font-semibold text-on-surface">
+            {isRu ? "Формулы" : "Формулалар"}
+          </span>
+        </nav>
+
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <h1 className="text-[26px] font-bold tracking-tight text-on-surface sm:text-[32px]">
+              {filtered.length}{" "}
+              {isRu ? "Формул оптики" : "Оптика формулалары"}
+            </h1>
+            <p className="mt-1 text-[14px] text-on-surface-variant">
+              {isRu
+                ? "Основные законы, постоянные и единицы СИ в формате KaTeX"
+                : "KaTeX форматындағы негізгі заңдар, тұрақтылар және SI өлшем бірліктері"}
+            </p>
           </div>
 
-          <div className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:gap-2 sm:pb-0">
+          <div className="no-scrollbar -mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:pb-0">
             {[
-              { id: "all", label: "Барлығы" },
-              { id: "mod-1", label: "1. Геометриялық оптика" },
-              { id: "mod-2", label: "2. Толқындық оптика" },
-              { id: "mod-3", label: "3. Кванттық оптика" },
+              { id: "all", label: `${isRu ? "Все" : "Барлығы"} (${bookContent.formulas.length})` },
+              { id: "mod-1", label: isRu ? "Геометрическая" : "Геометриялық" },
+              { id: "mod-2", label: isRu ? "Волновая" : "Толқындық" },
+              { id: "mod-3", label: isRu ? "Квантовая" : "Кванттық" },
             ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setModFilter(tab.id)}
-                className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-colors duration-150 ${
                   modFilter === tab.id
-                    ? "bg-sky-600 text-white"
-                    : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
+                    ? "border-primary/30 bg-primary-container text-on-primary-container"
+                    : "border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-on-surface"
                 }`}
               >
                 {tab.label}
@@ -72,63 +101,84 @@ export default function FormulasPage() {
           </div>
         </div>
 
+        {/* Clean Academic Search Bar */}
         <div className="relative mt-4">
-          <Search className="absolute top-2.5 left-3.5 h-4 w-4 text-slate-500" />
+          <Search className="absolute top-3 left-3.5 h-4 w-4 text-on-surface-variant" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Формула нөмірі (мысалы: 1.8, 2.15, 3.10) немесе сипаттамасы бойынша іздеу..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-4 pl-10 text-xs text-slate-900 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+            placeholder={
+              isRu
+                ? "Поиск по номеру (1.8, 2.15, 3.10), параграфу или описанию..."
+                : "Формула нөмірі (1.8, 2.15, 3.10), параграф немесе сипаттамасы бойынша іздеу..."
+            }
+            className="w-full rounded-xl border border-outline-variant bg-surface py-2.5 pr-4 pl-10 text-[13px] text-on-surface placeholder-on-surface-variant focus:border-primary focus:outline-none"
           />
         </div>
       </div>
 
-      <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
-        {filtered.map((f, idx) => (
-          <div
-            key={`${f.number}-${idx}`}
-            className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
-          >
-            <div>
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="rounded-md bg-sky-500/15 px-2.5 py-0.5 text-xs font-bold text-sky-700">
-                  Формула ({f.number}) · § {f.sectionId}
-                </span>
+      {/* 3-Column Clean White Formula Cards (Stitch _4) */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {filtered.map((f, idx) => {
+          const b = badgeMeta(f.moduleId);
+          return (
+            <div
+              key={`${f.number}-${idx}`}
+              className="flex min-w-0 flex-col justify-between rounded-2xl border border-outline-variant bg-surface p-5 transition-colors duration-150 hover:border-primary/60"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${b.cls}`}
+                  >
+                    {b.label}
+                  </span>
+                  <Link
+                    href={`/modules/${f.moduleId}/${f.sectionId}`}
+                    className="font-mono text-[12px] font-semibold text-on-surface-variant hover:text-primary hover:underline"
+                  >
+                    § {f.sectionId}
+                  </Link>
+                </div>
+
+                <div className="mt-2.5 text-[13px] font-bold text-on-surface">
+                  {isRu ? `Формула (${f.number})` : `Формула (${f.number})`}
+                </div>
+
+                <div className="my-4 flex min-h-[56px] items-center justify-center overflow-x-auto px-1 text-center text-on-surface">
+                  <MathFormula latex={f.latex} displayMode />
+                </div>
+
+                <p className="line-clamp-2 text-[12px] leading-relaxed text-on-surface-variant">
+                  {f.context}
+                </p>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-outline-variant/70 pt-3">
                 <Link
                   href={`/modules/${f.moduleId}/${f.sectionId}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-sky-700"
+                  className="text-[12px] font-semibold text-on-surface-variant hover:text-primary"
                 >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  <span>Параграфқа өту</span>
+                  {isRu ? "К параграфу →" : "Параграфқа →"}
                 </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    askAiAbout(
+                      `Оқулықтағы (${f.number}) формуласын (§ ${f.sectionId}) түсіндіріп берші: $$${f.latex}$$`
+                    )
+                  }
+                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-primary hover:underline"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>{t.askAi}</span>
+                </button>
               </div>
-
-              <div className="my-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-slate-900">
-                <MathFormula latex={f.latex} displayMode />
-              </div>
-
-              <p className="line-clamp-2 text-xs text-slate-500">{f.context}</p>
             </div>
-
-            <div className="mt-4 flex justify-end">
-              <button
-                type="button"
-                onClick={() =>
-                  askAiAbout(
-                    `Оқулықтағы (${f.number}) формуласын (§ ${f.sectionId}) түсіндіріп берші: $$${f.latex}$$`
-                  )
-                }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-700 transition hover:bg-sky-500/25"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>{t.askAi}</span>
-              </button>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
 }
-

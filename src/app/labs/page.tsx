@@ -5,257 +5,229 @@ import Link from "next/link";
 import { LABS_META } from "@/data/testsData";
 import { useApp } from "@/context/AppContext";
 import { MathFormula } from "@/components/MathText";
-import { FlaskConical, CheckCircle2, ArrowRight, BookOpen, Play } from "lucide-react";
+import { CheckCircle2, ChevronRight } from "lucide-react";
 
-function LabPhetThumbnail({ id }: { id: number }) {
+/**
+ * Clean flat 2D scientific diagrams on pure white (#FFFFFF) background
+ * matching Stitch design_system.md and _3/screen.png.
+ */
+function FlatLabDiagram({ id }: { id: number }) {
   return (
-    <div className="relative h-32 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-950">
-      <svg viewBox="0 0 320 130" className="h-full w-full">
+    <div className="flex h-32 w-full items-center justify-center bg-surface px-4 py-2">
+      <svg viewBox="0 0 280 110" className="h-full w-full max-w-[260px]">
         {id === 1 && (
           <>
-            <rect x="0" y="0" width="320" height="65" fill="#e0f2fe" />
-            <rect x="0" y="65" width="320" height="65" fill="#93c5fd" />
-            <line x1="160" y1="8" x2="160" y2="122" stroke="#475569" strokeDasharray="4 4" />
-            <line x1="78" y1="18" x2="160" y2="65" stroke="#ef4444" strokeWidth="4" />
-            <line x1="160" y1="65" x2="242" y2="18" stroke="#ef4444" strokeWidth="2.5" opacity="0.55" />
-            <line x1="160" y1="65" x2="215" y2="122" stroke="#ef4444" strokeWidth="3.5" />
-            <rect x="55" y="10" width="32" height="14" rx="3" transform="rotate(30 71 17)" fill="#475569" />
-            <circle cx="160" cy="65" r="34" fill="none" stroke="#334155" strokeDasharray="2 3" opacity="0.5" />
+            <rect x="20" y="54" width="240" height="44" fill="#E0F2FE" />
+            <line x1="20" y1="54" x2="260" y2="54" stroke="#0369A1" strokeWidth="1.5" />
+            <line x1="140" y1="10" x2="140" y2="100" stroke="#64748B" strokeWidth="1.2" strokeDasharray="4 4" />
+            <line x1="68" y1="18" x2="140" y2="54" stroke="#0369A1" strokeWidth="2.2" />
+            <line x1="140" y1="54" x2="212" y2="18" stroke="#B45309" strokeWidth="1.6" strokeDasharray="4 3" />
+            <line x1="140" y1="54" x2="182" y2="98" stroke="#0F766E" strokeWidth="2.2" />
           </>
         )}
         {id === 2 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#0f172a" />
-            <line x1="10" y1="65" x2="310" y2="65" stroke="#475569" strokeDasharray="5 4" />
-            <path d="M160 14 Q178 65 160 116 Q142 65 160 14 Z" fill="#38bdf8" fillOpacity="0.35" stroke="#7dd3fc" strokeWidth="2" />
-            <line x1="65" y1="65" x2="65" y2="28" stroke="#facc15" strokeWidth="5" />
-            <polyline points="65,28 160,28 255,102" fill="none" stroke="#38bdf8" strokeWidth="2" />
-            <polyline points="65,28 160,65 255,102" fill="none" stroke="#fbbf24" strokeWidth="2" />
-            <line x1="255" y1="65" x2="255" y2="102" stroke="#2dd4bf" strokeWidth="5" />
+            <line x1="20" y1="55" x2="260" y2="55" stroke="#94A3B8" strokeWidth="1.2" strokeDasharray="4 4" />
+            <path d="M140 12 Q156 55 140 98 Q124 55 140 12 Z" fill="#E0F2FE" stroke="#0369A1" strokeWidth="1.8" />
+            <line x1="32" y1="30" x2="138" y2="30" stroke="#0369A1" strokeWidth="1.8" />
+            <line x1="32" y1="80" x2="138" y2="80" stroke="#0369A1" strokeWidth="1.8" />
+            <line x1="142" y1="30" x2="245" y2="68" stroke="#0F766E" strokeWidth="1.8" />
+            <line x1="142" y1="80" x2="245" y2="42" stroke="#0F766E" strokeWidth="1.8" />
+            <circle cx="212" cy="55" r="3.5" fill="#B45309" />
           </>
         )}
         {id === 3 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#f8fafc" />
-            <circle cx="215" cy="65" r="46" fill="#e0f2fe" stroke="#475569" strokeWidth="3" />
-            <ellipse cx="180" cy="65" rx="7" ry="22" fill="#38bdf8" fillOpacity="0.5" stroke="#0284c7" />
-            <path d="M126 36 L136 36 Q131 65 136 94 L126 94 Q131 65 126 36 Z" fill="#7dd3fc" stroke="#0284c7" />
-            <polyline points="20,46 131,46 180,42 259,65" fill="none" stroke="#10b981" strokeWidth="2.2" />
-            <polyline points="20,84 131,84 180,88 259,65" fill="none" stroke="#10b981" strokeWidth="2.2" />
-            <circle cx="259" cy="65" r="3.5" fill="#10b981" />
+            <circle cx="185" cy="55" r="38" fill="#F8FAFC" stroke="#475569" strokeWidth="2" />
+            <ellipse cx="154" cy="55" rx="6" ry="18" fill="#E0F2FE" stroke="#0369A1" strokeWidth="1.5" />
+            <path d="M104 28 L113 28 Q108 55 113 82 L104 82 Q108 55 104 28 Z" fill="#E0F2FE" stroke="#0369A1" strokeWidth="1.5" />
+            <polyline points="24,38 108,38 154,35 222,55" fill="none" stroke="#0F766E" strokeWidth="1.8" />
+            <polyline points="24,72 108,72 154,75 222,55" fill="none" stroke="#0F766E" strokeWidth="1.8" />
+            <circle cx="222" cy="55" r="3.5" fill="#15803D" />
           </>
         )}
         {id === 4 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#020617" />
-            {[16, 30, 44, 58, 72, 86, 100].map((r) => (
-              <g key={r} fill="none" stroke="#22c55e" strokeWidth="2" opacity="0.45">
-                <circle cx="90" cy="46" r={r} />
-                <circle cx="90" cy="84" r={r} />
-              </g>
-            ))}
-            <rect x="86" y="0" width="6" height="40" fill="#64748b" />
-            <rect x="86" y="52" width="6" height="26" fill="#64748b" />
-            <rect x="86" y="90" width="6" height="40" fill="#64748b" />
-            {[18, 36, 54, 72, 90, 108].map((y) => (
-              <rect key={y} x="255" y={y} width="16" height="9" fill="#22c55e" opacity="0.85" />
+            <path d="M35 55 Q62 22 90 55 T145 55 T200 55 T245 55" fill="none" stroke="#0369A1" strokeWidth="2" />
+            <path d="M35 55 Q62 88 90 55 T145 55 T200 55 T245 55" fill="none" stroke="#0F766E" strokeWidth="2" />
+            {[90, 145, 200].map((x) => (
+              <circle key={x} cx={x} cy="55" r="3.5" fill="#0F766E" />
             ))}
           </>
         )}
         {id === 5 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#020617" />
-            <rect x="155" y="16" width="10" height="58" fill="#ffffff" />
-            <rect x="92" y="20" width="6" height="50" fill="#38bdf8" />
-            <rect x="100" y="20" width="6" height="50" fill="#22c55e" />
-            <rect x="108" y="20" width="6" height="50" fill="#ef4444" />
-            <rect x="206" y="20" width="6" height="50" fill="#ef4444" />
-            <rect x="214" y="20" width="6" height="50" fill="#22c55e" />
-            <rect x="222" y="20" width="6" height="50" fill="#38bdf8" />
-            <path d="M25 112 Q95 112 110 92 Q130 112 160 80 Q190 112 210 92 Q225 112 295 112" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+            <line x1="90" y1="16" x2="90" y2="94" stroke="#1E293B" strokeWidth="2.5" strokeDasharray="8 6" />
+            <line x1="25" y1="55" x2="88" y2="55" stroke="#0369A1" strokeWidth="2" />
+            <line x1="92" y1="55" x2="245" y2="55" stroke="#0F766E" strokeWidth="2" />
+            <line x1="92" y1="45" x2="245" y2="22" stroke="#B45309" strokeWidth="1.8" />
+            <line x1="92" y1="65" x2="245" y2="88" stroke="#6366F1" strokeWidth="1.8" />
           </>
         )}
         {id === 6 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#0b1120" />
-            <polygon points="155,18 102,110 208,110" fill="#38bdf8" fillOpacity="0.28" stroke="#7dd3fc" strokeWidth="2.2" />
-            <line x1="20" y1="86" x2="128" y2="66" stroke="#ffffff" strokeWidth="4.5" />
-            <line x1="128" y1="66" x2="298" y2="48" stroke="#ef4444" strokeWidth="2.5" />
-            <line x1="128" y1="66" x2="298" y2="62" stroke="#facc15" strokeWidth="2.5" />
-            <line x1="128" y1="66" x2="298" y2="76" stroke="#22c55e" strokeWidth="2.5" />
-            <line x1="128" y1="66" x2="298" y2="90" stroke="#3b82f6" strokeWidth="2.5" />
-            <line x1="128" y1="66" x2="298" y2="104" stroke="#8b5cf6" strokeWidth="2.5" />
+            <polygon points="130,14 86,92 174,92" fill="#E0F2FE" stroke="#0369A1" strokeWidth="1.8" />
+            <line x1="22" y1="74" x2="108" y2="54" stroke="#64748B" strokeWidth="2.4" />
+            <line x1="152" y1="52" x2="252" y2="34" stroke="#DC2626" strokeWidth="1.8" />
+            <line x1="154" y1="56" x2="252" y2="50" stroke="#D97706" strokeWidth="1.8" />
+            <line x1="156" y1="60" x2="252" y2="66" stroke="#0F766E" strokeWidth="1.8" />
+            <line x1="158" y1="64" x2="252" y2="82" stroke="#0369A1" strokeWidth="1.8" />
+            <line x1="160" y1="68" x2="252" y2="96" stroke="#6D28D9" strokeWidth="1.8" />
           </>
         )}
         {id === 7 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#0b1120" />
-            <line x1="20" y1="65" x2="300" y2="65" stroke="#475569" />
-            <circle cx="110" cy="65" r="32" fill="#38bdf8" fillOpacity="0.16" stroke="#7dd3fc" strokeWidth="2.5" />
-            <line x1="110" y1="36" x2="110" y2="94" stroke="#7dd3fc" strokeWidth="2" />
-            <circle cx="215" cy="65" r="32" fill="#2dd4bf" fillOpacity="0.16" stroke="#2dd4bf" strokeWidth="2.5" />
-            <line x1="195" y1="45" x2="235" y2="85" stroke="#facc15" strokeWidth="2.5" />
-            <path d="M110 65 Q136 22 162 65 T215 65" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+            <line x1="24" y1="55" x2="256" y2="55" stroke="#0369A1" strokeWidth="1.6" />
+            <rect x="98" y="20" width="14" height="70" rx="6" fill="#E0F2FE" stroke="#0369A1" strokeWidth="1.8" />
+            <rect x="168" y="20" width="14" height="70" rx="6" fill="#CCFBF1" stroke="#0F766E" strokeWidth="1.8" />
+            <line x1="114" y1="55" x2="166" y2="55" stroke="#6366F1" strokeWidth="2" strokeDasharray="4 4" />
           </>
         )}
         {id === 8 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#030712" />
-            <defs>
-              <linearGradient id="spec" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.45" />
-                <stop offset="50%" stopColor="#22c55e" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#ef4444" stopOpacity="0.45" />
-              </linearGradient>
-            </defs>
-            <rect x="75" y="15" width="46" height="95" fill="url(#spec)" />
-            <line x1="36" y1="15" x2="36" y2="110" stroke="#94a3b8" strokeWidth="1.5" />
-            <line x1="36" y1="110" x2="295" y2="110" stroke="#94a3b8" strokeWidth="1.5" />
-            <path d="M40 110 C68 108 75 26 105 26 C145 26 180 96 290 107" fill="none" stroke="#fbbf24" strokeWidth="3" />
-            <path d="M72 15 Q92 92 285 106" fill="none" stroke="#ef4444" strokeDasharray="4 4" strokeWidth="2" />
-            <circle cx="268" cy="36" r="14" fill="#fde68a" />
+            <line x1="36" y1="92" x2="252" y2="92" stroke="#64748B" strokeWidth="1.5" />
+            <path d="M44 92 C74 90 92 24 128 24 C172 24 198 84 246 90" fill="#FEF3C7" stroke="#B45309" strokeWidth="2.2" />
+            <line x1="128" y1="20" x2="128" y2="92" stroke="#B45309" strokeWidth="1.2" strokeDasharray="3 3" />
+            <circle cx="128" cy="24" r="3.5" fill="#B45309" />
           </>
         )}
         {id === 9 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#f1f5f9" />
-            <rect x="34" y="34" width="160" height="72" rx="34" fill="#bae6fd" fillOpacity="0.6" stroke="#475569" strokeWidth="2.5" />
-            <rect x="52" y="48" width="9" height="44" rx="2" fill="#d97706" />
-            <rect x="166" y="48" width="9" height="44" rx="2" fill="#475569" />
-            <polygon points="105,12 128,22 61,88 55,52" fill="#8b5cf6" fillOpacity="0.35" />
-            <circle cx="88" cy="64" r="4" fill="#0284c7" />
-            <circle cx="116" cy="76" r="4" fill="#0284c7" />
-            <circle cx="142" cy="58" r="4" fill="#0284c7" />
-            <rect x="210" y="20" width="92" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" />
-            <path d="M222 92 L238 92 Q256 42 290 42" fill="none" stroke="#0284c7" strokeWidth="2.5" />
+            <ellipse cx="140" cy="58" rx="76" ry="34" fill="#F1F5F9" stroke="#475569" strokeWidth="1.8" />
+            <rect x="86" y="40" width="8" height="36" rx="2" fill="#B45309" />
+            <rect x="186" y="40" width="8" height="36" rx="2" fill="#0F766E" />
+            <line x1="62" y1="18" x2="88" y2="48" stroke="#6D28D9" strokeWidth="2.2" />
+            <line x1="98" y1="58" x2="182" y2="58" stroke="#0369A1" strokeWidth="1.6" strokeDasharray="4 4" />
+            <circle cx="122" cy="58" r="3.5" fill="#0369A1" />
+            <circle cx="146" cy="54" r="3.5" fill="#0369A1" />
+            <circle cx="164" cy="61" r="3.5" fill="#0369A1" />
           </>
         )}
         {id === 10 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#0b1120" />
-            <polygon points="48,65 215,20 215,110" fill="#fde047" fillOpacity="0.24" />
-            <circle cx="48" cy="65" r="14" fill="#fde047" />
-            <rect x="212" y="34" width="10" height="62" rx="3" fill="#38bdf8" />
-            <line x1="35" y1="112" x2="230" y2="112" stroke="#64748b" strokeWidth="3" />
-            <rect x="242" y="20" width="66" height="90" rx="8" fill="#0f172a" stroke="#334155" />
-            <path d="M250 34 Q264 88 300 98" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+            <polygon points="52,55 186,18 186,92" fill="#FEF3C7" />
+            <circle cx="52" cy="55" r="10" fill="#B45309" />
+            <line x1="186" y1="22" x2="186" y2="88" stroke="#0369A1" strokeWidth="3.5" />
+            <line x1="42" y1="98" x2="210" y2="98" stroke="#64748B" strokeWidth="1.5" />
+            <path d="M216 26 Q226 78 262 88" fill="none" stroke="#0369A1" strokeWidth="2" />
           </>
         )}
         {id === 11 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#0b1120" />
-            <path d="M120 14 Q146 65 120 116 Q94 65 120 14 Z" fill="#38bdf8" fillOpacity="0.35" stroke="#7dd3fc" strokeWidth="2" />
-            <polyline points="20,26 120,26 220,65 290,92" fill="none" stroke="#8b5cf6" strokeWidth="2" />
-            <polyline points="20,44 120,44 256,65 290,78" fill="none" stroke="#22c55e" strokeWidth="2" />
-            <polyline points="20,104 120,104 282,65 305,58" fill="none" stroke="#ef4444" strokeWidth="2" />
+            <path d="M110 14 Q130 55 110 96 Q90 55 110 14 Z" fill="#E0F2FE" stroke="#0369A1" strokeWidth="1.8" />
+            <polyline points="24,26 110,26 202,55 256,74" fill="none" stroke="#6D28D9" strokeWidth="1.6" />
+            <polyline points="24,42 110,42 224,55 256,64" fill="none" stroke="#0F766E" strokeWidth="1.6" />
+            <polyline points="24,84 110,84 242,55 262,50" fill="none" stroke="#B91C1C" strokeWidth="1.6" />
           </>
         )}
         {id === 12 && (
           <>
-            <rect x="0" y="0" width="320" height="130" fill="#0b1120" />
-            <line x1="20" y1="65" x2="295" y2="65" stroke="#475569" strokeDasharray="4 4" />
-            <path d="M24 65 Q36 48 48 65 T72 65 T96 65 T120 65 T144 65" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
-            <line x1="156" y1="65" x2="245" y2="24" stroke="#f59e0b" strokeWidth="3" />
-            <line x1="156" y1="65" x2="240" y2="108" stroke="#2dd4bf" strokeDasharray="4 3" strokeWidth="2" />
-            <circle cx="156" cy="65" r="8" fill="#38bdf8" stroke="#ffffff" strokeWidth="1.5" />
-            <circle cx="225" cy="100" r="6" fill="#2dd4bf" />
+            <line x1="20" y1="55" x2="260" y2="55" stroke="#CBD5E1" strokeDasharray="4 4" />
+            <path d="M24 55 Q34 42 44 55 T64 55 T84 55 T104 55 T124 55" fill="none" stroke="#0369A1" strokeWidth="2" />
+            <line x1="138" y1="55" x2="224" y2="20" stroke="#B45309" strokeWidth="2.2" />
+            <line x1="138" y1="55" x2="218" y2="92" stroke="#0F766E" strokeWidth="1.8" strokeDasharray="4 3" />
+            <circle cx="138" cy="55" r="6" fill="#0369A1" />
+            <circle cx="206" cy="86" r="4.5" fill="#0F766E" />
           </>
         )}
       </svg>
-
-      <div className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-amber-400/95 px-2.5 py-1 text-[10px] font-extrabold text-slate-950 shadow">
-        <Play className="h-3 w-3 fill-slate-950" />
-        <span>PhET-стиль</span>
-      </div>
     </div>
   );
 }
 
 export default function LabsIndexPage() {
   const { lang, completedLabs, setPageContext } = useApp();
+  const isRu = lang === "ru";
 
   useEffect(() => {
     setPageContext({
-      pageTitle: "Виртуалды зертхана — 12 интерактивті PhET-симуляция",
-      summary: "HTML5 Canvas негізіндегі 12 интерактивті PhET-стильдегі зертханалық жұмыс тізімі",
+      pageTitle: isRu
+        ? "Виртуальные лаборатории (12 симуляций)"
+        : "12 Виртуалды зертхана",
+      summary: "PhET-стильдегі 12 интерактивті оптикалық зертхана",
     });
-  }, [setPageContext]);
+  }, [isRu, setPageContext]);
+
+  const badgeByModule = (modId: string) => {
+    if (modId === "mod-1") return "bg-primary-container text-on-primary-container";
+    if (modId === "mod-2") return "bg-secondary-container text-on-secondary-container";
+    return "bg-tertiary-container text-on-tertiary-container";
+  };
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
-          <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 text-white shadow-md sm:h-11 sm:w-11">
-              <FlaskConical className="h-5 w-5 sm:h-6 sm:w-6" />
-            </div>
-            <div>
-              <h1 className="text-lg font-extrabold text-slate-900 sm:text-2xl">
-                Виртуалды зертхана (12 интерактивті PhET-симуляция)
-              </h1>
-              <p className="text-xs text-slate-500">
-                Тікелей экранда сүйреп басқару (лазер, транспортир, қарындаш, фокус, люксметр, Комптон бұрышы), 60 FPS анимация, өлшеу кестесі және PhET Original режимі
-              </p>
-            </div>
+    <div className="space-y-6">
+      {/* Header Row (Stitch _3 Clean Editorial Style) */}
+      <div>
+        <nav className="mb-2 flex items-center gap-1.5 text-[12px] text-on-surface-variant">
+          <Link href="/" className="hover:text-primary hover:underline">
+            {isRu ? "Главная" : "Басты бет"}
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5" />
+          <span className="font-semibold text-on-surface">
+            {isRu ? "Лаборатории" : "Зертханалар"}
+          </span>
+        </nav>
+
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-[26px] font-bold tracking-tight text-on-surface sm:text-[32px]">
+              {isRu
+                ? `${LABS_META.length} Виртуальных лабораторий`
+                : `${LABS_META.length} Виртуалды зертхана`}
+            </h1>
+            <p className="mt-1 text-[14px] text-on-surface-variant">
+              {isRu
+                ? "Интерактивная трассировка лучей в реальном времени (PhET-стиль) и управление физическими параметрами"
+                : "Нақты уақыттағы сәулелік трассировка (PhET-стиль) және физикалық параметрлерді басқару"}
+            </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-teal-700 sm:px-4 sm:py-2">
-            Орындалды: {completedLabs.length} / 12
-          </div>
+
+          <span className="rounded-full bg-success-container px-3.5 py-1.5 font-mono text-[12px] font-semibold text-on-success-container tabular-nums">
+            {completedLabs.length} / {LABS_META.length}{" "}
+            {isRu ? "выполнено" : "орындалды"}
+          </span>
         </div>
       </div>
 
-      <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {/* 3-Column Academic Lab Cards (Stitch _3) */}
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {LABS_META.map((lab) => {
           const done = completedLabs.includes(lab.id);
           return (
-            <div
+            <Link
               key={lab.id}
-              className="group flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-500/60 hover:shadow-md sm:p-5"
+              href={`/labs/${lab.id}`}
+              className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-outline-variant bg-surface p-5 transition-colors duration-150 hover:border-primary"
             >
               <div>
-                <Link href={`/labs/${lab.id}`} className="block">
-                  <LabPhetThumbnail id={lab.id} />
-                </Link>
+                <FlatLabDiagram id={lab.id} />
 
-                <div className="mt-3 mb-2 flex items-center justify-between">
-                  <span className="rounded-lg bg-sky-500/15 px-2.5 py-0.5 text-xs font-bold text-sky-700">
-                    Зертхана №{lab.id}
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeByModule(
+                      lab.moduleId
+                    )}`}
+                  >
+                    Лаб. №{lab.id}
                   </span>
-                  {done && (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600">
-                      <CheckCircle2 className="h-4 w-4" />
-                      Орындалды
+                  {done ? (
+                    <CheckCircle2 className="h-4 w-4 text-success" />
+                  ) : (
+                    <span className="text-[12px] font-semibold text-primary group-hover:underline">
+                      {isRu ? "Запустить" : "Іске қосу"}
                     </span>
                   )}
                 </div>
 
-                <h2 className="text-sm font-bold text-slate-900 sm:text-base">
-                  {lang === "ru" ? lab.titleRu : lab.titleKk}
+                <h2 className="mt-2.5 text-[15px] font-bold leading-snug text-on-surface group-hover:text-primary">
+                  {(isRu ? lab.titleRu : lab.titleKk).replace(/^Лаб\.\s*№\d+:\s*/, "")}
                 </h2>
-                <p className="mt-1 text-xs text-slate-500">{lab.subtitleKk}</p>
-
-                <div className="my-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-center text-xs text-sky-900">
-                  <MathFormula latex={lab.formulaLatex} />
-                </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-1">
-                <Link
-                  href={`/modules/${lab.moduleId}/${lab.sectionIds[0]}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-sky-700"
-                >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  <span>§ {lab.sectionIds.join(", ")}</span>
-                </Link>
-                <Link
-                  href={`/labs/${lab.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-sky-500"
-                >
-                  <span>Іске қосу</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+              <div className="mt-3.5 overflow-x-auto rounded-lg border border-outline-variant bg-background px-3 py-2 text-center text-[12px] text-on-surface">
+                <MathFormula latex={lab.formulaLatex} />
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>

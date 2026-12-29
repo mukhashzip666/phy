@@ -339,7 +339,7 @@ export default function ModuleTestPage({
             <button
               type="button"
               onClick={handleSubmit}
-              className="w-full rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-500/20 transition hover:opacity-95 active:scale-[0.99] sm:w-auto sm:py-3"
+              className="w-full rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-on-primary transition-colors hover:bg-sky-800 sm:w-auto sm:py-3"
             >
               Қорытынды тестті аяқтау және тексеру
             </button>
@@ -350,7 +350,7 @@ export default function ModuleTestPage({
                 setSubmitted(false);
                 setScorePct(null);
               }}
-              className="w-full rounded-xl border border-slate-300 bg-slate-100 px-5 py-3 text-xs font-bold text-slate-900 hover:border-sky-500 sm:w-auto sm:py-2.5"
+              className="w-full rounded-xl border border-outline-variant bg-surface px-5 py-3 text-xs font-semibold text-on-surface hover:border-primary sm:w-auto sm:py-2.5"
             >
               Тестті қайта тапсыру
             </button>

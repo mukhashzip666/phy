@@ -14,8 +14,6 @@ import {
   Minus,
   Trash2,
   BookOpen,
-  ClipboardCheck,
-  Sliders,
   Play,
   Pause,
   RotateCcw,
@@ -69,7 +67,7 @@ const OFFICIAL_PHET_EMBEDS: Record<number, { title: string; url: string }> = {
   },
 };
 
-function PhetSlider({
+function AcademicSlider({
   label,
   value,
   display,
@@ -77,7 +75,6 @@ function PhetSlider({
   max,
   step = 1,
   onChange,
-  accentClass = "accent-sky-600",
 }: {
   label: string;
   value: number;
@@ -86,7 +83,6 @@ function PhetSlider({
   max: number;
   step?: number;
   onChange: (v: number) => void;
-  accentClass?: string;
 }) {
   const nudge = (delta: number) => {
     const next = Math.round((value + delta) * 1000) / 1000;
@@ -94,10 +90,10 @@ function PhetSlider({
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-2.5">
-      <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-slate-700">{label}</span>
-        <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-extrabold text-sky-700 shadow-sm">
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-2 text-[13px]">
+        <span className="font-medium text-on-surface">{label}</span>
+        <span className="rounded-md border border-outline-variant bg-surface px-2 py-0.5 font-mono text-[12px] font-semibold text-primary tabular-nums">
           {display}
         </span>
       </div>
@@ -105,7 +101,7 @@ function PhetSlider({
         <button
           type="button"
           onClick={() => nudge(-step)}
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:bg-slate-100 active:scale-95"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-outline-variant bg-surface text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
           aria-label="Decrease"
         >
           <Minus className="h-3.5 w-3.5" />
@@ -117,12 +113,12 @@ function PhetSlider({
           step={step}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className={`w-full cursor-pointer ${accentClass}`}
+          className="w-full cursor-pointer accent-primary"
         />
         <button
           type="button"
           onClick={() => nudge(step)}
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:bg-slate-100 active:scale-95"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-outline-variant bg-surface text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
           aria-label="Increase"
         >
           <Plus className="h-3.5 w-3.5" />
@@ -151,9 +147,10 @@ export default function LabDetailPage({
     setPageContext,
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState<"sim" | "procedure" | "phet">("sim");
+  const isRu = lang === "ru";
+  const [viewMode, setViewMode] = useState<"sim" | "phet">("sim");
 
-  // PhET Stage Controls
+  // Stage controls
   const [paused, setPaused] = useState(false);
   const [slowMo, setSlowMo] = useState(false);
   const [laserOn, setLaserOn] = useState(true);
@@ -163,13 +160,11 @@ export default function LabDetailPage({
   const [showMeter, setShowMeter] = useState(false);
   const [waveMode, setWaveMode] = useState(false);
 
-  // Per-lab Physics States
-  // Lab 1
+  // Per-lab physics parameters
   const [n1, setN1] = useState(1.5);
   const [n2, setN2] = useState(1.0);
   const [angleInc, setAngleInc] = useState(35);
 
-  // Lab 2
   const [opticMode, setOpticMode] = useState<
     "conv-lens" | "div-lens" | "conc-mirror" | "conv-mirror"
   >("conv-lens");
@@ -179,59 +174,50 @@ export default function LabDetailPage({
   const [rayDensity, setRayDensity] = useState<"principal" | "marginal" | "many">("principal");
   const [showVirtualRays, setShowVirtualRays] = useState(true);
 
-  // Lab 3
   const [eyeDefect, setEyeDefect] = useState<"normal" | "myopia" | "hypermetropia">("myopia");
   const [glassesD, setGlassesD] = useState(-2.5);
 
-  // Lab 4
   const [interfMode, setInterfMode] = useState<"young" | "newton">("young");
   const [wavelength, setWavelength] = useState(550);
   const [slitDist, setSlitDist] = useState(0.5);
   const [lensRadius, setLensRadius] = useState(1.2);
 
-  // Lab 5
   const [diffWhite, setDiffWhite] = useState(false);
   const [slitWidth, setSlitWidth] = useState(0.15);
   const [gratingPeriod, setGratingPeriod] = useState(2.0);
 
-  // Lab 6
   const [prismAngle, setPrismAngle] = useState(60);
   const [prismGlass, setPrismGlass] = useState<"crown" | "flint">("flint");
   const [prismInc, setPrismInc] = useState(45);
   const [prismWhite, setPrismWhite] = useState(true);
 
-  // Lab 7
   const [polarAngle, setPolarAngle] = useState(30);
   const [dielectricN, setDielectricN] = useState(1.5);
   const [polarMode, setPolarMode] = useState<"malus" | "brewster">("malus");
 
-  // Lab 8
   const [temperature, setTemperature] = useState(4800);
   const [showRayleigh, setShowRayleigh] = useState(true);
 
-  // Lab 9
   const [metalIdx, setMetalIdx] = useState(0);
   const [photoIntensity, setPhotoIntensity] = useState(70);
   const [voltage, setVoltage] = useState(1.2);
 
-  // Lab 10: Photometry
   const [lampCandela, setLampCandela] = useState(120);
   const [photoDist, setPhotoDist] = useState(1.5);
   const [tiltAngle, setTiltAngle] = useState(0);
 
-  // Lab 11: Lens Aberrations
-  const [aberrationMode, setAberrationMode] = useState<"spherical" | "chromatic" | "achromat">("spherical");
+  const [aberrationMode, setAberrationMode] = useState<
+    "spherical" | "chromatic" | "achromat"
+  >("spherical");
   const [apertureRatio, setApertureRatio] = useState(0.9);
   const [lensPower, setLensPower] = useState(1.0);
 
-  // Lab 12: Compton & Radiation Pressure
   const [quantumMode, setQuantumMode] = useState<"compton" | "pressure">("compton");
   const [comptonAngle, setComptonAngle] = useState(90);
   const [xrayLambdaPm, setXrayLambdaPm] = useState(50);
   const [laserIntensityKw, setLaserIntensityKw] = useState(90);
   const [surfaceReflect, setSurfaceReflect] = useState(1.0);
 
-  // Measurement log & Auto-check
   const [measurements, setMeasurements] = useState<
     { id: number; params: string; result: string }[]
   >([]);
@@ -293,13 +279,12 @@ export default function LabDetailPage({
     setSurfaceReflect(1.0);
   };
 
-  // Compute primary physics readout
   const readout = React.useMemo(() => {
     const rad = Math.PI / 180;
     if (labId === 1) {
       const sinGamma = (n1 * Math.sin(angleInc * rad)) / n2;
       const crit =
-        n1 > n2 ? (Math.asin(n2 / n1) / rad).toFixed(2) + "°" : "Жоқ (n₁ ≤ n₂)";
+        n1 > n2 ? (Math.asin(n2 / n1) / rad).toFixed(2) + "°" : "— (n₁ ≤ n₂)";
       if (sinGamma > 1) {
         return {
           label: "Толық ішкі шағылу (β = α)",
@@ -343,7 +328,6 @@ export default function LabDetailPage({
     if (labId === 3) {
       const defectD = eyeDefect === "normal" ? 0 : eyeDefect === "myopia" ? 3.0 : -3.0;
       const residual = defectD + glassesD;
-      const optimalD = -defectD;
       return {
         label: "Фокус ауытқуы (ΔD)",
         value: Number(residual.toFixed(2)),
@@ -354,7 +338,7 @@ export default function LabDetailPage({
             : residual > 0
             ? "Фокус тор қабықшаның алдында (бұлдыр)"
             : "Фокус тор қабықшаның артында (бұлдыр)",
-        targetNumeric: optimalD,
+        targetNumeric: -defectD,
         checkQuestion: `Ағымдағы көру ақауын (${
           eyeDefect === "myopia"
             ? "миопия +3 дптр"
@@ -369,7 +353,7 @@ export default function LabDetailPage({
       if (interfMode === "young") {
         const dx = (2.0 * wavelength * 1e-6) / slitDist;
         return {
-          label: "Интерференциялық жолақ ені Δx (l = 2 м)",
+          label: "Жолақ ені Δx (l = 2 м)",
           value: Number(dx.toFixed(3)),
           unit: "мм",
           extra: `λ = ${wavelength} нм · d = ${slitDist} мм`,
@@ -379,7 +363,7 @@ export default function LabDetailPage({
       }
       const r3 = Math.sqrt(3 * wavelength * 1e-9 * lensRadius) * 1000;
       return {
-        label: "3-ші қараңғы Ньютон сақинасының радиусы r₃",
+        label: "3-ші қараңғы Ньютон сақинасы r₃",
         value: Number(r3.toFixed(3)),
         unit: "мм",
         extra: `R = ${lensRadius} м · λ = ${wavelength} нм`,
@@ -393,10 +377,10 @@ export default function LabDetailPage({
       const phi1 = Math.asin(sin1) / rad;
       const kMax = Math.floor((gratingPeriod * 1000) / wavelength);
       return {
-        label: "1-ші реттік максимум бұрышы φ₁",
+        label: "1-ші реттік максимум φ₁",
         value: Number(phi1.toFixed(2)),
         unit: "°",
-        extra: `d = ${gratingPeriod} мкм · Ең үлкен рет k_max = ${kMax}`,
+        extra: `d = ${gratingPeriod} мкм · k_max = ${kMax}`,
         targetNumeric: phi1,
         checkQuestion: `d = ${gratingPeriod} мкм, λ = ${wavelength} нм үшін 1-ші реттік максимум бұрышы φ₁ = arcsin(λ/d) неше градус?`,
       };
@@ -405,18 +389,16 @@ export default function LabDetailPage({
     if (labId === 6) {
       const baseN = prismGlass === "flint" ? 1.62 : 1.52;
       const dispB = prismGlass === "flint" ? 0.045 : 0.025;
-      const nRed = baseN - dispB * 0.4;
-      const nViolet = baseN + dispB * 0.6;
-      const devRed = prismAngle * (nRed - 1);
-      const devViolet = prismAngle * (nViolet - 1);
+      const devRed = prismAngle * (baseN - dispB * 0.4 - 1);
+      const devViolet = prismAngle * (baseN + dispB * 0.6 - 1);
       const deltaPhi = devViolet - devRed;
       return {
-        label: "Бұрыштық дисперсия Δφ (күлгін − қызыл)",
+        label: "Бұрыштық дисперсия Δφ",
         value: Number(deltaPhi.toFixed(2)),
         unit: "°",
         extra: `φ_қызыл = ${devRed.toFixed(1)}° · φ_күлгін = ${devViolet.toFixed(1)}°`,
         targetNumeric: deltaPhi,
-        checkQuestion: `φ_күлгін = ${devViolet.toFixed(2)}° және φ_қызыл = ${devRed.toFixed(2)}° болса, спектрлік жіктелу бұрышы Δφ неше градус?`,
+        checkQuestion: `φ_күлгін = ${devViolet.toFixed(2)}° және φ_қызыл = ${devRed.toFixed(2)}° болса, спектрлік жіктелу Δφ неше градус?`,
       };
     }
 
@@ -424,7 +406,7 @@ export default function LabDetailPage({
       const transRatio = Math.cos(polarAngle * rad) ** 2;
       const brewster = Math.atan(dielectricN) / rad;
       return {
-        label: "Малюс заңы I / I₀ = cos²φ",
+        label: "Малюс заңы I / I₀",
         value: Number(transRatio.toFixed(3)),
         unit: "бірл.",
         extra: `Брюстер бұрышы i_Б = ${brewster.toFixed(2)}° (n = ${dielectricN})`,
@@ -434,11 +416,10 @@ export default function LabDetailPage({
     }
 
     if (labId === 8) {
-      const sigma = 5.670374e-8;
-      const re = sigma * Math.pow(temperature, 4);
+      const re = 5.670374e-8 * Math.pow(temperature, 4);
       const lambdaMaxNm = 2.89777e6 / temperature;
       return {
-        label: "Стефан–Больцман жарқырауы R_e = σT⁴",
+        label: "Жарқырау R_e = σT⁴",
         value: Number((re / 1e6).toFixed(3)),
         unit: "МВт/м²",
         extra: `Вин максимумы λ_max = ${lambdaMaxNm.toFixed(0)} нм`,
@@ -450,8 +431,7 @@ export default function LabDetailPage({
     if (labId === 9) {
       const work = METALS[metalIdx].workEv;
       const photonEv = 1239.84 / wavelength;
-      const kMaxEv = Math.max(0, photonEv - work);
-      const uStop = kMaxEv;
+      const uStop = Math.max(0, photonEv - work);
       const redBorderNm = 1239.84 / work;
       const currentUa =
         photonEv < work || voltage < -uStop
@@ -461,10 +441,10 @@ export default function LabDetailPage({
               photoIntensity * 2.5 * Math.min(1, (voltage + uStop) / (uStop + 1.5))
             );
       return {
-        label: "Тежеуші кернеу U₀ (K_max / e)",
+        label: "Тежеуші кернеу U₀",
         value: Number(uStop.toFixed(2)),
         unit: "В",
-        extra: `Фототок I = ${currentUa.toFixed(1)} мкА · Қызыл шекара λ₀ = ${redBorderNm.toFixed(0)} нм`,
+        extra: `Фототок I = ${currentUa.toFixed(1)} мкА · λ₀ = ${redBorderNm.toFixed(0)} нм`,
         targetNumeric: uStop,
         checkQuestion: `λ = ${wavelength} нм (E_ф = ${photonEv.toFixed(2)} эВ) және A = ${work} эВ үшін тежеуші кернеу U₀ (В) нешеге тең?`,
       };
@@ -474,12 +454,12 @@ export default function LabDetailPage({
       const lux = (lampCandela * Math.cos(tiltAngle * rad)) / (photoDist * photoDist);
       const flux = 4 * Math.PI * lampCandela;
       return {
-        label: "Беттің жарықталынуы E = I·cosθ / r²",
+        label: "Жарықталыну E",
         value: Number(lux.toFixed(2)),
         unit: "лк",
-        extra: `Толық ағын Φ = ${flux.toFixed(0)} лм · r = ${photoDist} м · θ = ${tiltAngle}°`,
+        extra: `Φ = ${flux.toFixed(0)} лм · r = ${photoDist} м · θ = ${tiltAngle}°`,
         targetNumeric: lux,
-        checkQuestion: `Жарық күші I = ${lampCandela} кд, қашықтық r = ${photoDist} м және түсу бұрышы θ = ${tiltAngle}° болғанда жарықталыну E (лк) нешеге тең?`,
+        checkQuestion: `I = ${lampCandela} кд, r = ${photoDist} м, θ = ${tiltAngle}° болғанда жарықталыну E (лк) нешеге тең?`,
       };
     }
 
@@ -491,12 +471,7 @@ export default function LabDetailPage({
           ? Number((apertureRatio * apertureRatio * 11.5 * lensPower).toFixed(2))
           : Number((9.6 / lensPower).toFixed(2));
       return {
-        label:
-          aberrationMode === "spherical"
-            ? "Бойлық сфералық аберрация Δf_сф"
-            : aberrationMode === "chromatic"
-            ? "Хроматикалық аберрация Δf_хром"
-            : "Ахроматтық қалдық аберрация Δf",
+        label: "Фокус ығысуы Δf",
         value: deltaMm,
         unit: "мм",
         extra: `Диафрагма ${Math.round(apertureRatio * 100)}% · Линза күші ×${lensPower.toFixed(1)}`,
@@ -505,28 +480,26 @@ export default function LabDetailPage({
       };
     }
 
-    // Lab 12: Compton Effect & Lebedev Radiation Pressure
     if (quantumMode === "compton") {
-      const lambdaC = 2.426; // pm
-      const dLambda = lambdaC * (1 - Math.cos(comptonAngle * rad));
+      const dLambda = 2.426 * (1 - Math.cos(comptonAngle * rad));
       const lamOut = xrayLambdaPm + dLambda;
       return {
-        label: "Комптон толқын ығысуы Δλ = λ_C(1 - cosθ)",
+        label: "Толқын ығысуы Δλ",
         value: Number(dLambda.toFixed(3)),
         unit: "пм",
         extra: `λ = ${xrayLambdaPm} пм → λ' = ${lamOut.toFixed(2)} пм (θ = ${comptonAngle}°)`,
         targetNumeric: dLambda,
-        checkQuestion: `λ_C = 2.426 пм және шашырау бұрышы θ = ${comptonAngle}° болғанда Δλ = λ_C(1 - cosθ) неше пм болады?`,
+        checkQuestion: `λ_C = 2.426 пм және θ = ${comptonAngle}° болғанда Δλ = λ_C(1 - cosθ) неше пм болады?`,
       };
     }
     const pMicroPa = ((laserIntensityKw * 1000) / 3e8) * (1 + surfaceReflect) * 1e6;
     return {
-      label: "Жарық қысымы p = (I / c)(1 + ρ)",
+      label: "Жарық қысымы p",
       value: Number(pMicroPa.toFixed(2)),
       unit: "мкПа",
-      extra: `I = ${laserIntensityKw} кВт/м² · Шағылу коэффициенті ρ = ${surfaceReflect.toFixed(2)}`,
+      extra: `I = ${laserIntensityKw} кВт/м² · ρ = ${surfaceReflect.toFixed(2)}`,
       targetNumeric: pMicroPa,
-      checkQuestion: `I = ${laserIntensityKw} кВт/м² және ρ = ${surfaceReflect.toFixed(2)} үшін жарық қысымы p = (I/c)(1+ρ) неше мкПа (10⁻⁶ Па)?`,
+      checkQuestion: `I = ${laserIntensityKw} кВт/м² және ρ = ${surfaceReflect.toFixed(2)} үшін жарық қысымы p неше мкПа?`,
     };
   }, [
     labId,
@@ -576,9 +549,9 @@ export default function LabDetailPage({
 
   if (!lab) {
     return (
-      <div className="p-8 text-center">
-        <p>Зертхана табылмады</p>
-        <Link href="/labs" className="text-sky-600 underline">
+      <div className="rounded-2xl border border-outline-variant bg-surface p-8 text-center">
+        <p className="font-bold text-on-surface">Зертхана табылмады</p>
+        <Link href="/labs" className="mt-3 inline-block text-sm text-primary underline">
           Зертханалар тізіміне оралу
         </Link>
       </div>
@@ -607,515 +580,318 @@ export default function LabDetailPage({
     if (Math.abs(val - target) <= tol) {
       setCalcFeedback({
         ok: true,
-        msg: `Дұрыс! Есептелген мән: ${target.toFixed(2)} ${readout.unit}. Зертханалық жұмыс орындалды деп белгіленді ✓`,
+        msg: `Дұрыс! Есептелген мән: ${target.toFixed(2)} ${readout.unit}. Зертхана орындалды ✓`,
       });
       markLabCompleted(lab.id);
     } else {
       setCalcFeedback({
         ok: false,
-        msg: "Әзірге дәл емес. Формула бойынша қайта есептеп көріңіз (±2% дәлдік).",
+        msg: "Әзірге дәл емес. Формула бойынша қайта есептеп көріңіз (±2%).",
       });
     }
   };
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      {/* PhET-Style Top Lab Header */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
+    <div className="space-y-6">
+      {/* Top Academic Header (Stitch 1/screen.png) */}
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/labs"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:underline"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary hover:underline"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Барлық зертханалар (12)
-          </Link>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-800">
-              PhET-стиль · Интерактив
+            <ArrowLeft className="h-4 w-4" />
+            <span>
+              {isRu
+                ? "В каталог виртуальных лабораторий"
+                : "Виртуалды зертханалар каталогіне"}
             </span>
+          </Link>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {officialPhet && (
+              <button
+                type="button"
+                onClick={() => setViewMode(viewMode === "sim" ? "phet" : "sim")}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-semibold transition-colors ${
+                  viewMode === "phet"
+                    ? "border-tertiary bg-tertiary-container text-on-tertiary-container"
+                    : "border-outline-variant bg-surface text-on-surface hover:border-primary"
+                }`}
+              >
+                <Globe className="h-3.5 w-3.5" />
+                <span>
+                  {viewMode === "phet" ? "← ОПТИКА симуляция" : "PhET Original"}
+                </span>
+              </button>
+            )}
+
             <Link
               href={`/modules/${lab.moduleId}/${lab.sectionIds[0]}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-sky-500/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant bg-surface px-3 py-1.5 text-[12px] font-semibold text-on-surface transition-colors hover:border-primary hover:text-primary"
             >
-              <BookOpen className="h-3.5 w-3.5 text-sky-600" />
-              <span>Теория (§ {lab.sectionIds.join(", ")})</span>
+              <BookOpen className="h-3.5 w-3.5 text-primary" />
+              <span>
+                {isRu ? "Параграф" : "Байланысты параграф"}: §{" "}
+                {lab.sectionIds.join(", ")}
+              </span>
             </Link>
+
             {completedLabs.includes(lab.id) && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-success-container px-2.5 py-1 text-[12px] font-semibold text-on-success-container">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Орындалды
+                <span>{isRu ? "Выполнено" : "Орындалды"}</span>
               </span>
             )}
           </div>
         </div>
 
-        <h1 className="mt-2.5 text-lg font-extrabold text-slate-900 sm:text-2xl">
-          {lang === "ru" ? lab.titleRu : lab.titleKk}
+        <h1 className="mt-3 text-[24px] font-bold leading-tight tracking-tight text-on-surface sm:text-[30px]">
+          {isRu ? lab.titleRu : lab.titleKk}
         </h1>
-        <p className="mt-0.5 text-xs text-slate-500">{lab.subtitleKk}</p>
-
-        {/* Tabs: Sim / Procedure / Official PhET */}
-        <div className="mt-3.5 flex flex-wrap gap-2 border-t border-slate-200 pt-3.5">
-          <button
-            type="button"
-            onClick={() => setActiveTab("sim")}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:flex-none sm:px-4 ${
-              activeTab === "sim"
-                ? "bg-sky-600 text-white shadow-sm"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-            }`}
-          >
-            <Sliders className="h-3.5 w-3.5 shrink-0" />
-            <span>Симуляция</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("procedure")}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:flex-none sm:px-4 ${
-              activeTab === "procedure"
-                ? "bg-sky-600 text-white shadow-sm"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-            }`}
-          >
-            <ClipboardCheck className="h-3.5 w-3.5 shrink-0" />
-            <span>Кесте &amp; Есеп ({measurements.length})</span>
-          </button>
-
-          {officialPhet && (
-            <button
-              type="button"
-              onClick={() => setActiveTab("phet")}
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:flex-none sm:px-4 ${
-                activeTab === "phet"
-                  ? "bg-amber-500 text-slate-950 shadow-sm"
-                  : "border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
-              }`}
-            >
-              <Globe className="h-3.5 w-3.5 shrink-0" />
-              <span>PhET Original</span>
-            </button>
-          )}
-        </div>
+        <p className="mt-1 text-[14px] text-on-surface-variant">
+          <strong className="font-semibold text-on-surface">
+            {isRu ? "Цель работы:" : "Жұмыстың мақсаты:"}
+          </strong>{" "}
+          {lab.subtitleKk}
+        </p>
       </div>
 
-      {/* OFFICIAL PHET EMBED TAB */}
-      {activeTab === "phet" && officialPhet ? (
-        <div className="overflow-hidden rounded-2xl border-2 border-slate-800 bg-slate-950 shadow-xl">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-900 px-4 py-2.5 text-xs text-slate-200">
-            <span className="font-bold">{officialPhet.title}</span>
+      {/* OFFICIAL PHET EMBED VIEW */}
+      {viewMode === "phet" && officialPhet ? (
+        <div className="overflow-hidden rounded-2xl border border-outline-variant bg-surface">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant bg-background px-4 py-2.5 text-[13px]">
+            <span className="font-semibold text-on-surface">{officialPhet.title}</span>
             <a
               href={officialPhet.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-slate-950 hover:bg-amber-300"
+              className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1 text-[12px] font-semibold text-on-primary hover:bg-sky-800"
             >
-              <span>Толық экранда ашу</span>
+              <span>{isRu ? "На весь экран" : "Толық экран"}</span>
               <ExternalLink className="h-3 w-3" />
             </a>
           </div>
           <iframe
             src={officialPhet.url}
             title={officialPhet.title}
-            className="h-[520px] w-full border-0 sm:h-[640px]"
+            className="h-[540px] w-full border-0 sm:h-[640px]"
             allowFullScreen
           />
         </div>
       ) : (
-        /* MAIN PHET WORKBENCH: Stage + Floating Control Panel */
-        <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[1fr_320px] lg:items-start">
-          {/* LEFT / TOP: Interactive PhET Stage + PhET Bottom Control Dock */}
-          <div className="space-y-4">
-            {activeTab === "sim" ? (
-              <>
-                <div className="overflow-hidden rounded-2xl border-2 border-slate-800 bg-slate-950 shadow-xl">
-                  {/* Interactive High-DPI Canvas */}
-                  <PhetLabCanvas
-                    state={{
-                      labId,
-                      paused,
-                      slowMo,
-                      laserOn,
-                      showNormals,
-                      showAngles,
-                      showProtractor,
-                      showMeter,
-                      waveMode,
-                      n1,
-                      n2,
-                      angleInc,
-                      setAngleInc,
-                      setLaserOn,
-                      opticMode,
-                      focalAbs,
-                      setFocalAbs,
-                      objDist,
-                      setObjDist,
-                      objHeight,
-                      setObjHeight,
-                      rayDensity,
-                      showVirtualRays,
-                      eyeDefect,
-                      glassesD,
-                      setGlassesD,
-                      interfMode,
-                      wavelength,
-                      slitDist,
-                      lensRadius,
-                      diffWhite,
-                      slitWidth,
-                      gratingPeriod,
-                      prismAngle,
-                      prismGlass,
-                      prismInc,
-                      setPrismInc,
-                      prismWhite,
-                      polarAngle,
-                      setPolarAngle,
-                      dielectricN,
-                      polarMode,
-                      temperature,
-                      showRayleigh,
-                      metalIdx,
-                      metalWorkEv: METALS[metalIdx].workEv,
-                      photoIntensity,
-                      voltage,
-                      lampCandela,
-                      photoDist,
-                      setPhotoDist,
-                      tiltAngle,
-                      aberrationMode,
-                      apertureRatio,
-                      lensPower,
-                      quantumMode,
-                      comptonAngle,
-                      setComptonAngle,
-                      xrayLambdaPm,
-                      laserIntensityKw,
-                      surfaceReflect,
-                    }}
-                  />
+        /* MAIN 2-COLUMN WORKBENCH (Stitch 1/screen.png) */
+        <div className="grid items-start gap-5 lg:grid-cols-[1fr_320px]">
+          {/* Left: Simulation Card */}
+          <div className="rounded-2xl border border-outline-variant bg-surface p-4 sm:p-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[12px] font-semibold text-on-surface-variant">
+                {isRu ? "Оптическая модель · PhET-интерактив" : "Оптикалық модель · PhET-интерактив"}
+              </span>
 
-                  {/* Iconic PhET Bottom Control Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900 px-3 py-2.5 text-xs text-slate-100 sm:px-4">
-                    {/* Left: Lab-specific PhET Quick Tools */}
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {(labId === 1 || labId === 6) && (
-                        <button
-                          type="button"
-                          onClick={() => setLaserOn(!laserOn)}
-                          className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
-                            laserOn
-                              ? "bg-rose-600 text-white shadow-sm"
-                              : "bg-slate-800 text-slate-400 hover:text-white"
-                          }`}
-                        >
-                          <Power className="h-3.5 w-3.5" />
-                          <span>Лазер {laserOn ? "ON" : "OFF"}</span>
-                        </button>
-                      )}
+              {/* Quick Stage Tool Buttons */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(labId === 1 || labId === 6) && (
+                  <button
+                    type="button"
+                    onClick={() => setLaserOn(!laserOn)}
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                      laserOn
+                        ? "border-error/40 bg-error-container text-on-error-container"
+                        : "border-outline-variant bg-surface text-on-surface-variant"
+                    }`}
+                  >
+                    <Power className="h-3 w-3" />
+                    <span>Лазер {laserOn ? "ON" : "OFF"}</span>
+                  </button>
+                )}
 
-                      {labId === 1 && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() => setWaveMode(!waveMode)}
-                            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
-                              waveMode
-                                ? "bg-sky-500 text-slate-950"
-                                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                            }`}
-                          >
-                            <Waves className="h-3.5 w-3.5" />
-                            <span>{waveMode ? "Толқын" : "Сәуле"}</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setShowProtractor(!showProtractor)}
-                            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
-                              showProtractor
-                                ? "bg-amber-400 text-slate-950"
-                                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                            }`}
-                          >
-                            <Compass className="h-3.5 w-3.5" />
-                            <span>Транспортир</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setShowMeter(!showMeter)}
-                            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
-                              showMeter
-                                ? "bg-teal-400 text-slate-950"
-                                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                            }`}
-                          >
-                            <Gauge className="h-3.5 w-3.5" />
-                            <span>Өлшегіш</span>
-                          </button>
-                        </>
-                      )}
-
-                      {(labId === 4 || labId === 7 || labId === 9 || labId === 12) && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() => setPaused(!paused)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-sky-500 px-2.5 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-sky-400"
-                          >
-                            {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-                            <span>{paused ? "Жалғастыру" : "Пауза"}</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setSlowMo(!slowMo)}
-                            className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
-                              slowMo
-                                ? "bg-amber-400 text-slate-950"
-                                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                            }`}
-                          >
-                            {slowMo ? "0.3× Баяу" : "1× Қалыпты"}
-                          </button>
-                        </>
-                      )}
-
-                      {labId === 2 && (
-                        <button
-                          type="button"
-                          onClick={() => setShowVirtualRays(!showVirtualRays)}
-                          className={`rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
-                            showVirtualRays
-                              ? "bg-purple-500 text-white"
-                              : "bg-slate-800 text-slate-300"
-                          }`}
-                        >
-                          Жорамал сәулелер {showVirtualRays ? "✓" : ""}
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Right: Iconic PhET Orange Reset All Button */}
-                    <div className="flex items-center gap-2">
-                      <span className="hidden text-[11px] font-semibold text-slate-400 sm:inline">
-                        ОПТИКА · PhET Lab
-                      </span>
-                      <button
-                        type="button"
-                        onClick={resetLabDefaults}
-                        title="Бастапқы күйге қайтару / Сброс"
-                        className="grid h-8 w-8 place-items-center rounded-full bg-amber-500 text-slate-950 shadow-md transition hover:bg-amber-400 active:rotate-[-45deg]"
-                      >
-                        <RotateCcw className="h-4 w-4 stroke-[2.5]" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Digital Instrument Readout Bar */}
-                <div className="flex flex-col justify-between gap-3 rounded-2xl border border-sky-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center">
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-600">
-                      ВИРТУАЛДЫ ПРИБОР КӨРСЕТКІШІ
-                    </span>
-                    <div className="mt-0.5 text-sm font-bold text-slate-900">
-                      {readout.label}
-                    </div>
-                    <div className="mt-0.5 text-xs text-slate-500">
-                      {readout.extra}
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-2.5 sm:block sm:border-0 sm:pt-0 sm:text-right">
-                    <div className="font-mono text-2xl font-black text-sky-700">
-                      {readout.value}{" "}
-                      <span className="font-sans text-xs font-bold text-slate-500">
-                        {readout.unit}
-                      </span>
-                    </div>
-                    <div className="mt-0.5 max-w-full overflow-x-auto text-xs text-slate-700">
-                      <MathFormula latex={lab.formulaLatex} />
-                    </div>
-                  </div>
-                </div>
-              </>
-            ) : (
-              /* PROCEDURE + MEASUREMENT TABLE + AUTO-CHECK */
-              <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                <div>
-                  <h2 className="text-lg font-bold text-slate-900">
-                    Зертханалық жұмыс барысы
-                  </h2>
-                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-xs leading-relaxed text-slate-700">
-                    <li>
-                      Симуляция терезесіндегі құралдарды тікелей сүйреп немесе оң жақ панельдегі параметрлерді өзгертіп, оптикалық құбылысты бақылаңыз.
-                    </li>
-                    <li>
-                      Кемінде 2–3 түрлі мән үшін <strong>«Өлшеуді кестеге жазу»</strong> батырмасын басып, кестені толтырыңыз.
-                    </li>
-                    <li>
-                      Төмендегі бақылау есебінің мәнін формула бойынша есептеп, автотексеруден өтіңіз.
-                    </li>
-                  </ol>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-slate-900">
-                      Өлшеулер кестесі ({measurements.length})
-                    </h3>
-                    {measurements.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setMeasurements([])}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:underline"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        Тазарту
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="overflow-x-auto rounded-xl border border-slate-200">
-                    <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-100 text-slate-700">
-                        <tr>
-                          <th className="p-2.5">№</th>
-                          <th className="p-2.5">Тәжірибе параметрлері</th>
-                          <th className="p-2.5">Өлшенген нәтиже</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {measurements.length === 0 ? (
-                          <tr>
-                            <td colSpan={3} className="p-4 text-center text-slate-500">
-                              Әзірге жазылған өлшеулер жоқ. «Өлшеуді кестеге жазу» батырмасын басыңыз.
-                            </td>
-                          </tr>
-                        ) : (
-                          measurements.map((m) => (
-                            <tr
-                              key={m.id}
-                              className="border-t border-slate-200 bg-slate-50/70"
-                            >
-                              <td className="p-2.5 font-bold text-sky-600">{m.id}</td>
-                              <td className="p-2.5 text-slate-700">{m.params}</td>
-                              <td className="p-2.5 font-bold text-teal-700">{m.result}</td>
-                            </tr>
-                          ))
-                        )}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <h3 className="text-sm font-bold text-sky-700">
-                    Есептеуді автотексеру (±2%)
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-700">{readout.checkQuestion}</p>
-                  <div className="mt-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
-                    <input
-                      type="text"
-                      inputMode="decimal"
-                      value={userCalcInput}
-                      onChange={(e) => setUserCalcInput(e.target.value)}
-                      placeholder="Жауабыңызды енгізіңіз..."
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-900 sm:w-52 sm:py-2"
-                    />
+                {labId === 1 && (
+                  <>
                     <button
                       type="button"
-                      onClick={handleCheckCalc}
-                      className="w-full rounded-xl bg-sky-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-sky-500 active:scale-[0.99] sm:w-auto sm:py-2"
-                    >
-                      Тексеру
-                    </button>
-                  </div>
-                  {calcFeedback && (
-                    <p
-                      className={`mt-2.5 text-xs font-semibold ${
-                        calcFeedback.ok ? "text-emerald-600" : "text-rose-600"
+                      onClick={() => setWaveMode(!waveMode)}
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
+                        waveMode
+                          ? "border-primary bg-primary-container text-on-primary-container"
+                          : "border-outline-variant bg-surface text-on-surface-variant"
                       }`}
                     >
-                      {calcFeedback.msg}
-                    </p>
-                  )}
-                </div>
+                      <Waves className="h-3 w-3" />
+                      <span>{waveMode ? "Толқын" : "Сәуле"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowProtractor(!showProtractor)}
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
+                        showProtractor
+                          ? "border-tertiary/40 bg-tertiary-container text-on-tertiary-container"
+                          : "border-outline-variant bg-surface text-on-surface-variant"
+                      }`}
+                    >
+                      <Compass className="h-3 w-3" />
+                      <span>Транспортир</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowMeter(!showMeter)}
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
+                        showMeter
+                          ? "border-secondary/40 bg-secondary-container text-on-secondary-container"
+                          : "border-outline-variant bg-surface text-on-surface-variant"
+                      }`}
+                    >
+                      <Gauge className="h-3 w-3" />
+                      <span>Өлшегіш</span>
+                    </button>
+                  </>
+                )}
+
+                {(labId === 4 || labId === 7 || labId === 9 || labId === 12) && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setPaused(!paused)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-primary/30 bg-primary-container px-2.5 py-1 text-[11px] font-semibold text-on-primary-container"
+                    >
+                      {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+                      <span>{paused ? "Жалғастыру" : "Пауза"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSlowMo(!slowMo)}
+                      className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
+                        slowMo
+                          ? "border-tertiary/40 bg-tertiary-container text-on-tertiary-container"
+                          : "border-outline-variant bg-surface text-on-surface-variant"
+                      }`}
+                    >
+                      {slowMo ? "0.3×" : "1×"}
+                    </button>
+                  </>
+                )}
+
+                {labId === 2 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowVirtualRays(!showVirtualRays)}
+                    className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
+                      showVirtualRays
+                        ? "border-primary bg-primary-container text-on-primary-container"
+                        : "border-outline-variant bg-surface text-on-surface-variant"
+                    }`}
+                  >
+                    Жорамал сәуле {showVirtualRays ? "✓" : ""}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={resetLabDefaults}
+                  title="Қалпына келтіру"
+                  className="grid h-7 w-7 place-items-center rounded-lg border border-outline-variant bg-surface text-on-surface-variant hover:border-primary hover:text-primary"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                </button>
               </div>
-            )}
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-outline-variant">
+              <PhetLabCanvas
+                state={{
+                  labId,
+                  paused,
+                  slowMo,
+                  laserOn,
+                  showNormals,
+                  showAngles,
+                  showProtractor,
+                  showMeter,
+                  waveMode,
+                  n1,
+                  n2,
+                  angleInc,
+                  setAngleInc,
+                  setLaserOn,
+                  opticMode,
+                  focalAbs,
+                  setFocalAbs,
+                  objDist,
+                  setObjDist,
+                  objHeight,
+                  setObjHeight,
+                  rayDensity,
+                  showVirtualRays,
+                  eyeDefect,
+                  glassesD,
+                  setGlassesD,
+                  interfMode,
+                  wavelength,
+                  slitDist,
+                  lensRadius,
+                  diffWhite,
+                  slitWidth,
+                  gratingPeriod,
+                  prismAngle,
+                  prismGlass,
+                  prismInc,
+                  setPrismInc,
+                  prismWhite,
+                  polarAngle,
+                  setPolarAngle,
+                  dielectricN,
+                  polarMode,
+                  temperature,
+                  showRayleigh,
+                  metalIdx,
+                  metalWorkEv: METALS[metalIdx].workEv,
+                  photoIntensity,
+                  voltage,
+                  lampCandela,
+                  photoDist,
+                  setPhotoDist,
+                  tiltAngle,
+                  aberrationMode,
+                  apertureRatio,
+                  lensPower,
+                  quantumMode,
+                  comptonAngle,
+                  setComptonAngle,
+                  xrayLambdaPm,
+                  laserIntensityKw,
+                  surfaceReflect,
+                }}
+              />
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-on-surface-variant">
+              <span>{readout.extra}</span>
+              <span className="overflow-x-auto">
+                <MathFormula latex={lab.formulaLatex} />
+              </span>
+            </div>
           </div>
 
-          {/* RIGHT / BOTTOM: PhET-Style Tactile Instrument Control Panel */}
-          <div className="space-y-3.5 rounded-2xl border-2 border-slate-200 bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-              <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
-                Параметрлер панелі
+          {/* Right: Control Parameters Panel (Stitch 1/screen.png) */}
+          <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface p-5">
+            <div className="flex items-center justify-between border-b border-outline-variant pb-3">
+              <h2 className="text-[15px] font-bold text-on-surface">
+                {isRu ? "Параметры управления" : "Басқару параметрлері"}
               </h2>
               <button
                 type="button"
                 onClick={resetLabDefaults}
-                className="text-[11px] font-bold text-amber-700 hover:underline"
+                className="text-[12px] font-semibold text-primary hover:underline"
               >
-                Қалпына келтіру
+                {isRu ? "Сбросить" : "Қалпына келтіру"}
               </button>
             </div>
 
-            {/* LAB 1 CONTROLS */}
+            {/* Lab-specific Controls */}
             {labId === 1 && (
-              <div className="space-y-3 text-xs">
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    { label: "Ауа → Су", a: 1.0, b: 1.33, ang: 40 },
-                    { label: "Шыны → Ауа (TIR)", a: 1.5, b: 1.0, ang: 48 },
-                    { label: "Алмас → Ауа", a: 2.42, b: 1.0, ang: 30 },
-                  ].map((p) => (
-                    <button
-                      key={p.label}
-                      type="button"
-                      onClick={() => {
-                        setN1(p.a);
-                        setN2(p.b);
-                        setAngleInc(p.ang);
-                      }}
-                      className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-800 hover:bg-sky-100"
-                    >
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
-
-                <label className="block space-y-1">
-                  <span className="font-bold text-slate-700">1-орта (жоғарғы):</span>
-                  <select
-                    value={n1}
-                    onChange={(e) => setN1(Number(e.target.value))}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2 text-slate-900"
-                  >
-                    {MEDIA_LIST.map((m) => (
-                      <option key={m.name} value={m.n}>
-                        {m.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="block space-y-1">
-                  <span className="font-bold text-slate-700">2-орта (төменгі):</span>
-                  <select
-                    value={n2}
-                    onChange={(e) => setN2(Number(e.target.value))}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2 text-slate-900"
-                  >
-                    {MEDIA_LIST.map((m) => (
-                      <option key={m.name} value={m.n}>
-                        {m.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <PhetSlider
-                  label="Түсу бұрышы α"
+              <div className="space-y-3.5 text-[13px]">
+                <AcademicSlider
+                  label="Түсу бұрышы α (°)"
                   value={angleInc}
                   display={`${angleInc}°`}
                   min={0}
@@ -1123,23 +899,54 @@ export default function LabDetailPage({
                   step={1}
                   onChange={setAngleInc}
                 />
-
-                <div className="grid grid-cols-2 gap-2 pt-1">
-                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-700">
+                <label className="block space-y-1">
+                  <span className="text-[12px] font-semibold text-on-surface-variant">
+                    1-орта сыну көрсеткіші (n₁)
+                  </span>
+                  <select
+                    value={n1}
+                    onChange={(e) => setN1(Number(e.target.value))}
+                    className="w-full rounded-lg border border-outline-variant bg-background px-3 py-2 text-[13px] text-on-surface"
+                  >
+                    {MEDIA_LIST.map((m) => (
+                      <option key={m.name} value={m.n}>
+                        {m.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block space-y-1">
+                  <span className="text-[12px] font-semibold text-on-surface-variant">
+                    2-орта сыну көрсеткіші (n₂)
+                  </span>
+                  <select
+                    value={n2}
+                    onChange={(e) => setN2(Number(e.target.value))}
+                    className="w-full rounded-lg border border-outline-variant bg-background px-3 py-2 text-[13px] text-on-surface"
+                  >
+                    {MEDIA_LIST.map((m) => (
+                      <option key={m.name} value={m.n}>
+                        {m.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-outline-variant bg-background px-2.5 py-1.5 text-[12px] font-medium text-on-surface">
                     <input
                       type="checkbox"
                       checked={showNormals}
                       onChange={(e) => setShowNormals(e.target.checked)}
-                      className="h-4 w-4 accent-sky-600"
+                      className="h-4 w-4 accent-primary"
                     />
                     <span>Нормаль</span>
                   </label>
-                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-700">
+                  <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-outline-variant bg-background px-2.5 py-1.5 text-[12px] font-medium text-on-surface">
                     <input
                       type="checkbox"
                       checked={showAngles}
                       onChange={(e) => setShowAngles(e.target.checked)}
-                      className="h-4 w-4 accent-sky-600"
+                      className="h-4 w-4 accent-primary"
                     />
                     <span>Бұрыштар</span>
                   </label>
@@ -1147,24 +954,19 @@ export default function LabDetailPage({
               </div>
             )}
 
-            {/* LAB 2 CONTROLS */}
             {labId === 2 && (
-              <div className="space-y-3 text-xs">
-                <label className="block space-y-1">
-                  <span className="font-bold text-slate-700">Оптикалық элемент:</span>
-                  <select
-                    value={opticMode}
-                    onChange={(e) => setOpticMode(e.target.value as typeof opticMode)}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2 text-slate-900"
-                  >
-                    <option value="conv-lens">Жинағыш линза (F &gt; 0)</option>
-                    <option value="div-lens">Шашыратқыш линза (F &lt; 0)</option>
-                    <option value="conc-mirror">Ойыс сфералық айна</option>
-                    <option value="conv-mirror">Дөңес сфералық айна</option>
-                  </select>
-                </label>
-
-                <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+              <div className="space-y-3.5 text-[13px]">
+                <select
+                  value={opticMode}
+                  onChange={(e) => setOpticMode(e.target.value as typeof opticMode)}
+                  className="w-full rounded-lg border border-outline-variant bg-background px-3 py-2 text-[13px] text-on-surface"
+                >
+                  <option value="conv-lens">Жинағыш линза (F &gt; 0)</option>
+                  <option value="div-lens">Шашыратқыш линза (F &lt; 0)</option>
+                  <option value="conc-mirror">Ойыс сфералық айна</option>
+                  <option value="conv-mirror">Дөңес сфералық айна</option>
+                </select>
+                <div className="grid grid-cols-3 gap-1 rounded-lg border border-outline-variant bg-surface-variant p-1">
                   {(
                     [
                       { id: "principal", label: "Негізгі" },
@@ -1176,75 +978,46 @@ export default function LabDetailPage({
                       key={rm.id}
                       type="button"
                       onClick={() => setRayDensity(rm.id)}
-                      className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
+                      className={`rounded-md py-1 text-[11px] font-semibold ${
                         rayDensity === rm.id
-                          ? "bg-white text-sky-700 shadow-sm"
-                          : "text-slate-600"
+                          ? "bg-surface text-primary"
+                          : "text-on-surface-variant"
                       }`}
                     >
                       {rm.label}
                     </button>
                   ))}
                 </div>
-
-                <PhetSlider
-                  label="Фокус аралығы |F|"
-                  value={focalAbs}
-                  display={`${focalAbs} см`}
-                  min={35}
-                  max={150}
-                  step={5}
-                  onChange={setFocalAbs}
-                />
-                <PhetSlider
-                  label="Зат қашықтығы d"
-                  value={objDist}
-                  display={`${objDist} см`}
-                  min={35}
-                  max={340}
-                  step={5}
-                  onChange={setObjDist}
-                />
-                <PhetSlider
-                  label="Зат биіктігі h"
-                  value={objHeight}
-                  display={`${objHeight} см`}
-                  min={20}
-                  max={115}
-                  step={2}
-                  onChange={setObjHeight}
-                />
+                <AcademicSlider label="Фокус |F|" value={focalAbs} display={`${focalAbs} см`} min={35} max={150} step={5} onChange={setFocalAbs} />
+                <AcademicSlider label="Зат қашықтығы d" value={objDist} display={`${objDist} см`} min={35} max={340} step={5} onChange={setObjDist} />
+                <AcademicSlider label="Зат биіктігі h" value={objHeight} display={`${objHeight} см`} min={20} max={115} step={2} onChange={setObjHeight} />
               </div>
             )}
 
-            {/* LAB 3 CONTROLS */}
             {labId === 3 && (
-              <div className="space-y-3 text-xs">
-                <div className="grid grid-cols-1 gap-1.5">
-                  {(
-                    [
-                      { id: "normal", label: "Қалыпты көз (0 дптр)" },
-                      { id: "myopia", label: "Миопия — жақыннан көргіштік" },
-                      { id: "hypermetropia", label: "Гиперметропия — алыстан көргіштік" },
-                    ] as const
-                  ).map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setEyeDefect(item.id)}
-                      className={`rounded-xl border px-3 py-2 text-left font-bold transition ${
-                        eyeDefect === item.id
-                          ? "border-sky-500 bg-sky-50 text-sky-800"
-                          : "border-slate-200 bg-slate-50 text-slate-700"
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-
-                <PhetSlider
-                  label="Көзілдірік диоптриясы D"
+              <div className="space-y-3 text-[13px]">
+                {(
+                  [
+                    { id: "normal", label: "Қалыпты көз (0 дптр)" },
+                    { id: "myopia", label: "Миопия — жақыннан көргіштік" },
+                    { id: "hypermetropia", label: "Гиперметропия — алыстан көргіштік" },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setEyeDefect(item.id)}
+                    className={`w-full rounded-lg border px-3 py-2 text-left text-[12px] font-semibold transition-colors ${
+                      eyeDefect === item.id
+                        ? "border-primary bg-primary-container text-on-primary-container"
+                        : "border-outline-variant bg-background text-on-surface"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+                <AcademicSlider
+                  label="Көзілдірік D"
                   value={glassesD}
                   display={`${glassesD > 0 ? `+${glassesD}` : glassesD} дптр`}
                   min={-6}
@@ -1255,508 +1028,166 @@ export default function LabDetailPage({
               </div>
             )}
 
-            {/* LAB 4 CONTROLS */}
             {labId === 4 && (
-              <div className="space-y-3 text-xs">
-                <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
-                  <button
-                    type="button"
-                    onClick={() => setInterfMode("young")}
-                    className={`rounded-lg py-1.5 font-bold ${
-                      interfMode === "young" ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
-                    }`}
-                  >
-                    Юнг саңылауы
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setInterfMode("newton")}
-                    className={`rounded-lg py-1.5 font-bold ${
-                      interfMode === "newton" ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
-                    }`}
-                  >
-                    Ньютон сақинасы
-                  </button>
+              <div className="space-y-3.5 text-[13px]">
+                <div className="grid grid-cols-2 gap-1 rounded-lg border border-outline-variant bg-surface-variant p-1">
+                  <button type="button" onClick={() => setInterfMode("young")} className={`rounded-md py-1.5 text-[12px] font-semibold ${interfMode === "young" ? "bg-surface text-primary" : "text-on-surface-variant"}`}>Юнг саңылауы</button>
+                  <button type="button" onClick={() => setInterfMode("newton")} className={`rounded-md py-1.5 text-[12px] font-semibold ${interfMode === "newton" ? "bg-surface text-primary" : "text-on-surface-variant"}`}>Ньютон сақинасы</button>
                 </div>
-
-                <PhetSlider
-                  label="Толқын ұзындығы λ"
-                  value={wavelength}
-                  display={`${wavelength} нм`}
-                  min={380}
-                  max={760}
-                  step={5}
-                  onChange={setWavelength}
-                />
-
+                <AcademicSlider label="Толқын ұзындығы λ" value={wavelength} display={`${wavelength} нм`} min={380} max={760} step={5} onChange={setWavelength} />
                 {interfMode === "young" ? (
-                  <PhetSlider
-                    label="Саңылаулар арасы d"
-                    value={slitDist}
-                    display={`${slitDist} мм`}
-                    min={0.2}
-                    max={2.0}
-                    step={0.05}
-                    onChange={setSlitDist}
-                  />
+                  <AcademicSlider label="Саңылаулар арасы d" value={slitDist} display={`${slitDist} мм`} min={0.2} max={2.0} step={0.05} onChange={setSlitDist} />
                 ) : (
-                  <PhetSlider
-                    label="Линза радиусы R"
-                    value={lensRadius}
-                    display={`${lensRadius} м`}
-                    min={0.4}
-                    max={3.0}
-                    step={0.1}
-                    onChange={setLensRadius}
-                  />
+                  <AcademicSlider label="Линза радиусы R" value={lensRadius} display={`${lensRadius} м`} min={0.4} max={3.0} step={0.1} onChange={setLensRadius} />
                 )}
               </div>
             )}
 
-            {/* LAB 5 CONTROLS */}
             {labId === 5 && (
-              <div className="space-y-3 text-xs">
-                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-bold text-slate-700">
+              <div className="space-y-3.5 text-[13px]">
+                <label className="flex cursor-pointer items-center justify-between rounded-lg border border-outline-variant bg-background px-3 py-2 text-[12px] font-semibold">
                   <span>Ақ жарық (толық спектр)</span>
-                  <input
-                    type="checkbox"
-                    checked={diffWhite}
-                    onChange={(e) => setDiffWhite(e.target.checked)}
-                    className="h-4 w-4 accent-sky-600"
-                  />
+                  <input type="checkbox" checked={diffWhite} onChange={(e) => setDiffWhite(e.target.checked)} className="h-4 w-4 accent-primary" />
                 </label>
-                <PhetSlider
-                  label="Толқын ұзындығы λ"
-                  value={wavelength}
-                  display={`${wavelength} нм`}
-                  min={380}
-                  max={760}
-                  step={5}
-                  onChange={setWavelength}
-                />
-                <PhetSlider
-                  label="Тор периоды d"
-                  value={gratingPeriod}
-                  display={`${gratingPeriod} мкм`}
-                  min={0.8}
-                  max={5.0}
-                  step={0.1}
-                  onChange={setGratingPeriod}
-                />
-                <PhetSlider
-                  label="Саңылау ені b"
-                  value={slitWidth}
-                  display={`${slitWidth} мм`}
-                  min={0.05}
-                  max={0.5}
-                  step={0.01}
-                  onChange={setSlitWidth}
-                />
+                <AcademicSlider label="Толқын ұзындығы λ" value={wavelength} display={`${wavelength} нм`} min={380} max={760} step={5} onChange={setWavelength} />
+                <AcademicSlider label="Тор периоды d" value={gratingPeriod} display={`${gratingPeriod} мкм`} min={0.8} max={5.0} step={0.1} onChange={setGratingPeriod} />
+                <AcademicSlider label="Саңылау ені b" value={slitWidth} display={`${slitWidth} мм`} min={0.05} max={0.5} step={0.01} onChange={setSlitWidth} />
               </div>
             )}
 
-            {/* LAB 6 CONTROLS */}
             {labId === 6 && (
-              <div className="space-y-3 text-xs">
-                <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
-                  <button
-                    type="button"
-                    onClick={() => setPrismWhite(true)}
-                    className={`rounded-lg py-1.5 font-bold ${
-                      prismWhite ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
-                    }`}
-                  >
-                    Ақ жарық (7 түс)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPrismWhite(false)}
-                    className={`rounded-lg py-1.5 font-bold ${
-                      !prismWhite ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
-                    }`}
-                  >
-                    Монохромат
-                  </button>
+              <div className="space-y-3.5 text-[13px]">
+                <div className="grid grid-cols-2 gap-1 rounded-lg border border-outline-variant bg-surface-variant p-1">
+                  <button type="button" onClick={() => setPrismWhite(true)} className={`rounded-md py-1.5 text-[12px] font-semibold ${prismWhite ? "bg-surface text-primary" : "text-on-surface-variant"}`}>Ақ жарық</button>
+                  <button type="button" onClick={() => setPrismWhite(false)} className={`rounded-md py-1.5 text-[12px] font-semibold ${!prismWhite ? "bg-surface text-primary" : "text-on-surface-variant"}`}>Монохромат</button>
                 </div>
-
-                <label className="block space-y-1">
-                  <span className="font-bold text-slate-700">Призма материалы:</span>
-                  <select
-                    value={prismGlass}
-                    onChange={(e) => setPrismGlass(e.target.value as "crown" | "flint")}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2 text-slate-900"
-                  >
-                    <option value="crown">Крон шынысы (n ≈ 1.52)</option>
-                    <option value="flint">Флинт шынысы (n ≈ 1.62)</option>
-                  </select>
-                </label>
-
-                <PhetSlider
-                  label="Сындыру бұрышы θ"
-                  value={prismAngle}
-                  display={`${prismAngle}°`}
-                  min={30}
-                  max={75}
-                  step={1}
-                  onChange={setPrismAngle}
-                />
-                <PhetSlider
-                  label="Түсу бұрышы α"
-                  value={prismInc}
-                  display={`${prismInc}°`}
-                  min={25}
-                  max={70}
-                  step={1}
-                  onChange={setPrismInc}
-                />
-                {!prismWhite && (
-                  <PhetSlider
-                    label="Толқын ұзындығы λ"
-                    value={wavelength}
-                    display={`${wavelength} нм`}
-                    min={380}
-                    max={760}
-                    step={5}
-                    onChange={setWavelength}
-                  />
-                )}
+                <select value={prismGlass} onChange={(e) => setPrismGlass(e.target.value as "crown" | "flint")} className="w-full rounded-lg border border-outline-variant bg-background px-3 py-2 text-[13px]">
+                  <option value="crown">Крон шынысы (n ≈ 1.52)</option>
+                  <option value="flint">Флинт шынысы (n ≈ 1.62)</option>
+                </select>
+                <AcademicSlider label="Сындыру бұрышы θ" value={prismAngle} display={`${prismAngle}°`} min={30} max={75} step={1} onChange={setPrismAngle} />
+                <AcademicSlider label="Түсу бұрышы α" value={prismInc} display={`${prismInc}°`} min={25} max={70} step={1} onChange={setPrismInc} />
+                {!prismWhite && <AcademicSlider label="Толқын ұзындығы λ" value={wavelength} display={`${wavelength} нм`} min={380} max={760} step={5} onChange={setWavelength} />}
               </div>
             )}
 
-            {/* LAB 7 CONTROLS */}
             {labId === 7 && (
-              <div className="space-y-3 text-xs">
-                <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
-                  <button
-                    type="button"
-                    onClick={() => setPolarMode("malus")}
-                    className={`rounded-lg py-1.5 font-bold ${
-                      polarMode === "malus" ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
-                    }`}
-                  >
-                    Малюс заңы
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPolarMode("brewster")}
-                    className={`rounded-lg py-1.5 font-bold ${
-                      polarMode === "brewster" ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
-                    }`}
-                  >
-                    Брюстер бұрышы
-                  </button>
+              <div className="space-y-3.5 text-[13px]">
+                <div className="grid grid-cols-2 gap-1 rounded-lg border border-outline-variant bg-surface-variant p-1">
+                  <button type="button" onClick={() => setPolarMode("malus")} className={`rounded-md py-1.5 text-[12px] font-semibold ${polarMode === "malus" ? "bg-surface text-primary" : "text-on-surface-variant"}`}>Малюс заңы</button>
+                  <button type="button" onClick={() => setPolarMode("brewster")} className={`rounded-md py-1.5 text-[12px] font-semibold ${polarMode === "brewster" ? "bg-surface text-primary" : "text-on-surface-variant"}`}>Брюстер</button>
                 </div>
-
-                <PhetSlider
-                  label="Анализатор бұрышы φ"
-                  value={polarAngle}
-                  display={`${polarAngle}°`}
-                  min={0}
-                  max={360}
-                  step={5}
-                  onChange={setPolarAngle}
-                />
-                <PhetSlider
-                  label="Диэлектрик көрсеткіші n"
-                  value={dielectricN}
-                  display={`${dielectricN}`}
-                  min={1.2}
-                  max={2.4}
-                  step={0.02}
-                  onChange={setDielectricN}
-                />
+                <AcademicSlider label="Анализатор φ" value={polarAngle} display={`${polarAngle}°`} min={0} max={360} step={5} onChange={setPolarAngle} />
+                <AcademicSlider label="Диэлектрик n" value={dielectricN} display={`${dielectricN}`} min={1.2} max={2.4} step={0.02} onChange={setDielectricN} />
               </div>
             )}
 
-            {/* LAB 8 CONTROLS */}
             {labId === 8 && (
-              <div className="space-y-3 text-xs">
+              <div className="space-y-3.5 text-[13px]">
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     { label: "Шам 3000K", t: 3000 },
                     { label: "Күн 5800K", t: 5800 },
-                    { label: "Жұлдыз 6500K", t: 6500 },
+                    { label: "Сириус 6500K", t: 6500 },
                   ].map((pr) => (
-                    <button
-                      key={pr.label}
-                      type="button"
-                      onClick={() => setTemperature(pr.t)}
-                      className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-900 hover:bg-amber-100"
-                    >
+                    <button key={pr.label} type="button" onClick={() => setTemperature(pr.t)} className="rounded-lg border border-outline-variant bg-background px-2.5 py-1 text-[11px] font-semibold text-on-surface hover:border-primary">
                       {pr.label}
                     </button>
                   ))}
                 </div>
-
-                <PhetSlider
-                  label="Температура T"
-                  value={temperature}
-                  display={`${temperature} K`}
-                  min={900}
-                  max={6500}
-                  step={100}
-                  onChange={setTemperature}
-                  accentClass="accent-amber-500"
-                />
-
-                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-bold text-slate-700">
+                <AcademicSlider label="Температура T" value={temperature} display={`${temperature} K`} min={900} max={6500} step={100} onChange={setTemperature} />
+                <label className="flex cursor-pointer items-center justify-between rounded-lg border border-outline-variant bg-background px-3 py-2 text-[12px] font-semibold">
                   <span>Рэлей–Джинс қисығы</span>
-                  <input
-                    type="checkbox"
-                    checked={showRayleigh}
-                    onChange={(e) => setShowRayleigh(e.target.checked)}
-                    className="h-4 w-4 accent-rose-600"
-                  />
+                  <input type="checkbox" checked={showRayleigh} onChange={(e) => setShowRayleigh(e.target.checked)} className="h-4 w-4 accent-primary" />
                 </label>
               </div>
             )}
 
-            {/* LAB 9 CONTROLS */}
             {labId === 9 && (
-              <div className="space-y-3 text-xs">
-                <label className="block space-y-1">
-                  <span className="font-bold text-slate-700">Катод металы:</span>
-                  <select
-                    value={metalIdx}
-                    onChange={(e) => setMetalIdx(Number(e.target.value))}
-                    className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2 text-slate-900"
-                  >
-                    {METALS.map((m, idx) => (
-                      <option key={m.name} value={idx}>
-                        {m.name} — A = {m.workEv} эВ
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <PhetSlider
-                  label="Толқын ұзындығы λ"
-                  value={wavelength}
-                  display={`${wavelength} нм`}
-                  min={200}
-                  max={750}
-                  step={5}
-                  onChange={setWavelength}
-                />
-                <PhetSlider
-                  label="Интенсивтілік"
-                  value={photoIntensity}
-                  display={`${photoIntensity}%`}
-                  min={10}
-                  max={100}
-                  step={5}
-                  onChange={setPhotoIntensity}
-                />
-                <PhetSlider
-                  label="Батарея кернеуі U"
-                  value={voltage}
-                  display={`${voltage >= 0 ? "+" : ""}${voltage} В`}
-                  min={-4}
-                  max={6}
-                  step={0.1}
-                  onChange={setVoltage}
-                />
-              </div>
-            )}
-
-            {/* LAB 10 CONTROLS */}
-            {labId === 10 && (
-              <div className="space-y-3 text-xs">
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    { label: "r = 1 м", r: 1.0, th: 0 },
-                    { label: "r = 2 м (4× кем)", r: 2.0, th: 0 },
-                    { label: "θ = 60° (2× кем)", r: 1.0, th: 60 },
-                  ].map((pr) => (
-                    <button
-                      key={pr.label}
-                      type="button"
-                      onClick={() => {
-                        setPhotoDist(pr.r);
-                        setTiltAngle(pr.th);
-                      }}
-                      className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-800 hover:bg-sky-100"
-                    >
-                      {pr.label}
-                    </button>
+              <div className="space-y-3.5 text-[13px]">
+                <select value={metalIdx} onChange={(e) => setMetalIdx(Number(e.target.value))} className="w-full rounded-lg border border-outline-variant bg-background px-3 py-2 text-[13px]">
+                  {METALS.map((m, idx) => (
+                    <option key={m.name} value={idx}>{m.name} — A = {m.workEv} эВ</option>
                   ))}
-                </div>
-
-                <PhetSlider
-                  label="Жарық күші I"
-                  value={lampCandela}
-                  display={`${lampCandela} кд`}
-                  min={20}
-                  max={400}
-                  step={10}
-                  onChange={setLampCandela}
-                  accentClass="accent-amber-500"
-                />
-                <PhetSlider
-                  label="Қашықтық r"
-                  value={photoDist}
-                  display={`${photoDist} м`}
-                  min={0.5}
-                  max={4.0}
-                  step={0.1}
-                  onChange={setPhotoDist}
-                />
-                <PhetSlider
-                  label="Көлбеу бұрышы θ"
-                  value={tiltAngle}
-                  display={`${tiltAngle}°`}
-                  min={0}
-                  max={80}
-                  step={5}
-                  onChange={setTiltAngle}
-                />
+                </select>
+                <AcademicSlider label="Толқын ұзындығы λ" value={wavelength} display={`${wavelength} нм`} min={200} max={750} step={5} onChange={setWavelength} />
+                <AcademicSlider label="Интенсивтілік" value={photoIntensity} display={`${photoIntensity}%`} min={10} max={100} step={5} onChange={setPhotoIntensity} />
+                <AcademicSlider label="Кернеу U" value={voltage} display={`${voltage >= 0 ? "+" : ""}${voltage} В`} min={-4} max={6} step={0.1} onChange={setVoltage} />
               </div>
             )}
 
-            {/* LAB 11 CONTROLS */}
+            {labId === 10 && (
+              <div className="space-y-3.5 text-[13px]">
+                <AcademicSlider label="Жарық күші I" value={lampCandela} display={`${lampCandela} кд`} min={20} max={400} step={10} onChange={setLampCandela} />
+                <AcademicSlider label="Қашықтық r" value={photoDist} display={`${photoDist} м`} min={0.5} max={4.0} step={0.1} onChange={setPhotoDist} />
+                <AcademicSlider label="Көлбеу бұрышы θ" value={tiltAngle} display={`${tiltAngle}°`} min={0} max={80} step={5} onChange={setTiltAngle} />
+              </div>
+            )}
+
             {labId === 11 && (
-              <div className="space-y-3 text-xs">
-                <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+              <div className="space-y-3.5 text-[13px]">
+                <div className="grid grid-cols-3 gap-1 rounded-lg border border-outline-variant bg-surface-variant p-1">
                   {(
                     [
                       { id: "spherical", label: "Сфералық" },
                       { id: "chromatic", label: "Хроматтық" },
-                      { id: "achromat", label: "Ахромат ✓" },
+                      { id: "achromat", label: "Ахромат" },
                     ] as const
                   ).map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => setAberrationMode(m.id)}
-                      className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
-                        aberrationMode === m.id
-                          ? "bg-white text-sky-700 shadow-sm"
-                          : "text-slate-600"
-                      }`}
-                    >
+                    <button key={m.id} type="button" onClick={() => setAberrationMode(m.id)} className={`rounded-md py-1.5 text-[11px] font-semibold ${aberrationMode === m.id ? "bg-surface text-primary" : "text-on-surface-variant"}`}>
                       {m.label}
                     </button>
                   ))}
                 </div>
-
-                <PhetSlider
-                  label="Диафрагма ашылуы"
-                  value={Math.round(apertureRatio * 100)}
-                  display={`${Math.round(apertureRatio * 100)}%`}
-                  min={30}
-                  max={100}
-                  step={5}
-                  onChange={(v) => setApertureRatio(v / 100)}
-                />
-                <PhetSlider
-                  label="Линза қисықтығы"
-                  value={lensPower}
-                  display={`×${lensPower.toFixed(1)}`}
-                  min={0.6}
-                  max={1.4}
-                  step={0.1}
-                  onChange={setLensPower}
-                />
+                <AcademicSlider label="Диафрагма" value={Math.round(apertureRatio * 100)} display={`${Math.round(apertureRatio * 100)}%`} min={30} max={100} step={5} onChange={(v) => setApertureRatio(v / 100)} />
+                <AcademicSlider label="Линза қисықтығы" value={lensPower} display={`×${lensPower.toFixed(1)}`} min={0.6} max={1.4} step={0.1} onChange={setLensPower} />
               </div>
             )}
 
-            {/* LAB 12 CONTROLS */}
             {labId === 12 && (
-              <div className="space-y-3 text-xs">
-                <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
-                  <button
-                    type="button"
-                    onClick={() => setQuantumMode("compton")}
-                    className={`rounded-lg py-1.5 font-bold ${
-                      quantumMode === "compton" ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
-                    }`}
-                  >
-                    Комптон эффектісі
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setQuantumMode("pressure")}
-                    className={`rounded-lg py-1.5 font-bold ${
-                      quantumMode === "pressure" ? "bg-white text-sky-700 shadow-sm" : "text-slate-600"
-                    }`}
-                  >
-                    Жарық қысымы
-                  </button>
+              <div className="space-y-3.5 text-[13px]">
+                <div className="grid grid-cols-2 gap-1 rounded-lg border border-outline-variant bg-surface-variant p-1">
+                  <button type="button" onClick={() => setQuantumMode("compton")} className={`rounded-md py-1.5 text-[12px] font-semibold ${quantumMode === "compton" ? "bg-surface text-primary" : "text-on-surface-variant"}`}>Комптон</button>
+                  <button type="button" onClick={() => setQuantumMode("pressure")} className={`rounded-md py-1.5 text-[12px] font-semibold ${quantumMode === "pressure" ? "bg-surface text-primary" : "text-on-surface-variant"}`}>Жарық қысымы</button>
                 </div>
-
                 {quantumMode === "compton" ? (
                   <>
-                    <PhetSlider
-                      label="Шашырау бұрышы θ"
-                      value={comptonAngle}
-                      display={`${comptonAngle}°`}
-                      min={0}
-                      max={180}
-                      step={5}
-                      onChange={setComptonAngle}
-                      accentClass="accent-amber-500"
-                    />
-                    <PhetSlider
-                      label="Бастапқы толқын λ"
-                      value={xrayLambdaPm}
-                      display={`${xrayLambdaPm} пм`}
-                      min={20}
-                      max={120}
-                      step={5}
-                      onChange={setXrayLambdaPm}
-                    />
+                    <AcademicSlider label="Шашырау бұрышы θ" value={comptonAngle} display={`${comptonAngle}°`} min={0} max={180} step={5} onChange={setComptonAngle} />
+                    <AcademicSlider label="Бастапқы толқын λ" value={xrayLambdaPm} display={`${xrayLambdaPm} пм`} min={20} max={120} step={5} onChange={setXrayLambdaPm} />
                   </>
                 ) : (
                   <>
-                    <div className="flex flex-wrap gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setSurfaceReflect(0)}
-                        className="rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-800 hover:bg-slate-200"
-                      >
-                        Қара бет (ρ = 0)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSurfaceReflect(1)}
-                        className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-800 hover:bg-sky-100"
-                      >
-                        Айналы бет (ρ = 1)
-                      </button>
-                    </div>
-                    <PhetSlider
-                      label="Лазер интенсивтілігі I"
-                      value={laserIntensityKw}
-                      display={`${laserIntensityKw} кВт/м²`}
-                      min={10}
-                      max={200}
-                      step={10}
-                      onChange={setLaserIntensityKw}
-                      accentClass="accent-rose-600"
-                    />
-                    <PhetSlider
-                      label="Шағылу коэффициенті ρ"
-                      value={surfaceReflect}
-                      display={surfaceReflect.toFixed(2)}
-                      min={0}
-                      max={1}
-                      step={0.05}
-                      onChange={setSurfaceReflect}
-                    />
+                    <AcademicSlider label="Интенсивтілік I" value={laserIntensityKw} display={`${laserIntensityKw} кВт/м²`} min={10} max={200} step={10} onChange={setLaserIntensityKw} />
+                    <AcademicSlider label="Шағылу ρ" value={surfaceReflect} display={surfaceReflect.toFixed(2)} min={0} max={1} step={0.05} onChange={setSurfaceReflect} />
                   </>
                 )}
               </div>
             )}
 
-            {/* Action Buttons */}
-            <div className="space-y-2 border-t border-slate-200 pt-3">
+            {/* Calm Live Readout Box (Stitch 1/screen.png) */}
+            <div className="rounded-xl border border-outline-variant bg-background p-3.5">
+              <div className="flex items-center justify-between gap-2 text-[12px]">
+                <span className="text-on-surface-variant">{readout.label}:</span>
+                <span className="font-mono text-[15px] font-bold text-secondary tabular-nums">
+                  {readout.value} {readout.unit}
+                </span>
+              </div>
+              <div className="mt-1 text-[11px] text-on-surface-variant">
+                {readout.extra}
+              </div>
+            </div>
+
+            {/* Primary Save Measurement + Ask AI */}
+            <div className="space-y-2">
               <button
                 type="button"
                 onClick={recordMeasurement}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-3 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-teal-500 active:scale-[0.99]"
+                className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-[13px] font-semibold text-on-primary transition-colors hover:bg-sky-800"
               >
                 <Plus className="h-4 w-4" />
-                <span>Өлшеуді кестеге жазу ({measurements.length})</span>
+                <span>
+                  {isRu ? "Сохранить измерение в таблицу" : "Өлшеуді кестеге сақтау"}
+                </span>
               </button>
               <button
                 type="button"
@@ -1765,15 +1196,121 @@ export default function LabDetailPage({
                     `${lab.titleKk} бойынша қазіргі нәтиже: ${readout.label} = ${readout.value} ${readout.unit} (${readout.extra}). Осы нәтижені формуламен түсіндіріп берші.`
                   )
                 }
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-50 px-3 py-2.5 text-xs font-bold text-sky-700 transition hover:bg-sky-100"
+                className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-4 py-2 text-[13px] font-semibold text-on-surface transition-colors hover:border-primary hover:text-primary"
               >
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-4 w-4 text-primary" />
                 <span>{t.askAi}</span>
               </button>
             </div>
           </div>
         </div>
       )}
+
+      {/* ALWAYS-VISIBLE BOTTOM 2-COLUMN SECTION: Observation Table + Calculation Task (Stitch 1/screen.png) */}
+      <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+        {/* Observation Table */}
+        <section className="rounded-2xl border border-outline-variant bg-surface p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-[16px] font-bold text-on-surface">
+              {isRu ? "Таблица наблюдений" : "Бақылау кестесі"} ({measurements.length})
+            </h2>
+            {measurements.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setMeasurements([])}
+                className="inline-flex items-center gap-1 text-[12px] font-semibold text-error hover:underline"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                <span>{isRu ? "Очистить" : "Тазарту"}</span>
+              </button>
+            )}
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-[13px] tabular-nums">
+              <thead>
+                <tr className="border-b border-outline-variant text-[12px] text-on-surface-variant">
+                  <th className="py-2 pr-3 font-semibold">№</th>
+                  <th className="py-2 pr-3 font-semibold">
+                    {isRu ? "Параметры опыта" : "Тәжірибе параметрлері"}
+                  </th>
+                  <th className="py-2 text-right font-semibold">
+                    {isRu ? "Результат" : "Нәтиже"}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {measurements.length === 0 ? (
+                  <tr>
+                    <td colSpan={3} className="py-6 text-center text-[13px] text-on-surface-variant">
+                      {isRu
+                        ? "Пока нет записей. Нажмите «Сохранить измерение в таблицу»."
+                        : "Әзірге жазбалар жоқ. «Өлшеуді кестеге сақтау» батырмасын басыңыз."}
+                    </td>
+                  </tr>
+                ) : (
+                  measurements.map((m) => (
+                    <tr key={m.id} className="border-b border-outline-variant/60 last:border-0">
+                      <td className="py-2.5 pr-3 font-mono font-semibold text-on-surface-variant">
+                        {m.id}
+                      </td>
+                      <td className="py-2.5 pr-3 text-on-surface">{m.params}</td>
+                      <td className="py-2.5 text-right font-mono font-semibold text-secondary">
+                        {m.result}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Calculation Auto-Check Card */}
+        <section className="rounded-2xl border border-outline-variant bg-surface p-5">
+          <h2 className="text-[16px] font-bold text-on-surface">
+            {isRu ? "Расчётное задание (±2%)" : "Есептеу тапсырмасы (±2%)"}
+          </h2>
+          <p className="mt-2 text-[13px] leading-relaxed text-on-surface-variant">
+            {readout.checkQuestion}
+          </p>
+
+          <div className="mt-4 space-y-2">
+            <label className="block text-[12px] font-semibold text-on-surface">
+              {isRu ? "Ваш ответ:" : "Жауабыңыз:"}
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                inputMode="decimal"
+                value={userCalcInput}
+                onChange={(e) => setUserCalcInput(e.target.value)}
+                placeholder={isRu ? "Например: 25.0" : "Мысалы: 25.0"}
+                className="min-w-0 flex-1 rounded-xl border border-outline-variant bg-background px-3.5 py-2.5 font-mono text-[13px] text-on-surface focus:border-primary focus:bg-surface focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={handleCheckCalc}
+                className="min-h-[44px] shrink-0 rounded-xl bg-primary px-5 py-2.5 text-[13px] font-semibold text-on-primary transition-colors hover:bg-sky-800"
+              >
+                {isRu ? "Проверить" : "Тексеру"}
+              </button>
+            </div>
+          </div>
+
+          {calcFeedback && (
+            <div
+              className={`mt-3 rounded-lg px-3 py-2 text-[12px] font-semibold ${
+                calcFeedback.ok
+                  ? "bg-success-container text-on-success-container"
+                  : "bg-error-container text-on-error-container"
+              }`}
+            >
+              {calcFeedback.msg}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

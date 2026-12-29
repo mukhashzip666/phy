@@ -547,21 +547,21 @@ export default function TeacherTestsPage() {
         </div>
       )}
 
-      {/* Header Banner */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      {/* Header Banner (Stitch _5 Calm Academic Style) */}
+      <div className="rounded-2xl border border-outline-variant bg-surface p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md shadow-sky-500/20">
-              <ClipboardList className="h-6 w-6" />
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-outline-variant bg-primary-container text-primary">
+              <ClipboardList className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-lg font-extrabold text-slate-900 sm:text-2xl">
+              <h1 className="text-[20px] font-bold tracking-tight text-on-surface sm:text-[26px]">
                 {isRu ? "Конструктор тестов для учителя" : "Мұғалімге арналған тест конструкторы"}
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-[13px] text-on-surface-variant">
                 {isRu
-                  ? "Создавайте свои тесты с формулами KaTeX, таймером и делитесь ссылкой с учениками на любом телефоне"
-                  : "KaTeX формулалары мен таймері бар өз тесттеріңізді жасап, оқушыларға тікелей сілтеме арқылы жіберіңіз"}
+                  ? "Создавайте тесты с формулами KaTeX, таймером и делитесь ссылкой с учениками"
+                  : "Оптика бойынша бақылау тапсырмаларын құрастырып, студенттерге жылдам сілтеме арқылы таратыңыз"}
               </p>
             </div>
           </div>
@@ -570,7 +570,7 @@ export default function TeacherTestsPage() {
             <button
               type="button"
               onClick={startCreateNew}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-sky-600/20 transition hover:opacity-95 active:scale-[0.99] sm:flex-none"
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-[13px] font-semibold text-on-primary transition-colors hover:bg-sky-800 sm:flex-none"
             >
               <Plus className="h-4 w-4" />
               <span>{isRu ? "Создать тест" : "Жаңа тест құру"}</span>
@@ -578,9 +578,9 @@ export default function TeacherTestsPage() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-700 transition hover:border-sky-400 hover:bg-white"
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-surface px-3.5 py-2 text-[13px] font-semibold text-on-surface transition-colors hover:border-primary hover:text-primary"
             >
-              <Upload className="h-4 w-4 text-sky-600" />
+              <Upload className="h-4 w-4 text-primary" />
               <span>JSON</span>
             </button>
             <input
@@ -594,14 +594,14 @@ export default function TeacherTestsPage() {
         </div>
 
         {/* Section Tabs */}
-        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-200 pt-3.5 sm:flex sm:pt-4">
+        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-outline-variant pt-4 sm:flex">
           <button
             type="button"
             onClick={() => setTab("list")}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-4 ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors sm:px-4 ${
               tab === "list"
-                ? "bg-sky-600 text-white shadow-sm"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                ? "bg-primary-container text-on-primary-container"
+                : "border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-variant"
             }`}
           >
             <ClipboardList className="h-3.5 w-3.5 shrink-0" />
@@ -612,30 +612,24 @@ export default function TeacherTestsPage() {
           <button
             type="button"
             onClick={() => setTab("builder")}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-4 ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors sm:px-4 ${
               tab === "builder"
-                ? "bg-sky-600 text-white shadow-sm"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                ? "bg-primary-container text-on-primary-container"
+                : "border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-variant"
             }`}
           >
             <Edit3 className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">
-              {editingId
-                ? isRu
-                  ? "Редактор"
-                  : "Өңдеу"
-                : isRu
-                ? "Конструктор"
-                : "Конструктор"}
+              {editingId ? (isRu ? "Редактор" : "Өңдеу") : "Конструктор"}
             </span>
           </button>
           <button
             type="button"
             onClick={() => setTab("results")}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition sm:px-4 ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors sm:px-4 ${
               tab === "results"
-                ? "bg-sky-600 text-white shadow-sm"
-                : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                ? "bg-primary-container text-on-primary-container"
+                : "border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-variant"
             }`}
           >
             <BarChart3 className="h-3.5 w-3.5 shrink-0" />
