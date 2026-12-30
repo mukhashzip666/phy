@@ -90,8 +90,8 @@ export default function HomePage() {
           <div className="space-y-4">
             <div className="text-[12px] font-semibold text-primary">
               {isRu
-                ? "Кызылординский университет имени Коркыт Ата · 2025"
-                : "Қорқыт Ата атындағы Қызылорда университеті · 2025"}
+                ? "Кызылординский университет имени Коркыт Ата · 2026"
+                : "Қорқыт Ата атындағы Қызылорда университеті · 2026"}
             </div>
 
             <h1 className="text-[28px] font-bold leading-[1.2] tracking-[-0.6px] text-on-surface sm:text-[38px] sm:leading-[46px]">
@@ -118,8 +118,8 @@ export default function HomePage() {
                       ? `Продолжить: § ${nextSection.id}`
                       : `Оқуды жалғастыру: § ${nextSection.id}`
                     : isRu
-                    ? "Начать обучение: § 1.1"
-                    : "Оқуды бастау: § 1.1"}
+                      ? "Начать обучение: § 1.1"
+                      : "Оқуды бастау: § 1.1"}
                 </span>
               </Link>
 

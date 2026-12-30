@@ -133,6 +133,14 @@ function mediumFill(n: number): string {
   return "rgba(139, 92, 246, 0.32)"; // Diamond
 }
 
+function workbenchBackground(ctx: CanvasRenderingContext2D, width: number, height: number, light: boolean) {
+  const gradient = ctx.createRadialGradient(width * 0.42, height * 0.38, 0, width * 0.42, height * 0.38, width * 0.72);
+  gradient.addColorStop(0, light ? "#f8fcff" : "#1a2d48");
+  gradient.addColorStop(1, light ? "#dce9f3" : "#080f20");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, width, height);
+}
+
 function drawRoundedRect(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -180,6 +188,13 @@ function drawLaserPointer(
   drawRoundedRect(ctx, -58, -14, 54, 28, 6);
   ctx.fill();
   ctx.stroke();
+
+  for (let x = -54; x <= -39; x += 3) {
+    ctx.fillStyle = "#23324688";
+    ctx.fillRect(x, -11, 1, 22);
+    ctx.fillStyle = "#f1f5f966";
+    ctx.fillRect(x + 1, -11, 1, 22);
+  }
 
   // Front nozzle ring
   const tipGrad = ctx.createLinearGradient(0, -10, 0, 10);
@@ -584,6 +599,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // ================================================================
       if (s.labId === 1) {
         // Medium 1 (Top) & Medium 2 (Bottom)
+        workbenchBackground(ctx, W, H, true);
         ctx.fillStyle = mediumFill(s.n1);
         ctx.fillRect(0, 0, W, cy);
         ctx.fillStyle = mediumFill(s.n2);
@@ -802,8 +818,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // ================================================================
       else if (s.labId === 2) {
         // PhET deep laboratory optical-bench background
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, false);
 
         // Subtle measurement grid
         ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
@@ -1082,8 +1097,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 3: PhET-style Eye Optical System & Vision Defects
       // ================================================================
       else if (s.labId === 3) {
-        ctx.fillStyle = "#f8fafc";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, true);
 
         const eyeCx = cx + 115;
         const eyeR = 112;
@@ -1213,8 +1227,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 4: PhET "Wave Interference" (Young Double Slit & Newton Rings)
       // ================================================================
       else if (s.labId === 4) {
-        ctx.fillStyle = "#020617";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, false);
         const col = wavelengthToCss(s.wavelength, 1);
 
         if (s.interfMode === "young") {
@@ -1360,8 +1373,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 5: PhET "Diffraction & Grating"
       // ================================================================
       else if (s.labId === 5) {
-        ctx.fillStyle = "#020617";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, false);
         const col = wavelengthToCss(s.wavelength, 1);
 
         // Top diffraction viewing screen band
@@ -1458,8 +1470,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 6: PhET "Bending Light — Prisms" (Dispersion)
       // ================================================================
       else if (s.labId === 6) {
-        ctx.fillStyle = "#0b1120";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, false);
 
         // Prism geometry
         const prismCx = cx - 20;
@@ -1547,8 +1558,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 7: PhET-style Polarization & Brewster Law
       // ================================================================
       else if (s.labId === 7) {
-        ctx.fillStyle = "#0b1120";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, false);
 
         if (s.polarMode === "malus") {
           const trans = Math.cos(s.polarAngle * rad) ** 2;
@@ -1712,8 +1722,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 8: PhET "Blackbody Spectrum" (Planck vs Rayleigh-Jeans)
       // ================================================================
       else if (s.labId === 8) {
-        ctx.fillStyle = "#030712";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, false);
 
         const padL = 72;
         const padR = 36;
@@ -1857,8 +1866,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 9: PhET "Photoelectric Effect"
       // ================================================================
       else if (s.labId === 9) {
-        ctx.fillStyle = "#f1f5f9";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, true);
 
         const photonEv = 1239.84 / s.wavelength;
         const kMaxEv = Math.max(0, photonEv - s.metalWorkEv);
@@ -2047,8 +2055,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 10: PhET-style Photometry & Inverse Square Law (E = I cosθ / r²)
       // ================================================================
       else if (s.labId === 10) {
-        ctx.fillStyle = "#0b1120";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, false);
 
         const lampX = 82;
         const railY = cy + 125;
@@ -2231,8 +2238,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 11: PhET-style Lens Aberrations (Spherical / Chromatic / Achromat)
       // ================================================================
       else if (s.labId === 11) {
-        ctx.fillStyle = "#0b1120";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, false);
 
         const lensX = 270;
         const lensH = 148;
@@ -2389,8 +2395,7 @@ export function PhetLabCanvas({ state }: { state: PhetLabState }) {
       // LAB 12: PhET-style Compton Scattering & Lebedev Radiation Pressure
       // ================================================================
       else if (s.labId === 12) {
-        ctx.fillStyle = "#0b1120";
-        ctx.fillRect(0, 0, W, H);
+        workbenchBackground(ctx, W, H, false);
 
         if (s.quantumMode === "compton") {
           const scx = 320;
