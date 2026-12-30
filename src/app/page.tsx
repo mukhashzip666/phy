@@ -346,7 +346,7 @@ export default function HomePage() {
                   <h3 className="mt-3 text-[18px] font-bold leading-snug text-on-surface">
                     Модуль {mod.number} · {isRu ? mod.titleRu : mod.title}
                   </h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-on-surface-variant">
+                  <p className="mt-1 text-justify text-[13px] leading-relaxed text-on-surface-variant">
                     {mod.description}
                   </p>
 

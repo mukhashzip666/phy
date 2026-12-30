@@ -319,7 +319,7 @@ export default function SectionPage({
                     </div>
                   </div>
                   {block.caption && (
-                    <figcaption className="border-t border-outline-variant/70 bg-background px-4 py-2.5 text-[13px] leading-snug text-on-surface-variant">
+                    <figcaption className="border-t border-outline-variant/70 bg-background px-4 py-2.5 text-justify text-[13px] leading-snug text-on-surface-variant">
                       <MathText text={block.caption} />
                     </figcaption>
                   )}
@@ -358,7 +358,7 @@ export default function SectionPage({
             }
 
             return (
-              <p key={idx} className="text-on-surface">
+              <p key={idx} className="text-justify hyphens-auto text-on-surface">
                 <MathText text={block.text || ""} />
               </p>
             );
@@ -386,7 +386,7 @@ export default function SectionPage({
                 const chosen = answers[qIdx];
                 return (
                   <div key={qIdx} className="space-y-2.5">
-                    <p className="text-[14px] font-semibold text-on-surface">
+                    <p className="text-justify text-[14px] font-semibold text-on-surface">
                       {qIdx + 1}. {mq.q}
                     </p>
                     <div className="space-y-2">
@@ -429,7 +429,7 @@ export default function SectionPage({
                       })}
                     </div>
                     {submitted && (
-                      <p className="rounded-lg bg-primary-container/60 px-3 py-2 text-[12px] text-on-primary-container">
+                      <p className="rounded-lg bg-primary-container/60 px-3 py-2 text-justify text-[12px] text-on-primary-container">
                         {mq.explanation}
                       </p>
                     )}

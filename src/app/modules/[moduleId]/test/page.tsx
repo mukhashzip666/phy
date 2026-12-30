@@ -503,7 +503,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                           ? "Соответствие"
                           : "Сәйкестендіру"}
                       </span>
-                      <h3 className="text-[14px] font-semibold leading-relaxed text-on-surface sm:text-[15px]">
+                      <h3 className="text-justify text-[14px] font-semibold leading-relaxed text-on-surface sm:text-[15px]">
                         <MathText text={q.question} />
                       </h3>
                     </div>
@@ -690,7 +690,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
 
                   {submitted && (
                     <div
-                      className={`mt-3 rounded-xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
+                      className={`mt-3 rounded-xl px-3.5 py-2.5 text-justify text-[13px] leading-relaxed ${
                         correct
                           ? "bg-success-container text-on-success-container"
                           : "bg-error-container text-on-error-container"
@@ -941,7 +941,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                   <h3 className="mt-3 text-[16px] font-bold text-on-surface">
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-[14px] leading-[1.7] text-on-surface sm:text-[15px]">
+                  <p className="mt-2 text-justify hyphens-auto text-[14px] leading-[1.7] text-on-surface sm:text-[15px]">
                     <MathText text={p.statement} />
                   </p>
 
@@ -1101,7 +1101,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                       <div className="overflow-x-auto rounded-lg border border-outline-variant bg-surface px-3 py-2 text-center">
                         <MathFormula latex={p.formulaLatex} displayMode />
                       </div>
-                      <ol className="list-decimal space-y-1.5 pl-5 text-[13px] leading-relaxed text-on-surface sm:text-[14px]">
+                      <ol className="list-decimal space-y-1.5 pl-5 text-justify text-[13px] leading-relaxed text-on-surface sm:text-[14px]">
                         {p.solutionSteps.map((step, sIdx) => (
                           <li key={sIdx}>
                             <MathText text={step} />
@@ -1183,7 +1183,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                         <MathFormula latex={f.latex} displayMode />
                       </div>
 
-                      <p className="text-[12px] leading-relaxed text-on-surface-variant">
+                      <p className="text-justify text-[12px] leading-relaxed text-on-surface-variant">
                         {f.description}
                       </p>
                       {f.units && (
@@ -1247,7 +1247,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                         <MathFormula latex={f.latex} displayMode />
                       </div>
 
-                      <p className="line-clamp-3 text-[12px] leading-relaxed text-on-surface-variant">
+                      <p className="line-clamp-3 text-justify text-[12px] leading-relaxed text-on-surface-variant">
                         {f.context}
                       </p>
                     </div>
@@ -1309,7 +1309,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                   key={key}
                   className="rounded-xl border border-outline-variant bg-background p-4"
                 >
-                  <p className="mb-2 text-[13px] font-bold text-on-surface sm:text-[14px]">
+                  <p className="mb-2 text-justify text-[13px] font-bold text-on-surface sm:text-[14px]">
                     {idx + 1}. {rq}
                   </p>
                   <textarea
