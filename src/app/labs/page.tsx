@@ -7,14 +7,10 @@ import { useApp } from "@/context/AppContext";
 import { MathFormula } from "@/components/MathText";
 import { CheckCircle2, ChevronRight } from "lucide-react";
 
-/**
- * Clean flat 2D scientific diagrams on pure white (#FFFFFF) background
- * matching Stitch design_system.md and _3/screen.png.
- */
-function FlatLabDiagram({ id }: { id: number }) {
+function LabDiagram({ id, moduleId }: { id: number; moduleId: string }) {
   return (
-    <div className="flex h-32 w-full items-center justify-center bg-surface px-4 py-2">
-      <svg viewBox="0 0 280 110" className="h-full w-full max-w-[260px]">
+    <div data-module={moduleId} className="lab-preview flex h-36 w-full items-center justify-center rounded-xl border border-outline-variant px-4 py-2">
+      <svg viewBox="0 0 280 110" className="h-full w-full max-w-[280px]">
         {id === 1 && (
           <>
             <rect x="20" y="54" width="240" height="44" fill="#E0F2FE" />
@@ -155,9 +151,8 @@ export default function LabsIndexPage() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header Row (Stitch _3 Clean Editorial Style) */}
-      <div>
+    <div className="space-y-5 sm:space-y-6">
+      <header className="lab-heading rounded-2xl border border-outline-variant p-4 sm:p-6">
         <nav className="mb-2 flex items-center gap-1.5 text-[12px] text-on-surface-variant">
           <Link href="/" className="hover:text-primary hover:underline">
             {isRu ? "Главная" : "Басты бет"}
@@ -177,8 +172,8 @@ export default function LabsIndexPage() {
             </h1>
             <p className="mt-1 text-[14px] text-on-surface-variant">
               {isRu
-                ? "Интерактивная трассировка лучей в реальном времени (PhET-стиль) и управление физическими параметрами"
-                : "Нақты уақыттағы сәулелік трассировка (PhET-стиль) және физикалық параметрлерді басқару"}
+                ? "Опыты по геометрической, волновой и квантовой оптике"
+                : "Геометриялық, толқындық және кванттық оптика тәжірибелері"}
             </p>
           </div>
 
@@ -187,9 +182,7 @@ export default function LabsIndexPage() {
             {isRu ? "выполнено" : "орындалды"}
           </span>
         </div>
-      </div>
-
-      {/* 3-Column Academic Lab Cards (Stitch _3) */}
+      </header>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {LABS_META.map((lab) => {
           const done = completedLabs.includes(lab.id);
@@ -197,10 +190,10 @@ export default function LabsIndexPage() {
             <Link
               key={lab.id}
               href={`/labs/${lab.id}`}
-              className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-outline-variant bg-surface p-5 transition-colors duration-150 hover:border-primary"
+              className="lab-panel lab-card group flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-outline-variant bg-surface p-4 hover:border-primary/60 sm:p-5"
             >
               <div>
-                <FlatLabDiagram id={lab.id} />
+                <LabDiagram id={lab.id} moduleId={lab.moduleId} />
 
                 <div className="mt-3 flex items-center justify-between gap-2">
                   <span

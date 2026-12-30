@@ -116,6 +116,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             : [],
           studentInfo: parsed.studentInfo || { fullName: "", group: "" },
         }));
+      } else if (
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-color-scheme: dark)").matches
+      ) {
+        setState((prev) => ({ ...prev, theme: "dark" }));
       }
       const rawTests = localStorage.getItem(TEACHER_TESTS_KEY);
       if (rawTests) {
@@ -145,6 +150,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       // ignore
     }
   }, [state, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const root = document.documentElement;
+    if (state.theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+  }, [state.theme, hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;

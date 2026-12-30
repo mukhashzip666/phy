@@ -101,7 +101,7 @@ function AcademicSlider({
         <button
           type="button"
           onClick={() => nudge(-step)}
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-outline-variant bg-surface text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-outline-variant bg-surface text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
           aria-label="Decrease"
         >
           <Minus className="h-3.5 w-3.5" />
@@ -113,12 +113,12 @@ function AcademicSlider({
           step={step}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="w-full cursor-pointer accent-primary"
+          className="lab-range min-w-0 w-full cursor-pointer accent-primary"
         />
         <button
           type="button"
           onClick={() => nudge(step)}
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-outline-variant bg-surface text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-outline-variant bg-surface text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
           aria-label="Increase"
         >
           <Plus className="h-3.5 w-3.5" />
@@ -592,9 +592,8 @@ export default function LabDetailPage({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Top Academic Header (Stitch 1/screen.png) */}
-      <div>
+    <div className="space-y-5 sm:space-y-6">
+      <header className="lab-heading rounded-2xl border border-sky-100 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/labs"
@@ -655,18 +654,18 @@ export default function LabDetailPage({
           </strong>{" "}
           {lab.subtitleKk}
         </p>
-      </div>
+      </header>
 
       {/* OFFICIAL PHET EMBED VIEW */}
       {viewMode === "phet" && officialPhet ? (
-        <div className="overflow-hidden rounded-2xl border border-outline-variant bg-surface">
+        <div className="lab-panel overflow-hidden rounded-2xl border border-outline-variant bg-surface">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant bg-background px-4 py-2.5 text-[13px]">
             <span className="font-semibold text-on-surface">{officialPhet.title}</span>
             <a
               href={officialPhet.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1 text-[12px] font-semibold text-on-primary hover:bg-sky-800"
+              className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1 text-[12px] font-semibold text-on-primary hover:opacity-90"
             >
               <span>{isRu ? "На весь экран" : "Толық экран"}</span>
               <ExternalLink className="h-3 w-3" />
@@ -681,9 +680,9 @@ export default function LabDetailPage({
         </div>
       ) : (
         /* MAIN 2-COLUMN WORKBENCH (Stitch 1/screen.png) */
-        <div className="grid items-start gap-5 lg:grid-cols-[1fr_320px]">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
           {/* Left: Simulation Card */}
-          <div className="rounded-2xl border border-outline-variant bg-surface p-4 sm:p-5">
+          <div className="lab-panel min-w-0 rounded-2xl border border-outline-variant bg-surface p-3 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span className="text-[12px] font-semibold text-on-surface-variant">
                 {isRu ? "Оптическая модель · PhET-интерактив" : "Оптикалық модель · PhET-интерактив"}
@@ -796,7 +795,7 @@ export default function LabDetailPage({
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-outline-variant">
+            <div className="lab-screen overflow-hidden rounded-xl border border-outline-variant">
               <PhetLabCanvas
                 state={{
                   labId,
@@ -864,16 +863,16 @@ export default function LabDetailPage({
               />
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-on-surface-variant">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-background px-3 py-2 text-[12px] text-on-surface-variant">
               <span>{readout.extra}</span>
-              <span className="overflow-x-auto">
+              <span className="max-w-full overflow-x-auto">
                 <MathFormula latex={lab.formulaLatex} />
               </span>
             </div>
           </div>
 
           {/* Right: Control Parameters Panel (Stitch 1/screen.png) */}
-          <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface p-5">
+          <div className="lab-panel lab-parameters min-w-0 space-y-4 rounded-2xl border border-outline-variant bg-surface p-4 sm:p-5">
             <div className="flex items-center justify-between border-b border-outline-variant pb-3">
               <h2 className="text-[15px] font-bold text-on-surface">
                 {isRu ? "Параметры управления" : "Басқару параметрлері"}
@@ -1182,7 +1181,7 @@ export default function LabDetailPage({
               <button
                 type="button"
                 onClick={recordMeasurement}
-                className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-[13px] font-semibold text-on-primary transition-colors hover:bg-sky-800"
+                className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-[13px] font-semibold text-on-primary transition-opacity hover:opacity-90"
               >
                 <Plus className="h-4 w-4" />
                 <span>
@@ -1207,9 +1206,9 @@ export default function LabDetailPage({
       )}
 
       {/* ALWAYS-VISIBLE BOTTOM 2-COLUMN SECTION: Observation Table + Calculation Task (Stitch 1/screen.png) */}
-      <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
         {/* Observation Table */}
-        <section className="rounded-2xl border border-outline-variant bg-surface p-5">
+        <section className="lab-panel min-w-0 rounded-2xl border border-outline-variant bg-surface p-4 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-[16px] font-bold text-on-surface">
               {isRu ? "Таблица наблюдений" : "Бақылау кестесі"} ({measurements.length})
@@ -1267,7 +1266,7 @@ export default function LabDetailPage({
         </section>
 
         {/* Calculation Auto-Check Card */}
-        <section className="rounded-2xl border border-outline-variant bg-surface p-5">
+        <section className="lab-panel min-w-0 rounded-2xl border border-outline-variant bg-surface p-4 sm:p-5">
           <h2 className="text-[16px] font-bold text-on-surface">
             {isRu ? "Расчётное задание (±2%)" : "Есептеу тапсырмасы (±2%)"}
           </h2>
@@ -1291,7 +1290,7 @@ export default function LabDetailPage({
               <button
                 type="button"
                 onClick={handleCheckCalc}
-                className="min-h-[44px] shrink-0 rounded-xl bg-primary px-5 py-2.5 text-[13px] font-semibold text-on-primary transition-colors hover:bg-sky-800"
+                className="min-h-[44px] shrink-0 rounded-xl bg-primary px-5 py-2.5 text-[13px] font-semibold text-on-primary transition-opacity hover:opacity-90"
               >
                 {isRu ? "Проверить" : "Тексеру"}
               </button>

@@ -308,13 +308,15 @@ export default function SectionPage({
                     </span>
                     <span className="font-mono text-[11px]">§ {sec.id}</span>
                   </div>
-                  <div className="flex justify-center bg-surface p-4">
-                    <img
-                      src={block.src}
-                      alt={block.caption || sec.title}
-                      className="max-h-[360px] w-auto object-contain"
-                      loading="lazy"
-                    />
+                  <div className="flex justify-center bg-surface p-3 sm:p-4">
+                    <div className="flex justify-center rounded-lg bg-white p-2">
+                      <img
+                        src={block.src}
+                        alt={block.caption || sec.title}
+                        className="max-h-[360px] w-auto object-contain"
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                   {block.caption && (
                     <figcaption className="border-t border-outline-variant/70 bg-background px-4 py-2.5 text-[13px] leading-snug text-on-surface-variant">
@@ -419,7 +421,7 @@ export default function SectionPage({
                             {isSelected ? (
                               <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
                             ) : (
-                              <Circle className="h-4 w-4 shrink-0 text-slate-300" />
+                              <Circle className="h-4 w-4 shrink-0 text-outline-variant" />
                             )}
                             <span>{opt}</span>
                           </button>
@@ -442,7 +444,7 @@ export default function SectionPage({
                   <button
                     type="button"
                     onClick={handleMiniSubmit}
-                    className="min-h-[44px] rounded-xl bg-primary px-5 py-2.5 text-[13px] font-semibold text-on-primary transition-colors hover:bg-sky-800"
+                    className="min-h-[44px] rounded-xl bg-primary px-5 py-2.5 text-[13px] font-semibold text-on-primary transition-opacity hover:opacity-90"
                   >
                     {isRu ? "Проверить" : "Тексеру"} ({Object.keys(answers).length}/
                     {miniQuestions.length})
@@ -499,7 +501,7 @@ export default function SectionPage({
             {nextSec ? (
               <Link
                 href={`/modules/${mod.id}/${nextSec.id}`}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-[13px] font-semibold text-on-primary transition-colors hover:bg-sky-800 sm:flex-none"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-[13px] font-semibold text-on-primary transition-opacity hover:opacity-90 sm:flex-none"
               >
                 <span>
                   {isRu ? `Далее: § ${nextSec.id}` : `Келесі: § ${nextSec.id}`}
@@ -509,7 +511,7 @@ export default function SectionPage({
             ) : (
               <Link
                 href={`/modules/${mod.id}/test`}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-[13px] font-semibold text-on-primary transition-colors hover:bg-sky-800 sm:flex-none"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-[13px] font-semibold text-on-primary transition-opacity hover:opacity-90 sm:flex-none"
               >
                 <Award className="h-4 w-4" />
                 <span>{t.finalTestBtn} →</span>
@@ -539,7 +541,7 @@ export default function SectionPage({
                 `«${sec.title}» параграфының негізгі мазмұны мен формулаларын қысқаша түсіндіріп берші.`
               )
             }
-            className="mt-3 w-full rounded-xl bg-primary-container px-3 py-2 text-[12px] font-semibold text-on-primary-container transition-colors hover:bg-sky-200/80"
+            className="mt-3 w-full rounded-xl bg-primary-container px-3 py-2 text-[12px] font-semibold text-on-primary-container transition-opacity hover:opacity-90"
           >
             {isRu ? "Объяснить этот параграф" : "Осы параграфты түсіндір"}
           </button>

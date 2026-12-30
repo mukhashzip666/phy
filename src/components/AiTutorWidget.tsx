@@ -209,7 +209,7 @@ export function AiTutorWidget() {
         <button
           type="submit"
           disabled={chatLoading || !input.trim()}
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary text-on-primary transition-colors hover:bg-sky-800 disabled:opacity-40 sm:h-9 sm:w-9"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary text-on-primary transition-opacity hover:opacity-90 disabled:opacity-40 sm:h-9 sm:w-9"
         >
           <Send className="h-4 w-4" />
         </button>

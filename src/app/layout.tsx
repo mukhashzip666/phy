@@ -25,7 +25,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#FFFFFF",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1120" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -34,13 +37,42 @@ export const metadata: Metadata = {
     "«Оптика» оқу құралы бойынша интерактивті білім беру порталы, 12 виртуалды зертхана, 80 формула және Зерде AI (Калиев Б.К., Аманбаева М.К., Сарыбаева Ә.Х., Әбітаева Ұ.Ә., 2025)",
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var raw = localStorage.getItem("optika_lms_progress_v1");
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.theme === "dark") {
+        document.documentElement.classList.add("dark");
+        return;
+      }
+      if (parsed && parsed.theme === "light") {
+        document.documentElement.classList.remove("dark");
+        return;
+      }
+    }
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.classList.add("dark");
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="kk" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="kk"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-screen bg-background font-sans text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
         <AppProvider>
           <div className="flex min-h-screen flex-col">

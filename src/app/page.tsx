@@ -64,21 +64,21 @@ export default function HomePage() {
       badge: "bg-secondary-container text-on-secondary-container",
       progressBar: "bg-secondary",
       testBtn:
-        "bg-secondary-container text-on-secondary-container hover:bg-teal-200/70",
+        "bg-secondary-container text-on-secondary-container hover:opacity-90",
     },
     {
       topBar: "border-t-primary",
       badge: "bg-primary-container text-on-primary-container",
       progressBar: "bg-primary",
       testBtn:
-        "bg-primary-container text-on-primary-container hover:bg-sky-200/70",
+        "bg-primary-container text-on-primary-container hover:opacity-90",
     },
     {
       topBar: "border-t-tertiary",
       badge: "bg-tertiary-container text-on-tertiary-container",
       progressBar: "bg-tertiary",
       testBtn:
-        "bg-tertiary-container text-on-tertiary-container hover:bg-amber-200/70",
+        "bg-tertiary-container text-on-tertiary-container hover:opacity-90",
     },
   ];
 
@@ -109,7 +109,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href={`/modules/${nextSection.moduleId}/${nextSection.id}`}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-[14px] font-semibold text-on-primary transition-colors duration-150 hover:bg-sky-800"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-[14px] font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90"
               >
                 <BookOpen className="h-4 w-4 shrink-0" />
                 <span className="truncate">
@@ -175,25 +175,24 @@ export default function HomePage() {
               {/* Thin biconvex lens */}
               <path
                 d="M196 30 Q218 104 196 178 Q174 104 196 30 Z"
-                fill="#E0F2FE"
-                stroke="#0369A1"
+                className="fill-primary-container stroke-primary"
                 strokeWidth="2"
               />
               {/* Incoming parallel rays */}
-              <line x1="36" y1="54" x2="194" y2="54" stroke="#0369A1" strokeWidth="2" />
-              <polyline points="112,49 122,54 112,59" fill="none" stroke="#0369A1" strokeWidth="1.8" />
-              <line x1="36" y1="154" x2="194" y2="154" stroke="#0369A1" strokeWidth="2" />
-              <polyline points="112,149 122,154 112,159" fill="none" stroke="#0369A1" strokeWidth="1.8" />
+              <line x1="36" y1="54" x2="194" y2="54" className="stroke-primary" strokeWidth="2" />
+              <polyline points="112,49 122,54 112,59" fill="none" className="stroke-primary" strokeWidth="1.8" />
+              <line x1="36" y1="154" x2="194" y2="154" className="stroke-primary" strokeWidth="2" />
+              <polyline points="112,149 122,154 112,159" fill="none" className="stroke-primary" strokeWidth="1.8" />
               {/* Refracted rays meeting at F */}
-              <line x1="198" y1="54" x2="394" y2="141" stroke="#0F766E" strokeWidth="2" />
-              <line x1="198" y1="154" x2="394" y2="67" stroke="#0F766E" strokeWidth="2" />
+              <line x1="198" y1="54" x2="394" y2="141" className="stroke-secondary" strokeWidth="2" />
+              <line x1="198" y1="154" x2="394" y2="67" className="stroke-secondary" strokeWidth="2" />
               {/* Focal point F */}
-              <circle cx="312" cy="104" r="4.5" fill="#B45309" />
+              <circle cx="312" cy="104" r="4.5" className="fill-tertiary" />
               <text
                 x="312"
                 y="88"
                 textAnchor="middle"
-                fill="#B45309"
+                className="fill-tertiary"
                 fontSize="14"
                 fontWeight="700"
                 fontFamily="JetBrains Mono, monospace"
@@ -204,7 +203,7 @@ export default function HomePage() {
               <text
                 x="204"
                 y="119"
-                fill="#1E293B"
+                className="fill-on-surface"
                 fontSize="12"
                 fontWeight="600"
                 fontFamily="JetBrains Mono, monospace"
@@ -212,14 +211,14 @@ export default function HomePage() {
                 O
               </text>
               {/* Focal length bracket f */}
-              <line x1="196" y1="192" x2="312" y2="192" stroke="#64748B" strokeWidth="1.3" />
-              <line x1="196" y1="187" x2="196" y2="197" stroke="#64748B" strokeWidth="1.3" />
-              <line x1="312" y1="187" x2="312" y2="197" stroke="#64748B" strokeWidth="1.3" />
+              <line x1="196" y1="192" x2="312" y2="192" className="stroke-outline" strokeWidth="1.3" />
+              <line x1="196" y1="187" x2="196" y2="197" className="stroke-outline" strokeWidth="1.3" />
+              <line x1="312" y1="187" x2="312" y2="197" className="stroke-outline" strokeWidth="1.3" />
               <text
                 x="254"
                 y="211"
                 textAnchor="middle"
-                fill="#1E293B"
+                className="fill-on-surface"
                 fontSize="13"
                 fontWeight="600"
                 fontFamily="JetBrains Mono, monospace"
@@ -374,7 +373,7 @@ export default function HomePage() {
                             {isRead ? (
                               <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
                             ) : (
-                              <Circle className="h-4 w-4 shrink-0 text-slate-300 group-hover:text-primary" />
+                              <Circle className="h-4 w-4 shrink-0 text-outline-variant group-hover:text-primary" />
                             )}
                             <span className="truncate font-medium group-hover:text-primary">
                               {sec.title}

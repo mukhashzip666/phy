@@ -10,6 +10,8 @@ import {
   Sigma,
   RotateCcw,
   Sparkles,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 export function Navbar() {
@@ -17,6 +19,8 @@ export function Navbar() {
   const {
     lang,
     setLang,
+    theme,
+    toggleTheme,
     overallProgress,
     resetAllProgress,
     t,
@@ -127,7 +131,7 @@ export function Navbar() {
                     cy="10"
                     r="7.5"
                     fill="none"
-                    stroke="#CBD5E1"
+                    className="stroke-outline-variant"
                     strokeWidth="2.5"
                   />
                   <circle
@@ -135,7 +139,7 @@ export function Navbar() {
                     cy="10"
                     r="7.5"
                     fill="none"
-                    stroke="#0369A1"
+                    className="stroke-primary"
                     strokeWidth="2.5"
                     strokeDasharray={`${(overallProgress / 100) * 47.1} 47.1`}
                     strokeLinecap="round"
@@ -171,6 +175,37 @@ export function Navbar() {
               </button>
             </div>
 
+            {/* Dark / Light Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={
+                theme === "dark"
+                  ? lang === "ru"
+                    ? "Светлая тема"
+                    : "Жарық режим"
+                  : lang === "ru"
+                  ? "Тёмная тема"
+                  : "Қараңғы режим"
+              }
+              aria-label={
+                theme === "dark"
+                  ? lang === "ru"
+                    ? "Переключить на светлую тему"
+                    : "Жарық режимге ауысу"
+                  : lang === "ru"
+                  ? "Переключить на тёмную тему"
+                  : "Қараңғы режимге ауысу"
+              }
+              className="grid h-8 w-8 place-items-center rounded-lg border border-outline-variant bg-surface text-on-surface-variant transition-colors duration-150 hover:border-primary hover:bg-primary-container hover:text-primary"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4 text-tertiary" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
+
             {/* Zerde AI Header Button (Desktop/Tablet) */}
             <button
               type="button"
@@ -178,7 +213,7 @@ export function Navbar() {
               className={`hidden items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[13px] font-semibold transition-colors duration-150 sm:inline-flex ${
                 chatOpen
                   ? "border-primary bg-primary text-on-primary"
-                  : "border-primary/25 bg-primary-container text-on-primary-container hover:bg-sky-200/70"
+                  : "border-primary/25 bg-primary-container text-on-primary-container hover:opacity-90"
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" />

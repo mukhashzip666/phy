@@ -384,7 +384,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
               : `Есептер жинағы (${problems.length})`,
             icon: Calculator,
             activeCls:
-              "border-secondary bg-secondary text-white",
+              "border-secondary bg-secondary text-on-secondary",
           },
           {
             id: "formulas" as ControlTab,
@@ -393,7 +393,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
               : `Формулалар (${totalFormulasCount})`,
             icon: Sigma,
             activeCls:
-              "border-tertiary bg-tertiary text-white",
+              "border-tertiary bg-tertiary text-on-tertiary",
           },
           {
             id: "review" as ControlTab,
@@ -402,7 +402,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
               : `Бақылау сұрақтары (${mod.reviewQuestions.length})`,
             icon: FileQuestion,
             activeCls:
-              "border-slate-800 bg-slate-800 text-white",
+              "border-on-surface bg-on-surface text-surface",
           },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -717,7 +717,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                 <button
                   type="button"
                   onClick={handleTestSubmit}
-                  className="min-h-[46px] w-full rounded-xl bg-primary px-6 py-3 text-[14px] font-semibold text-on-primary transition-colors hover:bg-sky-800 sm:w-auto"
+                  className="min-h-[46px] w-full rounded-xl bg-primary px-6 py-3 text-[14px] font-semibold text-on-primary transition-opacity hover:opacity-90 sm:w-auto"
                 >
                   {isRu
                     ? `Завершить и проверить (${answeredCount}/${questions.length})`
@@ -760,7 +760,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-primary px-4 py-2 text-[13px] font-semibold text-on-primary hover:bg-sky-800"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-primary px-4 py-2 text-[13px] font-semibold text-on-primary hover:opacity-90"
                 >
                   <Printer className="h-4 w-4" />
                   <span>
@@ -995,7 +995,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                       <button
                         type="button"
                         onClick={() => checkProblemAnswer(p)}
-                        className="min-h-[40px] rounded-xl bg-secondary px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-teal-800"
+                        className="min-h-[40px] rounded-xl bg-secondary px-4 py-2 text-[13px] font-semibold text-on-secondary transition-opacity hover:opacity-90"
                       >
                         {isRu ? "Проверить" : "Тексеру"}
                       </button>
@@ -1050,7 +1050,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                             `Модуль ${mod.number}, Есеп № ${p.number} (${p.sourceRef} — ${p.title}):\n${p.statement}\nОсы есепті қалай шығару керектігін қадам-қадаммен түсіндіріп берші.`
                           )
                         }
-                        className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-primary/30 bg-primary-container px-3 py-1.5 text-[12px] font-semibold text-on-primary-container hover:bg-sky-200/70"
+                        className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-primary/30 bg-primary-container px-3 py-1.5 text-[12px] font-semibold text-on-primary-container hover:opacity-90"
                       >
                         <Sparkles className="h-3.5 w-3.5" />
                         <span>Зерде AI</span>
@@ -1334,7 +1334,7 @@ function ModuleControlContent({ moduleId }: { moduleId: string }) {
                           }».\nОқулық бойынша менің жауабымды тексеріп, қателерімді немесе толықтыру керек тұстарын түсіндіріп берші.`
                         )
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary-container px-3 py-1.5 text-[12px] font-semibold text-on-primary-container transition-colors hover:bg-sky-200/70"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary-container px-3 py-1.5 text-[12px] font-semibold text-on-primary-container transition-opacity hover:opacity-90"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
                       <span>{t.checkWithAi}</span>

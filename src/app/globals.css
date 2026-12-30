@@ -4,15 +4,102 @@
 
 :root {
   color-scheme: light;
+  --color-background: 248 250 252;
+  --color-on-background: 30 41 59;
+  --color-surface: 255 255 255;
+  --color-on-surface: 30 41 59;
+  --color-surface-variant: 241 245 249;
+  --color-on-surface-variant: 98 113 136;
+  --color-outline: 100 116 139;
+  --color-outline-variant: 226 232 240;
+
+  --color-primary: 3 105 161;
+  --color-on-primary: 255 255 255;
+  --color-primary-container: 224 242 254;
+  --color-on-primary-container: 12 74 110;
+
+  --color-secondary: 15 118 110;
+  --color-on-secondary: 255 255 255;
+  --color-secondary-container: 204 251 241;
+  --color-on-secondary-container: 17 94 89;
+
+  --color-tertiary: 180 83 9;
+  --color-on-tertiary: 255 255 255;
+  --color-tertiary-container: 254 243 199;
+  --color-on-tertiary-container: 120 53 15;
+
+  --color-info-container: 224 242 254;
+  --color-on-info-container: 12 74 110;
+
+  --color-success: 21 128 61;
+  --color-on-success: 255 255 255;
+  --color-success-container: 220 252 231;
+  --color-on-success-container: 22 101 52;
+
+  --color-warning: 180 83 9;
+  --color-on-warning: 255 255 255;
+  --color-warning-container: 254 243 199;
+  --color-on-warning-container: 120 53 15;
+
+  --color-error: 185 28 28;
+  --color-on-error: 255 255 255;
+  --color-error-container: 254 226 226;
+  --color-on-error-container: 153 27 27;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-background: 11 17 32;
+  --color-on-background: 241 245 249;
+  --color-surface: 17 24 39;
+  --color-on-surface: 241 245 249;
+  --color-surface-variant: 30 41 59;
+  --color-on-surface-variant: 148 163 184;
+  --color-outline: 100 116 139;
+  --color-outline-variant: 51 65 85;
+
+  --color-primary: 56 189 248;
+  --color-on-primary: 8 47 73;
+  --color-primary-container: 12 74 110;
+  --color-on-primary-container: 224 242 254;
+
+  --color-secondary: 45 212 191;
+  --color-on-secondary: 4 47 46;
+  --color-secondary-container: 17 94 89;
+  --color-on-secondary-container: 204 251 241;
+
+  --color-tertiary: 251 191 36;
+  --color-on-tertiary: 69 26 3;
+  --color-tertiary-container: 120 53 15;
+  --color-on-tertiary-container: 254 243 199;
+
+  --color-info-container: 12 74 110;
+  --color-on-info-container: 224 242 254;
+
+  --color-success: 74 222 128;
+  --color-on-success: 5 46 22;
+  --color-success-container: 20 83 45;
+  --color-on-success-container: 220 252 231;
+
+  --color-warning: 251 191 36;
+  --color-on-warning: 69 26 3;
+  --color-warning-container: 120 53 15;
+  --color-on-warning-container: 254 243 199;
+
+  --color-error: 248 113 113;
+  --color-on-error: 69 10 10;
+  --color-error-container: 127 29 29;
+  --color-on-error-container: 254 226 226;
 }
 
 html,
 body {
-  background-color: #F8FAFC;
-  color: #1E293B;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-on-background));
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .tabular-nums {
@@ -30,7 +117,7 @@ body {
 
 .katex {
   max-width: 100%;
-  color: #1E293B;
+  color: inherit;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -43,7 +130,7 @@ body {
 
 /* Crisp academic range slider */
 input[type="range"] {
-  accent-color: #0369A1;
+  accent-color: rgb(var(--color-primary));
 }
 
 @media (max-width: 640px) {
@@ -73,4 +160,86 @@ input[type="range"] {
   .no-print {
     display: none !important;
   }
+}
+
+.lab-heading {
+  background: radial-gradient(ellipse at 95% 0%, #d9effa, transparent 66%), #fff;
+}
+
+html.dark .lab-heading {
+  background: radial-gradient(ellipse at 95% 0%, rgba(56, 189, 248, 0.16), transparent 66%),
+    rgb(var(--color-surface));
+  border-color: rgb(var(--color-outline-variant));
+}
+
+.lab-panel {
+  box-shadow: 0 2px 4px #0f294008, 0 8px 26px #20456708;
+}
+
+html.dark .lab-panel {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.lab-card {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.lab-card:hover {
+  box-shadow: 0 8px 24px #0369a118;
+}
+
+html.dark .lab-card:hover {
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.16);
+}
+
+.lab-preview {
+  --preview-tint: #dbeef9;
+  background: radial-gradient(#7da1b648 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(145deg, #fbfdff, var(--preview-tint));
+}
+
+.lab-preview[data-module="mod-2"] { --preview-tint: #dbf1ed; }
+.lab-preview[data-module="mod-3"] { --preview-tint: #e9e5f9; }
+
+html.dark .lab-preview {
+  --preview-tint: #16243a;
+  background: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(145deg, #0f172a, var(--preview-tint));
+}
+
+html.dark .lab-preview[data-module="mod-2"] { --preview-tint: #102a2a; }
+html.dark .lab-preview[data-module="mod-3"] { --preview-tint: #231e36; }
+
+.lab-preview svg { transition: transform 180ms ease-out; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab-card:hover .lab-preview svg { transform: scale(1.04); }
+}
+
+.lab-screen {
+  box-shadow: 0 3px 10px #0f172a17;
+}
+
+html.dark .lab-screen {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.lab-parameters {
+  background: linear-gradient(#f2f8fc 0, white 112px);
+}
+
+html.dark .lab-parameters {
+  background: linear-gradient(rgba(56, 189, 248, 0.08) 0, rgb(var(--color-surface)) 112px);
+}
+
+.lab-range {
+  height: 28px;
+  padding-bottom: 4px;
+  background: repeating-linear-gradient(to right, #94a3b8 0 1px, transparent 1px 12.5%)
+    bottom / calc(100% - 14px) 4px no-repeat;
+}
+
+html.dark .lab-range {
+  background: repeating-linear-gradient(to right, #475569 0 1px, transparent 1px 12.5%)
+    bottom / calc(100% - 14px) 4px no-repeat;
 }
