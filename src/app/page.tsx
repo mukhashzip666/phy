@@ -4,6 +4,8 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import bookContent from "@/data/bookContent.json";
 import { LABS_META } from "@/data/testsData";
+import { MODULE_PROBLEMS } from "@/data/moduleProblemsData";
+import { MODULE_EXTRA_FORMULAS } from "@/data/moduleFormulasData";
 import { useApp } from "@/context/AppContext";
 import {
   CheckCircle2,
@@ -14,6 +16,7 @@ import {
   ArrowRight,
   Award,
   HardDrive,
+  Calculator,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -23,12 +26,18 @@ export default function HomePage() {
     miniTestScores,
     finalTestScores,
     completedLabs,
+    solvedProblems,
     overallProgress,
     getModuleProgress,
     setPageContext,
   } = useApp();
 
   const isRu = lang === "ru";
+  const extraFormulasTotal = Object.values(MODULE_EXTRA_FORMULAS).reduce(
+    (sum, list) => sum + list.length,
+    0
+  );
+  const totalFormulasCount = bookContent.formulas.length + extraFormulasTotal;
 
   useEffect(() => {
     setPageContext({
@@ -93,8 +102,8 @@ export default function HomePage() {
 
             <p className="max-w-xl text-[15px] leading-[1.65] text-on-surface-variant sm:text-[16px]">
               {isRu
-                ? `Цифровой учебник для студентов физических и педагогических специальностей (авторы: ${bookContent.metadata.authors.join(", ")}): 20 теоретических параграфов, 12 виртуальных лабораторий, ${bookContent.formulas.length} формул и помощник «Зерде AI».`
-                : `Физика және педагогика мамандықтарының студенттері мен болашақ мұғалімдерге арналған цифрлық оқулық: 20 теориялық параграф, 12 виртуалды зертхана, ${bookContent.formulas.length} формула және «Зерде AI» көмекшісі.`}
+                ? `Цифровой учебник для студентов физических и педагогических специальностей (авторы: ${bookContent.metadata.authors.join(", ")}): 20 параграфов, 90 тестов, 60 задач (по Волькенштейну), 12 виртуальных лабораторий, ${totalFormulasCount} формул и «Зерде AI».`
+                : `Физика және педагогика мамандықтарының студенттеріне арналған цифрлық оқулық: 20 параграф, 90 тест (модульге 30-дан), 60 есеп (модульге 20-дан), 12 виртуалды зертхана, ${totalFormulasCount} формула және «Зерде AI» көмекшісі.`}
             </p>
 
             <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
@@ -277,7 +286,7 @@ export default function HomePage() {
               {overallProgress}%
             </span>
             <span className="text-[12px] text-on-surface-variant">
-              80 {isRu ? "схем" : "иллюстрация"} · {bookContent.formulas.length}{" "}
+              90 {isRu ? "тестов" : "тест"} · 60 {isRu ? "задач" : "есеп"} · {totalFormulasCount}{" "}
               {isRu ? "формул" : "формула"}
             </span>
           </div>
@@ -299,8 +308,8 @@ export default function HomePage() {
             </h2>
             <p className="mt-0.5 text-[13px] text-on-surface-variant">
               {isRu
-                ? "3 основных раздела · 20 интерактивных параграфов · 45 итоговых тестовых заданий"
-                : "3 негізгі бөлім · 20 интерактивті параграф · 45 қорытынды тест тапсырмасы"}
+                ? "3 основных раздела · 20 параграфов · по 30 тестов, 20 задач и справочнику формул в каждом модуле"
+                : "3 негізгі бөлім · 20 параграф · әр модульде 30 тест, 20 есеп және формулалар анықтамалығы"}
             </p>
           </div>
         </div>
@@ -312,6 +321,10 @@ export default function HomePage() {
             const progress = getModuleProgress(mod.id, sectionIds);
             const readInMod = sectionIds.filter((id) => readSections.includes(id)).length;
             const finalScore = finalTestScores[mod.id];
+            const modProblems = MODULE_PROBLEMS[mod.id] || [];
+            const solvedInMod = modProblems.filter((p) =>
+              solvedProblems.includes(p.id)
+            ).length;
 
             return (
               <div
@@ -385,7 +398,8 @@ export default function HomePage() {
                   <div className="flex items-center justify-between text-[12px] text-on-surface-variant tabular-nums">
                     <span>
                       {readInMod} / {mod.sections.length}{" "}
-                      {isRu ? "прочитано" : "оқылды"}
+                      {isRu ? "прочитано" : "оқылды"} · {solvedInMod}/{modProblems.length}{" "}
+                      {isRu ? "задач" : "есеп"}
                     </span>
                     {finalScore !== undefined && (
                       <span className="font-semibold text-success">
@@ -394,16 +408,32 @@ export default function HomePage() {
                     )}
                   </div>
                   <Link
-                    href={`/modules/${mod.id}/test`}
+                    href={`/modules/${mod.id}/test?tab=test`}
                     className={`flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-[13px] font-semibold transition-colors duration-150 ${style.testBtn}`}
                   >
                     <Award className="h-4 w-4" />
                     <span>
                       {isRu
-                        ? "Итоговый тест (15 вопросов)"
-                        : "Қорытынды тест (15 сұрақ)"}
+                        ? "Итоговый тест (30 вопросов)"
+                        : "Қорытынды тест (30 сұрақ)"}
                     </span>
                   </Link>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href={`/modules/${mod.id}/test?tab=problems`}
+                      className="flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-background px-3 py-1.5 text-[12px] font-semibold text-on-surface transition-colors hover:border-secondary hover:text-secondary"
+                    >
+                      <Calculator className="h-3.5 w-3.5 text-secondary" />
+                      <span>{isRu ? "20 Задач" : "20 Есеп"}</span>
+                    </Link>
+                    <Link
+                      href={`/modules/${mod.id}/test?tab=formulas`}
+                      className="flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-background px-3 py-1.5 text-[12px] font-semibold text-on-surface transition-colors hover:border-tertiary hover:text-tertiary"
+                    >
+                      <Sigma className="h-3.5 w-3.5 text-tertiary" />
+                      <span>{isRu ? "Формулы" : "Формулалар"}</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             );
@@ -452,7 +482,7 @@ export default function HomePage() {
                 <Sigma className="h-4 w-4" />
               </span>
               <span className="text-[12px] font-semibold text-tertiary tabular-nums">
-                {bookContent.formulas.length} {isRu ? "формул" : "формула"}
+                {totalFormulasCount} {isRu ? "формул" : "формула"}
               </span>
             </div>
             <h3 className="mt-4 text-[16px] font-bold text-on-surface">

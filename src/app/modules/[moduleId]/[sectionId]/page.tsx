@@ -186,12 +186,12 @@ export default function SectionPage({
                       );
                     })}
                     <Link
-                      href={`/modules/${m.id}/test`}
+                      href={`/modules/${m.id}/test?tab=test`}
                       className="mt-1.5 flex items-center gap-1.5 rounded-lg bg-surface-variant px-2.5 py-1.5 text-[12px] font-semibold text-primary hover:bg-primary-container"
                     >
                       <Award className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">
-                        {isRu ? "Итоговый тест" : "Қорытынды тест"}
+                        {isRu ? "30 Тестов · 20 Задач" : "30 Тест · 20 Есеп"}
                       </span>
                     </Link>
                   </nav>

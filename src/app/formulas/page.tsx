@@ -3,9 +3,21 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import bookContent from "@/data/bookContent.json";
+import { MODULE_EXTRA_FORMULAS } from "@/data/moduleFormulasData";
 import { useApp } from "@/context/AppContext";
 import { MathFormula } from "@/components/MathText";
 import { Search, Sparkles, ChevronRight } from "lucide-react";
+
+interface UnifiedFormula {
+  key: string;
+  moduleId: string;
+  sectionId: string;
+  title: string;
+  latex: string;
+  context: string;
+  units?: string;
+  source?: string;
+}
 
 export default function FormulasPage() {
   const { lang, t, askAiAbout, setPageContext } = useApp();
@@ -13,22 +25,47 @@ export default function FormulasPage() {
   const [query, setQuery] = useState("");
   const [modFilter, setModFilter] = useState<string>("all");
 
+  const allFormulas: UnifiedFormula[] = React.useMemo(() => {
+    const extras: UnifiedFormula[] = Object.values(MODULE_EXTRA_FORMULAS)
+      .flat()
+      .map((f) => ({
+        key: f.id,
+        moduleId: f.moduleId,
+        sectionId: f.sectionId,
+        title: f.title,
+        latex: f.latex,
+        context: f.description,
+        units: f.units,
+        source: f.source,
+      }));
+    const textbook: UnifiedFormula[] = bookContent.formulas.map((f, idx) => ({
+      key: `book-${f.number}-${idx}`,
+      moduleId: f.moduleId,
+      sectionId: f.sectionId,
+      title: `Формула (${f.number})`,
+      latex: f.latex,
+      context: f.context,
+    }));
+    return [...extras, ...textbook];
+  }, []);
+
   useEffect(() => {
     setPageContext({
       pageTitle: isRu ? "Справочник формул по оптике" : "Оптика формулалары",
-      summary: `Оқулықтағы барлық ${bookContent.formulas.length} негізгі формула`,
+      summary: `Оқулық пен есептер жинағындағы барлық ${allFormulas.length} негізгі формула`,
     });
-  }, [isRu, setPageContext]);
+  }, [isRu, allFormulas.length, setPageContext]);
 
-  const filtered = bookContent.formulas.filter((f) => {
+  const filtered = allFormulas.filter((f) => {
     if (modFilter !== "all" && f.moduleId !== modFilter) return false;
     if (!query.trim()) return true;
     const q = query.toLowerCase();
     return (
-      f.number.toLowerCase().includes(q) ||
+      f.title.toLowerCase().includes(q) ||
       f.latex.toLowerCase().includes(q) ||
       f.context.toLowerCase().includes(q) ||
-      f.sectionId.toLowerCase().includes(q)
+      f.sectionId.toLowerCase().includes(q) ||
+      (f.source || "").toLowerCase().includes(q)
     );
   });
 
@@ -80,7 +117,7 @@ export default function FormulasPage() {
 
           <div className="no-scrollbar -mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:pb-0">
             {[
-              { id: "all", label: `${isRu ? "Все" : "Барлығы"} (${bookContent.formulas.length})` },
+              { id: "all", label: `${isRu ? "Все" : "Барлығы"} (${allFormulas.length})` },
               { id: "mod-1", label: isRu ? "Геометрическая" : "Геометриялық" },
               { id: "mod-2", label: isRu ? "Волновая" : "Толқындық" },
               { id: "mod-3", label: isRu ? "Квантовая" : "Кванттық" },
@@ -120,20 +157,27 @@ export default function FormulasPage() {
 
       {/* 3-Column Clean White Formula Cards (Stitch _4) */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((f, idx) => {
+        {filtered.map((f) => {
           const b = badgeMeta(f.moduleId);
           return (
             <div
-              key={`${f.number}-${idx}`}
+              key={f.key}
               className="flex min-w-0 flex-col justify-between rounded-2xl border border-outline-variant bg-surface p-5 transition-colors duration-150 hover:border-primary/60"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${b.cls}`}
-                  >
-                    {b.label}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${b.cls}`}
+                    >
+                      {b.label}
+                    </span>
+                    {f.source && (
+                      <span className="rounded-md bg-surface-variant px-2 py-0.5 text-[10px] font-semibold text-on-surface-variant">
+                        {f.source}
+                      </span>
+                    )}
+                  </div>
                   <Link
                     href={`/modules/${f.moduleId}/${f.sectionId}`}
                     className="font-mono text-[12px] font-semibold text-on-surface-variant hover:text-primary hover:underline"
@@ -143,30 +187,35 @@ export default function FormulasPage() {
                 </div>
 
                 <div className="mt-2.5 text-[13px] font-bold text-on-surface">
-                  {isRu ? `Формула (${f.number})` : `Формула (${f.number})`}
+                  {f.title}
                 </div>
 
                 <div className="my-4 flex min-h-[56px] items-center justify-center overflow-x-auto px-1 text-center text-on-surface">
                   <MathFormula latex={f.latex} displayMode />
                 </div>
 
-                <p className="line-clamp-2 text-[12px] leading-relaxed text-on-surface-variant">
+                <p className="line-clamp-3 text-[12px] leading-relaxed text-on-surface-variant">
                   {f.context}
                 </p>
+                {f.units && (
+                  <p className="mt-1.5 font-mono text-[11px] font-medium text-secondary">
+                    {f.units}
+                  </p>
+                )}
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-outline-variant/70 pt-3">
                 <Link
-                  href={`/modules/${f.moduleId}/${f.sectionId}`}
+                  href={`/modules/${f.moduleId}/test?tab=problems`}
                   className="text-[12px] font-semibold text-on-surface-variant hover:text-primary"
                 >
-                  {isRu ? "К параграфу →" : "Параграфқа →"}
+                  {isRu ? "К задачам →" : "Есептерге →"}
                 </Link>
                 <button
                   type="button"
                   onClick={() =>
                     askAiAbout(
-                      `Оқулықтағы (${f.number}) формуласын (§ ${f.sectionId}) түсіндіріп берші: $$${f.latex}$$`
+                      `«${f.title}» формуласын (§ ${f.sectionId}) түсіндіріп берші: $$${f.latex}$$`
                     )
                   }
                   className="inline-flex items-center gap-1 text-[12px] font-semibold text-primary hover:underline"

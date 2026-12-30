@@ -30,6 +30,7 @@ interface StoredProgress {
   miniTestScores: Record<string, number>;
   finalTestScores: Record<string, number>;
   completedLabs: number[];
+  solvedProblems: string[];
   chatMessages: ChatMsg[];
   reviewAnswers: Record<string, string>;
   studentInfo: { fullName: string; group: string };
@@ -46,6 +47,7 @@ const DEFAULT_PROGRESS: StoredProgress = {
   miniTestScores: {},
   finalTestScores: {},
   completedLabs: [],
+  solvedProblems: [],
   chatMessages: [],
   reviewAnswers: {},
   studentInfo: { fullName: "", group: "" },
@@ -59,6 +61,7 @@ interface AppContextValue extends StoredProgress {
   saveMiniTestScore: (sectionId: string, scorePercent: number) => void;
   saveFinalTestScore: (moduleId: string, scorePercent: number) => void;
   markLabCompleted: (labId: number) => void;
+  markProblemSolved: (problemId: string) => void;
   saveReviewAnswer: (key: string, val: string) => void;
   setStudentInfo: (info: { fullName: string; group: string }) => void;
   resetAllProgress: () => void;
@@ -108,6 +111,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setState((prev) => ({
           ...prev,
           ...parsed,
+          solvedProblems: Array.isArray(parsed.solvedProblems)
+            ? parsed.solvedProblems
+            : [],
           studentInfo: parsed.studentInfo || { fullName: "", group: "" },
         }));
       }
@@ -204,6 +210,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       completedLabs: s.completedLabs.includes(labId)
         ? s.completedLabs
         : [...s.completedLabs, labId],
+    }));
+  }, []);
+
+  const markProblemSolved = useCallback((problemId: string) => {
+    setState((s) => ({
+      ...s,
+      solvedProblems: s.solvedProblems.includes(problemId)
+        ? s.solvedProblems
+        : [...s.solvedProblems, problemId],
     }));
   }, []);
 
@@ -372,6 +387,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     saveMiniTestScore,
     saveFinalTestScore,
     markLabCompleted,
+    markProblemSolved,
     saveReviewAnswer,
     setStudentInfo,
     resetAllProgress,
